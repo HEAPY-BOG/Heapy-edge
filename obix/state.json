@@ -1,0 +1,1756 @@
+{
+ "start": 1790938369853,
+ "end": 1791024769853,
+ "faults": [
+  {
+   "device": "obix://jace-01",
+   "from": 1790938491358,
+   "to": 1790938791677,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790939091956,
+   "to": 1790939692522,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790939812628,
+   "to": 1790940413224,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790940773572,
+   "to": 1790940833628,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790941554350,
+   "to": 1790941854661,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790942094957,
+   "to": 1790942395293,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790942695590,
+   "to": 1790943296178,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790943176067,
+   "to": 1790943776663,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790943416286,
+   "to": 1790944016916,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790944377289,
+   "to": 1790944437337,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790945158058,
+   "to": 1790945458340,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790945698619,
+   "to": 1790945998936,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790946299225,
+   "to": 1790946899823,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790947009921,
+   "to": 1790947610542,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790947970921,
+   "to": 1790948030979,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790947970922,
+   "to": 1790948151089,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790948751673,
+   "to": 1790949051967,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790949292231,
+   "to": 1790949592556,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790949892865,
+   "to": 1790950493466,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790950373347,
+   "to": 1790950973941,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790950613572,
+   "to": 1790951214211,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790950973941,
+   "to": 1790951154126,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790951574559,
+   "to": 1790951634605,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790952355334,
+   "to": 1790952655610,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790952895877,
+   "to": 1790953196211,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790953496499,
+   "to": 1790954097114,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790954217210,
+   "to": 1790954817795,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790955178143,
+   "to": 1790955238188,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790955958886,
+   "to": 1790956259191,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790956499465,
+   "to": 1790956799804,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790957090086,
+   "to": 1790957690655,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790957570537,
+   "to": 1790958171141,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790957810768,
+   "to": 1790958411385,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790958471438,
+   "to": 1790958840478,
+   "why": "test machine restart"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790958772076,
+   "to": 1790958832121,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790958772078,
+   "to": 1790958952235,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790959072360,
+   "to": 1790959223570,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790959553868,
+   "to": 1790959854172,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790960094439,
+   "to": 1790960394756,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790960695033,
+   "to": 1790961295592,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790961415709,
+   "to": 1790962016279,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790962376620,
+   "to": 1790962436670,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790963157384,
+   "to": 1790963457691,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790963697955,
+   "to": 1790963998280,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790964298576,
+   "to": 1790964899158,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1790964478742,
+   "to": 1790965198857,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790964779043,
+   "to": 1790965379636,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790965019275,
+   "to": 1790965619885,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790965379636,
+   "to": 1790965559810,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790965970231,
+   "to": 1790966030282,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790966750968,
+   "to": 1790967051267,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790967291523,
+   "to": 1790967591824,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790967892115,
+   "to": 1790968492665,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790968612765,
+   "to": 1790969213373,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790969573645,
+   "to": 1790969633694,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790969573645,
+   "to": 1790969753812,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790970354406,
+   "to": 1790970654686,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790970894940,
+   "to": 1790971195244,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790971495523,
+   "to": 1790972096107,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790971975992,
+   "to": 1790972576561,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790972216216,
+   "to": 1790972816828,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790973177166,
+   "to": 1790973237221,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790973957923,
+   "to": 1790974258222,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790974498481,
+   "to": 1790974798791,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790975099091,
+   "to": 1790975699694,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790975819811,
+   "to": 1790976420389,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790976770716,
+   "to": 1790976830770,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790977551475,
+   "to": 1790977851774,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790978092013,
+   "to": 1790978392352,
+   "why": "station off"
+  },
+  {
+   "device": "*",
+   "from": 1790978642572,
+   "to": 1790979013713,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790978715135,
+   "to": 1790979315692,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790979175552,
+   "to": 1790979776155,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790979415781,
+   "to": 1790980016394,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790979776155,
+   "to": 1790979956334,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790980376746,
+   "to": 1790980436801,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790980376747,
+   "to": 1790980556913,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790980677019,
+   "to": 1790980828214,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790981158520,
+   "to": 1790981458820,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790981699085,
+   "to": 1790981999393,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790982299703,
+   "to": 1790982900282,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790983010380,
+   "to": 1790983610993,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790983971328,
+   "to": 1790984031380,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790984752082,
+   "to": 1790985052368,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790985292640,
+   "to": 1790985592970,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790985893239,
+   "to": 1790986493808,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790986373693,
+   "to": 1790986974247,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790986613890,
+   "to": 1790987214496,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790987574845,
+   "to": 1790987634891,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790988355577,
+   "to": 1790988655873,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790988896139,
+   "to": 1790989196464,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790989496770,
+   "to": 1790990097348,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790990217449,
+   "to": 1790990818086,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790991178445,
+   "to": 1790991238495,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790991178447,
+   "to": 1790991358604,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790991959200,
+   "to": 1790992259494,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790992499774,
+   "to": 1790992800081,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790993090341,
+   "to": 1790993690937,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1790993270512,
+   "to": 1790993990642,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790993570814,
+   "to": 1790994171409,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790993811042,
+   "to": 1790994411672,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790994171409,
+   "to": 1790994351597,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790994772035,
+   "to": 1790994832090,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1790995552781,
+   "to": 1790995853078,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790996093312,
+   "to": 1790996393634,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1790996693908,
+   "to": 1790997294502,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790997414603,
+   "to": 1790998015220,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1790998375574,
+   "to": 1790998435629,
+   "why": "station hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790998816000,
+   "to": 1790999199083,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790999150821,
+   "to": 1790999451134,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1790999691417,
+   "to": 1790999991749,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791000292014,
+   "to": 1791000892620,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791000772508,
+   "to": 1791001373089,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791001012729,
+   "to": 1791001613349,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791001973698,
+   "to": 1791002033743,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791001973699,
+   "to": 1791002153865,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791002273979,
+   "to": 1791002425192,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791002755525,
+   "to": 1791003055831,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791003296107,
+   "to": 1791003596448,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791003896740,
+   "to": 1791004497338,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791004617435,
+   "to": 1791005218042,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791005578391,
+   "to": 1791005638443,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791006359149,
+   "to": 1791006659431,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791006899671,
+   "to": 1791007199981,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791007490261,
+   "to": 1791008090868,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791007970747,
+   "to": 1791008571328,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791008210980,
+   "to": 1791008811611,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791008571329,
+   "to": 1791008751529,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791009171981,
+   "to": 1791009232030,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791009952740,
+   "to": 1791010253038,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791010493306,
+   "to": 1791010793641,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791011093910,
+   "to": 1791011694470,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791011814577,
+   "to": 1791012415166,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791012775528,
+   "to": 1791012835577,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791012775529,
+   "to": 1791012955680,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791013556260,
+   "to": 1791013856569,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791014096854,
+   "to": 1791014397189,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791014697478,
+   "to": 1791015298078,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791015177959,
+   "to": 1791015778569,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791015418198,
+   "to": 1791016018815,
+   "why": "5% network loss"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791016379188,
+   "to": 1791016439244,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791017149918,
+   "to": 1791017450201,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791017690495,
+   "to": 1791017990807,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791018291075,
+   "to": 1791018891684,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1791019001777,
+   "to": 1791019373409,
+   "why": "test machine restart"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791019975744,
+   "to": 1791020035802,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791020756521,
+   "to": 1791021056804,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "obix://jace-01",
+   "from": 1791021297076,
+   "to": 1791021597400,
+   "why": "station off"
+  },
+  {
+   "device": null,
+   "from": 1791021897709,
+   "to": 1791022498300,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1791022077874,
+   "to": 1791022798004,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791022378172,
+   "to": 1791022978761,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791022618410,
+   "to": 1791023219014,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791022978761,
+   "to": 1791023158938,
+   "why": "driver killed"
+  },
+  {
+   "device": "obix://jace-03",
+   "from": 1791023579361,
+   "to": 1791023639418,
+   "why": "station hangs"
+  },
+  {
+   "device": null,
+   "from": 1791023579362,
+   "to": 1791023759511,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791023879629,
+   "to": 1791024030819,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791024351130,
+   "to": 1791024651425,
+   "why": "10% broken replies"
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 1,
+   "at": "2026-10-02T11:52:54.782Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 90,
+   "driver_rss_mb": 24,
+   "samples": 3533,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 201,
+    "read_errors": 6,
+    "samples": 3533,
+    "cov_samples": 0,
+    "last_read": 1790941939111,
+    "missed_slots": 0,
+    "point_errors": 529,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 2,
+   "at": "2026-10-02T12:52:58.461Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 25,
+   "samples": 7013,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 375,
+    "read_errors": 12,
+    "samples": 7013,
+    "cov_samples": 0,
+    "last_read": 1790945539052,
+    "missed_slots": 0,
+    "point_errors": 1051,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 92
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 3,
+   "at": "2026-10-02T13:52:52.081Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 25,
+   "samples": 10493,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 549,
+    "read_errors": 18,
+    "samples": 10493,
+    "cov_samples": 0,
+    "last_read": 1790949138856,
+    "missed_slots": 0,
+    "point_errors": 1573,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 4,
+   "at": "2026-10-02T14:52:55.731Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 99,
+   "driver_rss_mb": 24,
+   "samples": 13973,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 723,
+    "read_errors": 24,
+    "samples": 13973,
+    "cov_samples": 0,
+    "last_read": 1790952739202,
+    "missed_slots": 0,
+    "point_errors": 2095,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 5,
+   "at": "2026-10-02T15:52:59.314Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 24,
+   "samples": 17453,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 897,
+    "read_errors": 30,
+    "samples": 17453,
+    "cov_samples": 0,
+    "last_read": 1790956339077,
+    "missed_slots": 0,
+    "point_errors": 2617,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 230
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 6,
+   "at": "2026-10-02T16:52:54.295Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 87,
+   "driver_rss_mb": 24,
+   "samples": 20922,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 78,
+    "read_errors": 0,
+    "samples": 900,
+    "cov_samples": 0,
+    "last_read": 1790959938859,
+    "missed_slots": 0,
+    "point_errors": 135,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 7,
+   "at": "2026-10-02T17:52:57.816Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 93,
+   "driver_rss_mb": 24,
+   "samples": 24402,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 252,
+    "read_errors": 6,
+    "samples": 4380,
+    "cov_samples": 0,
+    "last_read": 1790963539058,
+    "missed_slots": 0,
+    "point_errors": 657,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 8,
+   "at": "2026-10-02T18:52:51.386Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 24,
+   "samples": 28002,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 434,
+    "read_errors": 12,
+    "samples": 7980,
+    "cov_samples": 0,
+    "last_read": 1790967139250,
+    "missed_slots": 0,
+    "point_errors": 1197,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 92
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 9,
+   "at": "2026-10-02T19:52:54.801Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 24,
+   "samples": 31482,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 608,
+    "read_errors": 18,
+    "samples": 11460,
+    "cov_samples": 0,
+    "last_read": 1790970739292,
+    "missed_slots": 0,
+    "point_errors": 1719,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 10,
+   "at": "2026-10-02T20:52:58.340Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 99,
+   "driver_rss_mb": 24,
+   "samples": 34962,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 782,
+    "read_errors": 24,
+    "samples": 14940,
+    "cov_samples": 0,
+    "last_read": 1790974338899,
+    "missed_slots": 0,
+    "point_errors": 2241,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 11,
+   "at": "2026-10-02T21:52:51.889Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 25,
+   "samples": 38442,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 956,
+    "read_errors": 31,
+    "samples": 18420,
+    "cov_samples": 0,
+    "last_read": 1790977939031,
+    "missed_slots": 0,
+    "point_errors": 2763,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 253
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 12,
+   "at": "2026-10-02T22:52:58.947Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 90,
+   "driver_rss_mb": 24,
+   "samples": 41877,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 78,
+    "read_errors": 0,
+    "samples": 900,
+    "cov_samples": 0,
+    "last_read": 1790981539007,
+    "missed_slots": 0,
+    "point_errors": 135,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 13,
+   "at": "2026-10-02T23:52:52.491Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 24,
+   "samples": 45357,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 252,
+    "read_errors": 6,
+    "samples": 4380,
+    "cov_samples": 0,
+    "last_read": 1790985139134,
+    "missed_slots": 0,
+    "point_errors": 657,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 14,
+   "at": "2026-10-03T00:52:56.001Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 24,
+   "samples": 48837,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 426,
+    "read_errors": 12,
+    "samples": 7860,
+    "cov_samples": 0,
+    "last_read": 1790988739209,
+    "missed_slots": 0,
+    "point_errors": 1179,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 92
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 15,
+   "at": "2026-10-03T01:52:59.625Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 25,
+   "samples": 52317,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 600,
+    "read_errors": 18,
+    "samples": 11340,
+    "cov_samples": 0,
+    "last_read": 1790992339213,
+    "missed_slots": 0,
+    "point_errors": 1701,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 16,
+   "at": "2026-10-03T02:52:53.190Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 24,
+   "samples": 55917,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 782,
+    "read_errors": 24,
+    "samples": 14940,
+    "cov_samples": 0,
+    "last_read": 1790995938847,
+    "missed_slots": 0,
+    "point_errors": 2241,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 17,
+   "at": "2026-10-03T03:52:51.268Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 88,
+   "driver_rss_mb": 24,
+   "samples": 59377,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 69,
+    "read_errors": 0,
+    "samples": 720,
+    "cov_samples": 0,
+    "last_read": 1790999539294,
+    "missed_slots": 0,
+    "point_errors": 108,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 18,
+   "at": "2026-10-03T04:52:55.963Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 90,
+   "driver_rss_mb": 24,
+   "samples": 62857,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 78,
+    "read_errors": 0,
+    "samples": 900,
+    "cov_samples": 0,
+    "last_read": 1791003138963,
+    "missed_slots": 0,
+    "point_errors": 135,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 19,
+   "at": "2026-10-03T05:52:59.520Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 24,
+   "samples": 66337,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 252,
+    "read_errors": 6,
+    "samples": 4380,
+    "cov_samples": 0,
+    "last_read": 1791006739235,
+    "missed_slots": 0,
+    "point_errors": 657,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 20,
+   "at": "2026-10-03T06:52:53.151Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 24,
+   "samples": 69817,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 426,
+    "read_errors": 12,
+    "samples": 7860,
+    "cov_samples": 0,
+    "last_read": 1791010338933,
+    "missed_slots": 0,
+    "point_errors": 1179,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 92
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 21,
+   "at": "2026-10-03T07:52:56.697Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 24,
+   "samples": 73297,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 600,
+    "read_errors": 18,
+    "samples": 11340,
+    "cov_samples": 0,
+    "last_read": 1791013939099,
+    "missed_slots": 0,
+    "point_errors": 1701,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 22,
+   "at": "2026-10-03T08:52:50.334Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 24,
+   "samples": 76777,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 774,
+    "read_errors": 24,
+    "samples": 14820,
+    "cov_samples": 0,
+    "last_read": 1791017538919,
+    "missed_slots": 0,
+    "point_errors": 2223,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 23,
+   "at": "2026-10-03T09:52:56.923Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 94,
+   "driver_rss_mb": 25,
+   "samples": 80257,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 140,
+    "read_errors": 2,
+    "samples": 2140,
+    "cov_samples": 0,
+    "last_read": 1791021139221,
+    "missed_slots": 0,
+    "point_errors": 321,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 23
+   },
+   "lanes_behind": []
+  }
+ ],
+ "outages": [
+  {
+   "from": 1790958471438,
+   "to": 1790958540478
+  },
+  {
+   "from": 1790978642572,
+   "to": 1790978713713
+  },
+  {
+   "from": 1790998816000,
+   "to": 1790998899083
+  },
+  {
+   "from": 1791019001777,
+   "to": 1791019073409
+  }
+ ],
+ "done": {
+  "0:station off": true,
+  "0:15% HTTP 500": true,
+  "0:5% network loss": true,
+  "0:station hangs": true,
+  "0:10% broken replies": true,
+  "1:station off": true,
+  "1:15% HTTP 500": true,
+  "1:server500": true,
+  "1:5% network loss": true,
+  "1:station hangs": true,
+  "1:10% broken replies": true,
+  "2:station off": true,
+  "2:15% HTTP 500": true,
+  "2:5% network loss": true,
+  "2:station hangs": true,
+  "2:serverhang": true,
+  "2:10% broken replies": true,
+  "3:station off": true,
+  "3:15% HTTP 500": true,
+  "3:server500": true,
+  "3:5% network loss": true,
+  "3:killdriver": true,
+  "3:station hangs": true,
+  "3:10% broken replies": true,
+  "4:station off": true,
+  "4:15% HTTP 500": true,
+  "4:5% network loss": true,
+  "4:station hangs": true,
+  "4:10% broken replies": true,
+  "5:station off": true,
+  "5:15% HTTP 500": true,
+  "5:server500": true,
+  "5:5% network loss": true,
+  "5:station hangs": true,
+  "5:serverhang": true,
+  "5:killbox": true,
+  "5:10% broken replies": true,
+  "6:station off": true,
+  "6:15% HTTP 500": true,
+  "6:5% network loss": true,
+  "6:station hangs": true,
+  "6:10% broken replies": true,
+  "7:station off": true,
+  "7:15% HTTP 500": true,
+  "7:clock": true,
+  "7:server500": true,
+  "7:5% network loss": true,
+  "7:killdriver": true,
+  "7:station hangs": true,
+  "7:10% broken replies": true,
+  "8:station off": true,
+  "8:15% HTTP 500": true,
+  "8:5% network loss": true,
+  "8:station hangs": true,
+  "8:serverhang": true,
+  "8:10% broken replies": true,
+  "9:station off": true,
+  "9:15% HTTP 500": true,
+  "9:server500": true,
+  "9:5% network loss": true,
+  "9:station hangs": true,
+  "9:10% broken replies": true,
+  "10:station off": true,
+  "10:15% HTTP 500": true,
+  "10:5% network loss": true,
+  "10:station hangs": true,
+  "10:10% broken replies": true,
+  "11:station off": true,
+  "11:15% HTTP 500": true,
+  "11:server500": true,
+  "11:5% network loss": true,
+  "11:killdriver": true,
+  "11:station hangs": true,
+  "11:serverhang": true,
+  "11:killbox": true,
+  "11:10% broken replies": true,
+  "12:station off": true,
+  "12:15% HTTP 500": true,
+  "12:5% network loss": true,
+  "12:station hangs": true,
+  "12:10% broken replies": true,
+  "13:station off": true,
+  "13:15% HTTP 500": true,
+  "13:server500": true,
+  "13:5% network loss": true,
+  "13:station hangs": true,
+  "13:10% broken replies": true,
+  "14:station off": true,
+  "14:15% HTTP 500": true,
+  "14:5% network loss": true,
+  "14:station hangs": true,
+  "14:serverhang": true,
+  "14:10% broken replies": true,
+  "15:station off": true,
+  "15:15% HTTP 500": true,
+  "15:clock": true,
+  "15:server500": true,
+  "15:5% network loss": true,
+  "15:killdriver": true,
+  "15:station hangs": true,
+  "15:10% broken replies": true,
+  "16:station off": true,
+  "16:15% HTTP 500": true,
+  "16:5% network loss": true,
+  "16:station hangs": true,
+  "16:10% broken replies": true,
+  "17:station off": true,
+  "17:15% HTTP 500": true,
+  "17:server500": true,
+  "17:5% network loss": true,
+  "17:station hangs": true,
+  "17:serverhang": true,
+  "17:killbox": true,
+  "17:10% broken replies": true,
+  "18:station off": true,
+  "18:15% HTTP 500": true,
+  "18:5% network loss": true,
+  "18:station hangs": true,
+  "18:10% broken replies": true,
+  "19:station off": true,
+  "19:15% HTTP 500": true,
+  "19:server500": true,
+  "19:5% network loss": true,
+  "19:killdriver": true,
+  "19:station hangs": true,
+  "19:10% broken replies": true,
+  "20:station off": true,
+  "20:15% HTTP 500": true,
+  "20:5% network loss": true,
+  "20:station hangs": true,
+  "20:serverhang": true,
+  "20:10% broken replies": true,
+  "21:station off": true,
+  "21:15% HTTP 500": true,
+  "21:server500": true,
+  "21:5% network loss": true,
+  "21:station hangs": true,
+  "21:10% broken replies": true,
+  "22:station off": true,
+  "22:15% HTTP 500": true,
+  "22:station hangs": true,
+  "22:10% broken replies": true,
+  "23:station off": true,
+  "23:15% HTTP 500": true,
+  "23:clock": true,
+  "23:server500": true,
+  "23:5% network loss": true,
+  "23:killdriver": true,
+  "23:station hangs": true,
+  "23:serverhang": true,
+  "23:killbox": true,
+  "23:10% broken replies": true
+ },
+ "lastBeat": 1791024761529,
+ "restarts_expected": {
+  "box": 4,
+  "driver": 6
+ },
+ "final": {
+  "kind": "obix",
+  "loss": {
+   "box": 84037,
+   "server": 84037,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "box_dup_rows": 0
+  },
+  "gaps": 0,
+  "gap_examples": [],
+  "max_rate": [
+   "jace-01",
+   6
+  ],
+  "hours": 24,
+  "points": 69,
+  "samples": 84037,
+  "outages": [
+   {
+    "from": 1790958471438,
+    "to": 1790958540478
+   },
+   {
+    "from": 1790978642572,
+    "to": 1790978713713
+   },
+   {
+    "from": 1790998816000,
+    "to": 1790998899083
+   },
+   {
+    "from": 1791019001777,
+    "to": 1791019073409
+   }
+  ],
+  "unexpected_box_stops": 0
+ },
+ "pass": true,
+ "finished": true
+}

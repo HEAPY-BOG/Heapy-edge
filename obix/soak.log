@@ -1,0 +1,346 @@
+2026-10-02T10:52:50.096Z obix_sim.py: 3 servers
+2026-10-02T10:52:51.240Z running until 2026-10-03T10:52:49.853Z
+2026-10-02T10:54:51.358Z fault on: station off
+2026-10-02T10:59:51.677Z fault off: station off
+2026-10-02T11:04:51.956Z fault on: 15% HTTP 500
+2026-10-02T11:14:52.522Z fault off: 15% HTTP 500
+2026-10-02T11:16:52.628Z fault on: 5% network loss
+2026-10-02T11:26:53.224Z fault off: 5% network loss
+2026-10-02T11:32:53.572Z fault on: station hangs
+2026-10-02T11:33:53.628Z fault off: station hangs
+2026-10-02T11:45:54.350Z fault on: 10% broken replies
+2026-10-02T11:50:54.661Z fault off: 10% broken replies
+2026-10-02T11:52:54.831Z hour 1: 0 gaps, box 90 MB, driver 24 MB
+2026-10-02T11:54:54.957Z fault on: station off
+2026-10-02T11:59:55.293Z fault off: station off
+2026-10-02T12:04:55.590Z fault on: 15% HTTP 500
+2026-10-02T12:12:56.067Z fault on: server errors
+2026-10-02T12:14:56.178Z fault off: 15% HTTP 500
+2026-10-02T12:16:56.286Z fault on: 5% network loss
+2026-10-02T12:22:56.663Z fault off: server errors
+2026-10-02T12:26:56.916Z fault off: 5% network loss
+2026-10-02T12:32:57.289Z fault on: station hangs
+2026-10-02T12:33:57.338Z fault off: station hangs
+2026-10-02T12:45:58.058Z fault on: 10% broken replies
+2026-10-02T12:50:58.340Z fault off: 10% broken replies
+2026-10-02T12:52:58.494Z hour 2: 0 gaps, box 96 MB, driver 25 MB
+2026-10-02T12:54:58.619Z fault on: station off
+2026-10-02T12:59:58.936Z fault off: station off
+2026-10-02T13:04:59.225Z fault on: 15% HTTP 500
+2026-10-02T13:14:59.823Z fault off: 15% HTTP 500
+2026-10-02T13:16:49.921Z fault on: 5% network loss
+2026-10-02T13:26:50.542Z fault off: 5% network loss
+2026-10-02T13:32:50.921Z fault on: station hangs
+2026-10-02T13:32:50.922Z fault on: server hangs
+2026-10-02T13:33:50.979Z fault off: station hangs
+2026-10-02T13:35:51.089Z fault off: server hangs
+2026-10-02T13:45:51.673Z fault on: 10% broken replies
+2026-10-02T13:50:51.967Z fault off: 10% broken replies
+2026-10-02T13:52:52.113Z hour 3: 0 gaps, box 98 MB, driver 25 MB
+2026-10-02T13:54:52.231Z fault on: station off
+2026-10-02T13:59:52.556Z fault off: station off
+2026-10-02T14:04:52.865Z fault on: 15% HTTP 500
+2026-10-02T14:12:53.347Z fault on: server errors
+2026-10-02T14:14:53.466Z fault off: 15% HTTP 500
+2026-10-02T14:16:53.572Z fault on: 5% network loss
+2026-10-02T14:22:53.941Z fault off: server errors
+2026-10-02T14:22:53.941Z fault on: driver killed
+2026-10-02T14:25:54.126Z fault off: driver killed
+2026-10-02T14:26:54.211Z fault off: 5% network loss
+2026-10-02T14:32:54.559Z fault on: station hangs
+2026-10-02T14:33:54.605Z fault off: station hangs
+2026-10-02T14:45:55.334Z fault on: 10% broken replies
+2026-10-02T14:50:55.610Z fault off: 10% broken replies
+2026-10-02T14:52:55.764Z hour 4: 0 gaps, box 99 MB, driver 24 MB
+2026-10-02T14:54:55.877Z fault on: station off
+2026-10-02T14:59:56.211Z fault off: station off
+2026-10-02T15:04:56.499Z fault on: 15% HTTP 500
+2026-10-02T15:14:57.114Z fault off: 15% HTTP 500
+2026-10-02T15:16:57.210Z fault on: 5% network loss
+2026-10-02T15:26:57.795Z fault off: 5% network loss
+2026-10-02T15:32:58.143Z fault on: station hangs
+2026-10-02T15:33:58.188Z fault off: station hangs
+2026-10-02T15:45:58.886Z fault on: 10% broken replies
+2026-10-02T15:50:59.191Z fault off: 10% broken replies
+2026-10-02T15:52:59.345Z hour 5: 0 gaps, box 100 MB, driver 24 MB
+2026-10-02T15:54:59.465Z fault on: station off
+2026-10-02T15:59:59.804Z fault off: station off
+2026-10-02T16:04:50.086Z fault on: 15% HTTP 500
+2026-10-02T16:12:50.537Z fault on: server errors
+2026-10-02T16:14:50.655Z fault off: 15% HTTP 500
+2026-10-02T16:16:50.768Z fault on: 5% network loss
+2026-10-02T16:22:51.141Z fault off: server errors
+2026-10-02T16:26:51.385Z fault off: 5% network loss
+2026-10-02T16:27:51.438Z segment finished; the next run continues from here
+2026-10-02T16:29:00.478Z resuming after 1 min away
+2026-10-02T16:29:00.699Z obix_sim.py: 3 servers
+2026-10-02T16:29:01.875Z running until 2026-10-03T10:52:49.853Z
+2026-10-02T16:32:52.076Z fault on: station hangs
+2026-10-02T16:32:52.078Z fault on: server hangs
+2026-10-02T16:33:52.121Z fault off: station hangs
+2026-10-02T16:35:52.235Z fault off: server hangs
+2026-10-02T16:37:52.360Z fault on: box killed
+2026-10-02T16:40:23.570Z fault off: box killed
+2026-10-02T16:45:53.868Z fault on: 10% broken replies
+2026-10-02T16:50:54.172Z fault off: 10% broken replies
+2026-10-02T16:52:54.318Z hour 6: 0 gaps, box 87 MB, driver 24 MB
+2026-10-02T16:54:54.439Z fault on: station off
+2026-10-02T16:59:54.756Z fault off: station off
+2026-10-02T17:04:55.033Z fault on: 15% HTTP 500
+2026-10-02T17:14:55.592Z fault off: 15% HTTP 500
+2026-10-02T17:16:55.709Z fault on: 5% network loss
+2026-10-02T17:26:56.279Z fault off: 5% network loss
+2026-10-02T17:32:56.620Z fault on: station hangs
+2026-10-02T17:33:56.670Z fault off: station hangs
+2026-10-02T17:45:57.384Z fault on: 10% broken replies
+2026-10-02T17:50:57.691Z fault off: 10% broken replies
+2026-10-02T17:52:57.838Z hour 7: 0 gaps, box 93 MB, driver 24 MB
+2026-10-02T17:54:57.955Z fault on: station off
+2026-10-02T17:59:58.280Z fault off: station off
+2026-10-02T18:04:58.576Z fault on: 15% HTTP 500
+2026-10-02T18:07:58.742Z fault on: clock +5 min
+2026-10-02T18:09:58.857Z fault off: clock +5 min
+2026-10-02T18:12:59.043Z fault on: server errors
+2026-10-02T18:14:59.158Z fault off: 15% HTTP 500
+2026-10-02T18:16:59.275Z fault on: 5% network loss
+2026-10-02T18:22:59.636Z fault off: server errors
+2026-10-02T18:22:59.636Z fault on: driver killed
+2026-10-02T18:25:59.810Z fault off: driver killed
+2026-10-02T18:26:59.885Z fault off: 5% network loss
+2026-10-02T18:32:50.231Z fault on: station hangs
+2026-10-02T18:33:50.282Z fault off: station hangs
+2026-10-02T18:45:50.968Z fault on: 10% broken replies
+2026-10-02T18:50:51.267Z fault off: 10% broken replies
+2026-10-02T18:52:51.407Z hour 8: 0 gaps, box 96 MB, driver 24 MB
+2026-10-02T18:54:51.523Z fault on: station off
+2026-10-02T18:59:51.824Z fault off: station off
+2026-10-02T19:04:52.115Z fault on: 15% HTTP 500
+2026-10-02T19:14:52.665Z fault off: 15% HTTP 500
+2026-10-02T19:16:52.765Z fault on: 5% network loss
+2026-10-02T19:26:53.373Z fault off: 5% network loss
+2026-10-02T19:32:53.645Z fault on: station hangs
+2026-10-02T19:32:53.645Z fault on: server hangs
+2026-10-02T19:33:53.694Z fault off: station hangs
+2026-10-02T19:35:53.812Z fault off: server hangs
+2026-10-02T19:45:54.407Z fault on: 10% broken replies
+2026-10-02T19:50:54.686Z fault off: 10% broken replies
+2026-10-02T19:52:54.821Z hour 9: 0 gaps, box 98 MB, driver 24 MB
+2026-10-02T19:54:54.940Z fault on: station off
+2026-10-02T19:59:55.244Z fault off: station off
+2026-10-02T20:04:55.523Z fault on: 15% HTTP 500
+2026-10-02T20:12:55.992Z fault on: server errors
+2026-10-02T20:14:56.107Z fault off: 15% HTTP 500
+2026-10-02T20:16:56.216Z fault on: 5% network loss
+2026-10-02T20:22:56.561Z fault off: server errors
+2026-10-02T20:26:56.828Z fault off: 5% network loss
+2026-10-02T20:32:57.166Z fault on: station hangs
+2026-10-02T20:33:57.221Z fault off: station hangs
+2026-10-02T20:45:57.923Z fault on: 10% broken replies
+2026-10-02T20:50:58.223Z fault off: 10% broken replies
+2026-10-02T20:52:58.362Z hour 10: 0 gaps, box 99 MB, driver 24 MB
+2026-10-02T20:54:58.481Z fault on: station off
+2026-10-02T20:59:58.791Z fault off: station off
+2026-10-02T21:04:59.091Z fault on: 15% HTTP 500
+2026-10-02T21:14:59.694Z fault off: 15% HTTP 500
+2026-10-02T21:16:59.811Z fault on: 5% network loss
+2026-10-02T21:27:00.389Z fault off: 5% network loss
+2026-10-02T21:32:50.716Z fault on: station hangs
+2026-10-02T21:33:50.770Z fault off: station hangs
+2026-10-02T21:45:51.475Z fault on: 10% broken replies
+2026-10-02T21:50:51.774Z fault off: 10% broken replies
+2026-10-02T21:52:51.913Z hour 11: 0 gaps, box 100 MB, driver 25 MB
+2026-10-02T21:54:52.014Z fault on: station off
+2026-10-02T21:59:52.352Z fault off: station off
+2026-10-02T22:04:02.573Z segment finished; the next run continues from here
+2026-10-02T22:05:13.713Z resuming after 1 min away
+2026-10-02T22:05:13.949Z obix_sim.py: 3 servers
+2026-10-02T22:05:15.134Z running until 2026-10-03T10:52:49.853Z
+2026-10-02T22:05:15.135Z fault on: 15% HTTP 500
+2026-10-02T22:12:55.552Z fault on: server errors
+2026-10-02T22:15:15.692Z fault off: 15% HTTP 500
+2026-10-02T22:16:55.781Z fault on: 5% network loss
+2026-10-02T22:22:56.155Z fault off: server errors
+2026-10-02T22:22:56.155Z fault on: driver killed
+2026-10-02T22:25:56.334Z fault off: driver killed
+2026-10-02T22:26:56.394Z fault off: 5% network loss
+2026-10-02T22:32:56.746Z fault on: station hangs
+2026-10-02T22:32:56.747Z fault on: server hangs
+2026-10-02T22:33:56.801Z fault off: station hangs
+2026-10-02T22:35:56.914Z fault off: server hangs
+2026-10-02T22:37:57.019Z fault on: box killed
+2026-10-02T22:40:28.214Z fault off: box killed
+2026-10-02T22:45:58.520Z fault on: 10% broken replies
+2026-10-02T22:50:58.820Z fault off: 10% broken replies
+2026-10-02T22:52:58.978Z hour 12: 0 gaps, box 90 MB, driver 24 MB
+2026-10-02T22:54:59.085Z fault on: station off
+2026-10-02T22:59:59.393Z fault off: station off
+2026-10-02T23:04:59.703Z fault on: 15% HTTP 500
+2026-10-02T23:15:00.282Z fault off: 15% HTTP 500
+2026-10-02T23:16:50.380Z fault on: 5% network loss
+2026-10-02T23:26:50.993Z fault off: 5% network loss
+2026-10-02T23:32:51.328Z fault on: station hangs
+2026-10-02T23:33:51.380Z fault off: station hangs
+2026-10-02T23:45:52.082Z fault on: 10% broken replies
+2026-10-02T23:50:52.368Z fault off: 10% broken replies
+2026-10-02T23:52:52.520Z hour 13: 0 gaps, box 98 MB, driver 24 MB
+2026-10-02T23:54:52.640Z fault on: station off
+2026-10-02T23:59:52.970Z fault off: station off
+2026-10-03T00:04:53.239Z fault on: 15% HTTP 500
+2026-10-03T00:12:53.693Z fault on: server errors
+2026-10-03T00:14:53.808Z fault off: 15% HTTP 500
+2026-10-03T00:16:53.890Z fault on: 5% network loss
+2026-10-03T00:22:54.247Z fault off: server errors
+2026-10-03T00:26:54.496Z fault off: 5% network loss
+2026-10-03T00:32:54.845Z fault on: station hangs
+2026-10-03T00:33:54.891Z fault off: station hangs
+2026-10-03T00:45:55.577Z fault on: 10% broken replies
+2026-10-03T00:50:55.873Z fault off: 10% broken replies
+2026-10-03T00:52:56.031Z hour 14: 0 gaps, box 100 MB, driver 24 MB
+2026-10-03T00:54:56.139Z fault on: station off
+2026-10-03T00:59:56.464Z fault off: station off
+2026-10-03T01:04:56.770Z fault on: 15% HTTP 500
+2026-10-03T01:14:57.348Z fault off: 15% HTTP 500
+2026-10-03T01:16:57.449Z fault on: 5% network loss
+2026-10-03T01:26:58.086Z fault off: 5% network loss
+2026-10-03T01:32:58.445Z fault on: station hangs
+2026-10-03T01:32:58.447Z fault on: server hangs
+2026-10-03T01:33:58.495Z fault off: station hangs
+2026-10-03T01:35:58.604Z fault off: server hangs
+2026-10-03T01:45:59.200Z fault on: 10% broken replies
+2026-10-03T01:50:59.494Z fault off: 10% broken replies
+2026-10-03T01:52:59.654Z hour 15: 0 gaps, box 101 MB, driver 25 MB
+2026-10-03T01:54:59.774Z fault on: station off
+2026-10-03T02:00:00.081Z fault off: station off
+2026-10-03T02:04:50.341Z fault on: 15% HTTP 500
+2026-10-03T02:07:50.512Z fault on: clock +5 min
+2026-10-03T02:09:50.642Z fault off: clock +5 min
+2026-10-03T02:12:50.814Z fault on: server errors
+2026-10-03T02:14:50.937Z fault off: 15% HTTP 500
+2026-10-03T02:16:51.042Z fault on: 5% network loss
+2026-10-03T02:22:51.409Z fault off: server errors
+2026-10-03T02:22:51.409Z fault on: driver killed
+2026-10-03T02:25:51.597Z fault off: driver killed
+2026-10-03T02:26:51.672Z fault off: 5% network loss
+2026-10-03T02:32:52.035Z fault on: station hangs
+2026-10-03T02:33:52.090Z fault off: station hangs
+2026-10-03T02:45:52.781Z fault on: 10% broken replies
+2026-10-03T02:50:53.078Z fault off: 10% broken replies
+2026-10-03T02:52:53.220Z hour 16: 0 gaps, box 102 MB, driver 24 MB
+2026-10-03T02:54:53.312Z fault on: station off
+2026-10-03T02:59:53.634Z fault off: station off
+2026-10-03T03:04:53.908Z fault on: 15% HTTP 500
+2026-10-03T03:14:54.502Z fault off: 15% HTTP 500
+2026-10-03T03:16:54.603Z fault on: 5% network loss
+2026-10-03T03:26:55.220Z fault off: 5% network loss
+2026-10-03T03:32:55.574Z fault on: station hangs
+2026-10-03T03:33:55.629Z fault off: station hangs
+2026-10-03T03:40:16.000Z segment finished; the next run continues from here
+2026-10-03T03:41:39.083Z resuming after 1 min away
+2026-10-03T03:41:39.339Z obix_sim.py: 3 servers
+2026-10-03T03:41:40.587Z running until 2026-10-03T10:52:49.853Z
+2026-10-03T03:45:50.821Z fault on: 10% broken replies
+2026-10-03T03:50:51.134Z fault off: 10% broken replies
+2026-10-03T03:52:51.313Z hour 17: 0 gaps, box 88 MB, driver 24 MB
+2026-10-03T03:54:51.417Z fault on: station off
+2026-10-03T03:59:51.749Z fault off: station off
+2026-10-03T04:04:52.014Z fault on: 15% HTTP 500
+2026-10-03T04:12:52.508Z fault on: server errors
+2026-10-03T04:14:52.620Z fault off: 15% HTTP 500
+2026-10-03T04:16:52.729Z fault on: 5% network loss
+2026-10-03T04:22:53.089Z fault off: server errors
+2026-10-03T04:26:53.349Z fault off: 5% network loss
+2026-10-03T04:32:53.698Z fault on: station hangs
+2026-10-03T04:32:53.699Z fault on: server hangs
+2026-10-03T04:33:53.743Z fault off: station hangs
+2026-10-03T04:35:53.865Z fault off: server hangs
+2026-10-03T04:37:53.979Z fault on: box killed
+2026-10-03T04:40:25.192Z fault off: box killed
+2026-10-03T04:45:55.525Z fault on: 10% broken replies
+2026-10-03T04:50:55.831Z fault off: 10% broken replies
+2026-10-03T04:52:55.996Z hour 18: 0 gaps, box 90 MB, driver 24 MB
+2026-10-03T04:54:56.107Z fault on: station off
+2026-10-03T04:59:56.448Z fault off: station off
+2026-10-03T05:04:56.740Z fault on: 15% HTTP 500
+2026-10-03T05:14:57.338Z fault off: 15% HTTP 500
+2026-10-03T05:16:57.435Z fault on: 5% network loss
+2026-10-03T05:26:58.042Z fault off: 5% network loss
+2026-10-03T05:32:58.391Z fault on: station hangs
+2026-10-03T05:33:58.443Z fault off: station hangs
+2026-10-03T05:45:59.149Z fault on: 10% broken replies
+2026-10-03T05:50:59.431Z fault off: 10% broken replies
+2026-10-03T05:52:59.551Z hour 19: 0 gaps, box 98 MB, driver 24 MB
+2026-10-03T05:54:59.671Z fault on: station off
+2026-10-03T05:59:59.981Z fault off: station off
+2026-10-03T06:04:50.261Z fault on: 15% HTTP 500
+2026-10-03T06:12:50.747Z fault on: server errors
+2026-10-03T06:14:50.868Z fault off: 15% HTTP 500
+2026-10-03T06:16:50.980Z fault on: 5% network loss
+2026-10-03T06:22:51.328Z fault off: server errors
+2026-10-03T06:22:51.329Z fault on: driver killed
+2026-10-03T06:25:51.529Z fault off: driver killed
+2026-10-03T06:26:51.611Z fault off: 5% network loss
+2026-10-03T06:32:51.981Z fault on: station hangs
+2026-10-03T06:33:52.030Z fault off: station hangs
+2026-10-03T06:45:52.740Z fault on: 10% broken replies
+2026-10-03T06:50:53.038Z fault off: 10% broken replies
+2026-10-03T06:52:53.182Z hour 20: 0 gaps, box 100 MB, driver 24 MB
+2026-10-03T06:54:53.306Z fault on: station off
+2026-10-03T06:59:53.641Z fault off: station off
+2026-10-03T07:04:53.910Z fault on: 15% HTTP 500
+2026-10-03T07:14:54.470Z fault off: 15% HTTP 500
+2026-10-03T07:16:54.577Z fault on: 5% network loss
+2026-10-03T07:26:55.166Z fault off: 5% network loss
+2026-10-03T07:32:55.528Z fault on: station hangs
+2026-10-03T07:32:55.529Z fault on: server hangs
+2026-10-03T07:33:55.577Z fault off: station hangs
+2026-10-03T07:35:55.680Z fault off: server hangs
+2026-10-03T07:45:56.260Z fault on: 10% broken replies
+2026-10-03T07:50:56.569Z fault off: 10% broken replies
+2026-10-03T07:52:56.734Z hour 21: 0 gaps, box 102 MB, driver 24 MB
+2026-10-03T07:54:56.854Z fault on: station off
+2026-10-03T07:59:57.189Z fault off: station off
+2026-10-03T08:04:57.478Z fault on: 15% HTTP 500
+2026-10-03T08:12:57.959Z fault on: server errors
+2026-10-03T08:14:58.078Z fault off: 15% HTTP 500
+2026-10-03T08:16:58.198Z fault on: 5% network loss
+2026-10-03T08:22:58.569Z fault off: server errors
+2026-10-03T08:26:58.815Z fault off: 5% network loss
+2026-10-03T08:32:59.188Z fault on: station hangs
+2026-10-03T08:33:59.244Z fault off: station hangs
+2026-10-03T08:45:49.918Z fault on: 10% broken replies
+2026-10-03T08:50:50.201Z fault off: 10% broken replies
+2026-10-03T08:52:50.371Z hour 22: 0 gaps, box 103 MB, driver 24 MB
+2026-10-03T08:54:50.495Z fault on: station off
+2026-10-03T08:59:50.807Z fault off: station off
+2026-10-03T09:04:51.075Z fault on: 15% HTTP 500
+2026-10-03T09:14:51.684Z fault off: 15% HTTP 500
+2026-10-03T09:16:41.778Z segment finished; the next run continues from here
+2026-10-03T09:17:53.409Z resuming after 1 min away
+2026-10-03T09:17:53.647Z obix_sim.py: 3 servers
+2026-10-03T09:17:54.847Z running until 2026-10-03T10:52:49.853Z
+2026-10-03T09:32:55.745Z fault on: station hangs
+2026-10-03T09:33:55.802Z fault off: station hangs
+2026-10-03T09:45:56.521Z fault on: 10% broken replies
+2026-10-03T09:50:56.804Z fault off: 10% broken replies
+2026-10-03T09:52:56.957Z hour 23: 0 gaps, box 94 MB, driver 25 MB
+2026-10-03T09:54:57.076Z fault on: station off
+2026-10-03T09:59:57.400Z fault off: station off
+2026-10-03T10:04:57.709Z fault on: 15% HTTP 500
+2026-10-03T10:07:57.874Z fault on: clock +5 min
+2026-10-03T10:09:58.004Z fault off: clock +5 min
+2026-10-03T10:12:58.172Z fault on: server errors
+2026-10-03T10:14:58.300Z fault off: 15% HTTP 500
+2026-10-03T10:16:58.410Z fault on: 5% network loss
+2026-10-03T10:22:58.761Z fault off: server errors
+2026-10-03T10:22:58.761Z fault on: driver killed
+2026-10-03T10:25:58.938Z fault off: driver killed
+2026-10-03T10:26:59.014Z fault off: 5% network loss
+2026-10-03T10:32:59.361Z fault on: station hangs
+2026-10-03T10:32:59.362Z fault on: server hangs
+2026-10-03T10:33:59.418Z fault off: station hangs
+2026-10-03T10:35:59.511Z fault off: server hangs
+2026-10-03T10:37:59.629Z fault on: box killed
+2026-10-03T10:40:30.819Z fault off: box killed
+2026-10-03T10:45:51.130Z fault on: 10% broken replies
+2026-10-03T10:50:51.425Z fault off: 10% broken replies
+2026-10-03T10:56:00.048Z FINISHED: PASS {"kind":"obix","loss":{"box":84037,"server":84037,"missing":0,"extra":0,"duplicates":0,"box_dup_rows":0},"gaps":0,"gap_examples":[],"max_rate":["jace-01",6],"hours":24,"points":69,"samples":84037,"outages":[{"from":1790958471438,"to":1790958540478},{"from":1790978642572,"to":1790978713713},{"from":1790998816000,"to":1790998899083},{"from":1791019001777,"to":1791019073409}],"unexpected_box_stops":0}

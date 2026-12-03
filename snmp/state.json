@@ -1,0 +1,1924 @@
+{
+ "start": 1790938378346,
+ "end": 1791024778346,
+ "faults": [
+  {
+   "device": "snmp://ups-02",
+   "from": 1790938502955,
+   "to": 1790938803277,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790938923380,
+   "to": 1790939043535,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790939103609,
+   "to": 1790939704192,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790939824282,
+   "to": 1790940424870,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790940544980,
+   "to": 1790941145532,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790941565988,
+   "to": 1790941866305,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790942106570,
+   "to": 1790942406986,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790942527098,
+   "to": 1790942647203,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790942707244,
+   "to": 1790943307822,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790943187706,
+   "to": 1790943788279,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790943427932,
+   "to": 1790944028588,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790944138700,
+   "to": 1790944739326,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790945159770,
+   "to": 1790945460106,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790945700372,
+   "to": 1790946000733,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790946120842,
+   "to": 1790946240942,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790946300983,
+   "to": 1790946901651,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790947021762,
+   "to": 1790947622365,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790947742479,
+   "to": 1790948343129,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790947982708,
+   "to": 1790948162885,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790948763626,
+   "to": 1790949063904,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790949304158,
+   "to": 1790949604420,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790949724517,
+   "to": 1790949844622,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790949904667,
+   "to": 1790950505265,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790950385104,
+   "to": 1790950985773,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790950625387,
+   "to": 1790951226092,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790950985773,
+   "to": 1790951165989,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790951346203,
+   "to": 1790951946734,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790952367266,
+   "to": 1790952667541,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790952908091,
+   "to": 1790953208367,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790953318463,
+   "to": 1790953438562,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790953498612,
+   "to": 1790954099262,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790954219365,
+   "to": 1790954820052,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790954940175,
+   "to": 1790955540784,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790955961247,
+   "to": 1790956261592,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790956501855,
+   "to": 1790956802192,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790956922300,
+   "to": 1790957042450,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790957102539,
+   "to": 1790957703228,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790957583105,
+   "to": 1790958183819,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790957823365,
+   "to": 1790958424086,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790958484149,
+   "to": 1790958857629,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790958562137,
+   "to": 1790959163789,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790958782341,
+   "to": 1790958962535,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790959082648,
+   "to": 1790959233840,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790959564154,
+   "to": 1790959864430,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790960104715,
+   "to": 1790960405018,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790960525120,
+   "to": 1790960645221,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790960705265,
+   "to": 1790961305820,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790961425931,
+   "to": 1790962026517,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790962146613,
+   "to": 1790962747185,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790963167600,
+   "to": 1790963467888,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790963708154,
+   "to": 1790964008440,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790964118545,
+   "to": 1790964238660,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790964298707,
+   "to": 1790964899301,
+   "why": "20% lost replies"
+  },
+  {
+   "device": "*",
+   "from": 1790964478865,
+   "to": 1790965198994,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790964779182,
+   "to": 1790965379767,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790965019408,
+   "to": 1790965620002,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790965379767,
+   "to": 1790965559937,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790965740117,
+   "to": 1790966340691,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790966761099,
+   "to": 1790967061398,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790967301679,
+   "to": 1790967601978,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790967722085,
+   "to": 1790967842176,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790967902218,
+   "to": 1790968502811,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790968622900,
+   "to": 1790969223484,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790969343606,
+   "to": 1790969944156,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790969583822,
+   "to": 1790969763983,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790970364555,
+   "to": 1790970664827,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790970905099,
+   "to": 1790971205408,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790971325519,
+   "to": 1790971445617,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790971505666,
+   "to": 1790972106390,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790971986274,
+   "to": 1790972586855,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790972226489,
+   "to": 1790972827114,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790972947238,
+   "to": 1790973547849,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790973968250,
+   "to": 1790974268574,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790974498826,
+   "to": 1790974799127,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790974919230,
+   "to": 1790975039334,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790975099380,
+   "to": 1790975699960,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790975820067,
+   "to": 1790976420674,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790976540801,
+   "to": 1790977141400,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790977561818,
+   "to": 1790977862102,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790978102383,
+   "to": 1790978402677,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790978522794,
+   "to": 1790978642878,
+   "why": "agent reboots"
+  },
+  {
+   "device": "*",
+   "from": 1790978662899,
+   "to": 1790979060434,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790979185359,
+   "to": 1790979786003,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790979425651,
+   "to": 1790980026262,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790979786003,
+   "to": 1790979966186,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790980146389,
+   "to": 1790980748094,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790980386625,
+   "to": 1790980566866,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790980686984,
+   "to": 1790980838176,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790981158490,
+   "to": 1790981458757,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790981699036,
+   "to": 1790981999379,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790982119493,
+   "to": 1790982239611,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790982299660,
+   "to": 1790982900249,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790983020365,
+   "to": 1790983621012,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790983741227,
+   "to": 1790984341883,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790984762290,
+   "to": 1790985062566,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790985302833,
+   "to": 1790985603201,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790985723312,
+   "to": 1790985843421,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790985903458,
+   "to": 1790986504127,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790986384014,
+   "to": 1790986984620,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790986624232,
+   "to": 1790987224856,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790987344976,
+   "to": 1790987945573,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790988366005,
+   "to": 1790988666350,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790988906642,
+   "to": 1790989206928,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790989327083,
+   "to": 1790989447194,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790989507244,
+   "to": 1790990107796,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790990227904,
+   "to": 1790990828547,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790990938632,
+   "to": 1790991539310,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790991178861,
+   "to": 1790991359130,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790991959735,
+   "to": 1790992260012,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790992500256,
+   "to": 1790992800759,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790992920869,
+   "to": 1790993040978,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790993101030,
+   "to": 1790993701620,
+   "why": "20% lost replies"
+  },
+  {
+   "device": "*",
+   "from": 1790993281192,
+   "to": 1790994001312,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790993581503,
+   "to": 1790994182076,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790993821722,
+   "to": 1790994422322,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790994182076,
+   "to": 1790994362264,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790994542453,
+   "to": 1790995143021,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1790995563396,
+   "to": 1790995863669,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790996103934,
+   "to": 1790996404261,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1790996524362,
+   "to": 1790996644463,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1790996704499,
+   "to": 1790997305124,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1790997425223,
+   "to": 1790998025818,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790998145938,
+   "to": 1790998746805,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": "*",
+   "from": 1790998866906,
+   "to": 1790999239575,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790999164151,
+   "to": 1790999464417,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1790999704699,
+   "to": 1791000004978,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791000125084,
+   "to": 1791000245193,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791000305242,
+   "to": 1791000905810,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791000785691,
+   "to": 1791001386268,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791001025909,
+   "to": 1791001626495,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791001746604,
+   "to": 1791002348215,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791001986816,
+   "to": 1791002166981,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791002287109,
+   "to": 1791002438291,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791002758612,
+   "to": 1791003058872,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791003299127,
+   "to": 1791003599429,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791003719542,
+   "to": 1791003839653,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791003899704,
+   "to": 1791004500281,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791004620380,
+   "to": 1791005220982,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791005341101,
+   "to": 1791005941701,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791006362171,
+   "to": 1791006662463,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791006902754,
+   "to": 1791007203069,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791007323161,
+   "to": 1791007443250,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791007503290,
+   "to": 1791008103830,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791007983717,
+   "to": 1791008584283,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791008223918,
+   "to": 1791008824542,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791008584283,
+   "to": 1791008764470,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1791008944660,
+   "to": 1791009545250,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791009965609,
+   "to": 1791010265853,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791010506098,
+   "to": 1791010806409,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791010926517,
+   "to": 1791011046619,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791011106667,
+   "to": 1791011707227,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791011827319,
+   "to": 1791012427926,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791012548034,
+   "to": 1791013148623,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791012788253,
+   "to": 1791012968438,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791013559003,
+   "to": 1791013859283,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791014099524,
+   "to": 1791014399831,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791014519969,
+   "to": 1791014640078,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791014700126,
+   "to": 1791015300701,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791015180588,
+   "to": 1791015781123,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791015420786,
+   "to": 1791016021378,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791016141502,
+   "to": 1791016742072,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791017162415,
+   "to": 1791017462685,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791017702954,
+   "to": 1791018003258,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791018123359,
+   "to": 1791018243469,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791018303516,
+   "to": 1791018904129,
+   "why": "20% lost replies"
+  },
+  {
+   "device": null,
+   "from": 1791019024232,
+   "to": 1791019624797,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791019634805,
+   "to": 1791020003905,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1791019738520,
+   "to": 1791020339106,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791020759504,
+   "to": 1791021059798,
+   "why": "10% garbage replies"
+  },
+  {
+   "device": "snmp://ups-02",
+   "from": 1791021300122,
+   "to": 1791021600443,
+   "why": "agent off"
+  },
+  {
+   "device": "snmp://ups-04",
+   "from": 1791021720550,
+   "to": 1791021840645,
+   "why": "agent reboots"
+  },
+  {
+   "device": null,
+   "from": 1791021900692,
+   "to": 1791022501276,
+   "why": "20% lost replies"
+  },
+  {
+   "device": "*",
+   "from": 1791022080861,
+   "to": 1791022800975,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791022381160,
+   "to": 1791022981727,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791022621382,
+   "to": 1791023222010,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791022981727,
+   "to": 1791023161932,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1791023342140,
+   "to": 1791023943768,
+   "why": "stale and duplicate replies"
+  },
+  {
+   "device": null,
+   "from": 1791023582389,
+   "to": 1791023762555,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791023882660,
+   "to": 1791024033839,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791024364169,
+   "to": 1791024664443,
+   "why": "10% garbage replies"
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 1,
+   "at": "2026-10-02T11:53:06.414Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 97,
+   "driver_rss_mb": 59,
+   "samples": 8740,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 507,
+    "read_errors": 4,
+    "samples": 8740,
+    "cov_samples": 0,
+    "last_read": 1790941983038,
+    "missed_slots": 0,
+    "point_errors": 966,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 23
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 2,
+   "at": "2026-10-02T12:53:00.228Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 59,
+   "samples": 17314,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 921,
+    "read_errors": 9,
+    "samples": 17314,
+    "cov_samples": 0,
+    "last_read": 1790945547691,
+    "missed_slots": 0,
+    "point_errors": 1914,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 69
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 3,
+   "at": "2026-10-02T13:53:04.019Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 59,
+   "samples": 25909,
+   "backlog": 21,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1336,
+    "read_errors": 15,
+    "samples": 25909,
+    "cov_samples": 0,
+    "last_read": 1790949183033,
+    "missed_slots": 0,
+    "point_errors": 2864,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 115
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 4,
+   "at": "2026-10-02T14:53:07.817Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 59,
+   "samples": 34504,
+   "backlog": 21,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1751,
+    "read_errors": 21,
+    "samples": 34504,
+    "cov_samples": 0,
+    "last_read": 1790952783251,
+    "missed_slots": 0,
+    "point_errors": 3814,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 5,
+   "at": "2026-10-02T15:53:01.709Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 59,
+   "samples": 43057,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 2165,
+    "read_errors": 27,
+    "samples": 43057,
+    "cov_samples": 0,
+    "last_read": 1790956347873,
+    "missed_slots": 0,
+    "point_errors": 4763,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 233
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 6,
+   "at": "2026-10-02T16:53:04.563Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 88,
+   "driver_rss_mb": 60,
+   "samples": 51565,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 194,
+    "read_errors": 0,
+    "samples": 2196,
+    "cov_samples": 0,
+    "last_read": 1790959983140,
+    "missed_slots": 0,
+    "point_errors": 242,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 7,
+   "at": "2026-10-02T17:53:08.013Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 60,
+   "samples": 60160,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 609,
+    "read_errors": 4,
+    "samples": 10791,
+    "cov_samples": 0,
+    "last_read": 1790963583452,
+    "missed_slots": 0,
+    "point_errors": 1192,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 23
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 8,
+   "at": "2026-10-02T18:53:01.531Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 104,
+   "driver_rss_mb": 60,
+   "samples": 69003,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1038,
+    "read_errors": 10,
+    "samples": 19634,
+    "cov_samples": 0,
+    "last_read": 1790967147856,
+    "missed_slots": 0,
+    "point_errors": 2170,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 69
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 9,
+   "at": "2026-10-02T19:53:04.951Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 60,
+   "samples": 77598,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1453,
+    "read_errors": 16,
+    "samples": 28229,
+    "cov_samples": 0,
+    "last_read": 1790970783160,
+    "missed_slots": 0,
+    "point_errors": 3120,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 115
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 10,
+   "at": "2026-10-02T20:52:58.686Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 60,
+   "samples": 86172,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1867,
+    "read_errors": 20,
+    "samples": 36803,
+    "cov_samples": 0,
+    "last_read": 1790974347925,
+    "missed_slots": 0,
+    "point_errors": 4068,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 11,
+   "at": "2026-10-02T21:53:02.227Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 60,
+   "samples": 94746,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 2282,
+    "read_errors": 26,
+    "samples": 45377,
+    "cov_samples": 0,
+    "last_read": 1790977947707,
+    "missed_slots": 0,
+    "point_errors": 5019,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 187
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 12,
+   "at": "2026-10-02T22:52:58.884Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 87,
+   "driver_rss_mb": 60,
+   "samples": 103258,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 173,
+    "read_errors": 0,
+    "samples": 2154,
+    "cov_samples": 0,
+    "last_read": 1790981547789,
+    "missed_slots": 0,
+    "point_errors": 240,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 13,
+   "at": "2026-10-02T23:53:02.698Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 60,
+   "samples": 111832,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 587,
+    "read_errors": 6,
+    "samples": 10728,
+    "cov_samples": 0,
+    "last_read": 1790985148072,
+    "missed_slots": 0,
+    "point_errors": 1188,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 14,
+   "at": "2026-10-03T00:53:06.498Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 104,
+   "driver_rss_mb": 60,
+   "samples": 120448,
+   "backlog": 21,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1003,
+    "read_errors": 10,
+    "samples": 19344,
+    "cov_samples": 0,
+    "last_read": 1790988783256,
+    "missed_slots": 0,
+    "point_errors": 2140,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 69
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 15,
+   "at": "2026-10-03T01:53:00.131Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 104,
+   "driver_rss_mb": 60,
+   "samples": 129022,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1417,
+    "read_errors": 16,
+    "samples": 27918,
+    "cov_samples": 0,
+    "last_read": 1790992347864,
+    "missed_slots": 0,
+    "point_errors": 3088,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 138
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 16,
+   "at": "2026-10-03T02:53:03.795Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 60,
+   "samples": 137865,
+   "backlog": 21,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1846,
+    "read_errors": 22,
+    "samples": 36761,
+    "cov_samples": 0,
+    "last_read": 1790995983122,
+    "missed_slots": 0,
+    "point_errors": 4066,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 184
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 17,
+   "at": "2026-10-03T03:53:04.551Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 86,
+   "driver_rss_mb": 59,
+   "samples": 146360,
+   "backlog": 21,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 168,
+    "read_errors": 0,
+    "samples": 1640,
+    "cov_samples": 0,
+    "last_read": 1790999583388,
+    "missed_slots": 0,
+    "point_errors": 180,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "late_reads": 1
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 18,
+   "at": "2026-10-03T04:52:58.995Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 93,
+   "driver_rss_mb": 59,
+   "samples": 154934,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 175,
+    "read_errors": 0,
+    "samples": 2154,
+    "cov_samples": 0,
+    "last_read": 1791003147856,
+    "missed_slots": 0,
+    "point_errors": 240,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 19,
+   "at": "2026-10-03T05:53:02.606Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 59,
+   "samples": 163508,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 589,
+    "read_errors": 6,
+    "samples": 10728,
+    "cov_samples": 0,
+    "last_read": 1791006747857,
+    "missed_slots": 0,
+    "point_errors": 1188,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 46
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 20,
+   "at": "2026-10-03T06:53:05.970Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 104,
+   "driver_rss_mb": 59,
+   "samples": 172122,
+   "backlog": 21,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1005,
+    "read_errors": 11,
+    "samples": 19342,
+    "cov_samples": 0,
+    "last_read": 1791010383379,
+    "missed_slots": 0,
+    "point_errors": 2142,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 72
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 21,
+   "at": "2026-10-03T07:52:59.418Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 59,
+   "samples": 180696,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1419,
+    "read_errors": 16,
+    "samples": 27916,
+    "cov_samples": 0,
+    "last_read": 1791013948043,
+    "missed_slots": 0,
+    "point_errors": 3090,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 118
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 22,
+   "at": "2026-10-03T08:53:02.814Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 59,
+   "samples": 189270,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1833,
+    "read_errors": 22,
+    "samples": 36490,
+    "cov_samples": 0,
+    "last_read": 1791017547962,
+    "missed_slots": 0,
+    "point_errors": 4038,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 164
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 23,
+   "at": "2026-10-03T09:52:59.947Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 91,
+   "driver_rss_mb": 59,
+   "samples": 197783,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 257,
+    "read_errors": 0,
+    "samples": 3625,
+    "cov_samples": 0,
+    "last_read": 1791021147766,
+    "missed_slots": 0,
+    "point_errors": 400,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  }
+ ],
+ "outages": [
+  {
+   "from": 1790958484149,
+   "to": 1790958557629
+  },
+  {
+   "from": 1790978662899,
+   "to": 1790978760434
+  },
+  {
+   "from": 1790998866906,
+   "to": 1790998939575
+  },
+  {
+   "from": 1791019634805,
+   "to": 1791019703905
+  }
+ ],
+ "done": {
+  "0:agent off": true,
+  "0:agent reboots": true,
+  "0:20% lost replies": true,
+  "0:5% network loss": true,
+  "0:stale and duplicate replies": true,
+  "0:10% garbage replies": true,
+  "1:agent off": true,
+  "1:agent reboots": true,
+  "1:20% lost replies": true,
+  "1:server500": true,
+  "1:5% network loss": true,
+  "1:stale and duplicate replies": true,
+  "1:10% garbage replies": true,
+  "2:agent off": true,
+  "2:agent reboots": true,
+  "2:20% lost replies": true,
+  "2:5% network loss": true,
+  "2:stale and duplicate replies": true,
+  "2:serverhang": true,
+  "2:10% garbage replies": true,
+  "3:agent off": true,
+  "3:agent reboots": true,
+  "3:20% lost replies": true,
+  "3:server500": true,
+  "3:5% network loss": true,
+  "3:killdriver": true,
+  "3:stale and duplicate replies": true,
+  "3:10% garbage replies": true,
+  "4:agent off": true,
+  "4:agent reboots": true,
+  "4:20% lost replies": true,
+  "4:5% network loss": true,
+  "4:stale and duplicate replies": true,
+  "4:10% garbage replies": true,
+  "5:agent off": true,
+  "5:agent reboots": true,
+  "5:20% lost replies": true,
+  "5:server500": true,
+  "5:5% network loss": true,
+  "5:stale and duplicate replies": true,
+  "5:serverhang": true,
+  "5:killbox": true,
+  "5:10% garbage replies": true,
+  "6:agent off": true,
+  "6:agent reboots": true,
+  "6:20% lost replies": true,
+  "6:5% network loss": true,
+  "6:stale and duplicate replies": true,
+  "6:10% garbage replies": true,
+  "7:agent off": true,
+  "7:agent reboots": true,
+  "7:20% lost replies": true,
+  "7:clock": true,
+  "7:server500": true,
+  "7:5% network loss": true,
+  "7:killdriver": true,
+  "7:stale and duplicate replies": true,
+  "7:10% garbage replies": true,
+  "8:agent off": true,
+  "8:agent reboots": true,
+  "8:20% lost replies": true,
+  "8:5% network loss": true,
+  "8:stale and duplicate replies": true,
+  "8:serverhang": true,
+  "8:10% garbage replies": true,
+  "9:agent off": true,
+  "9:agent reboots": true,
+  "9:20% lost replies": true,
+  "9:server500": true,
+  "9:5% network loss": true,
+  "9:stale and duplicate replies": true,
+  "9:10% garbage replies": true,
+  "10:agent off": true,
+  "10:agent reboots": true,
+  "10:20% lost replies": true,
+  "10:5% network loss": true,
+  "10:stale and duplicate replies": true,
+  "10:10% garbage replies": true,
+  "11:agent off": true,
+  "11:agent reboots": true,
+  "11:server500": true,
+  "11:5% network loss": true,
+  "11:killdriver": true,
+  "11:stale and duplicate replies": true,
+  "11:serverhang": true,
+  "11:killbox": true,
+  "11:10% garbage replies": true,
+  "12:agent off": true,
+  "12:agent reboots": true,
+  "12:20% lost replies": true,
+  "12:5% network loss": true,
+  "12:stale and duplicate replies": true,
+  "12:10% garbage replies": true,
+  "13:agent off": true,
+  "13:agent reboots": true,
+  "13:20% lost replies": true,
+  "13:server500": true,
+  "13:5% network loss": true,
+  "13:stale and duplicate replies": true,
+  "13:10% garbage replies": true,
+  "14:agent off": true,
+  "14:agent reboots": true,
+  "14:20% lost replies": true,
+  "14:5% network loss": true,
+  "14:stale and duplicate replies": true,
+  "14:serverhang": true,
+  "14:10% garbage replies": true,
+  "15:agent off": true,
+  "15:agent reboots": true,
+  "15:20% lost replies": true,
+  "15:clock": true,
+  "15:server500": true,
+  "15:5% network loss": true,
+  "15:killdriver": true,
+  "15:stale and duplicate replies": true,
+  "15:10% garbage replies": true,
+  "16:agent off": true,
+  "16:agent reboots": true,
+  "16:20% lost replies": true,
+  "16:5% network loss": true,
+  "16:stale and duplicate replies": true,
+  "16:10% garbage replies": true,
+  "17:agent off": true,
+  "17:agent reboots": true,
+  "17:20% lost replies": true,
+  "17:server500": true,
+  "17:5% network loss": true,
+  "17:stale and duplicate replies": true,
+  "17:serverhang": true,
+  "17:killbox": true,
+  "17:10% garbage replies": true,
+  "18:agent off": true,
+  "18:agent reboots": true,
+  "18:20% lost replies": true,
+  "18:5% network loss": true,
+  "18:stale and duplicate replies": true,
+  "18:10% garbage replies": true,
+  "19:agent off": true,
+  "19:agent reboots": true,
+  "19:20% lost replies": true,
+  "19:server500": true,
+  "19:5% network loss": true,
+  "19:killdriver": true,
+  "19:stale and duplicate replies": true,
+  "19:10% garbage replies": true,
+  "20:agent off": true,
+  "20:agent reboots": true,
+  "20:20% lost replies": true,
+  "20:5% network loss": true,
+  "20:stale and duplicate replies": true,
+  "20:serverhang": true,
+  "20:10% garbage replies": true,
+  "21:agent off": true,
+  "21:agent reboots": true,
+  "21:20% lost replies": true,
+  "21:server500": true,
+  "21:5% network loss": true,
+  "21:stale and duplicate replies": true,
+  "21:10% garbage replies": true,
+  "22:agent off": true,
+  "22:agent reboots": true,
+  "22:20% lost replies": true,
+  "22:5% network loss": true,
+  "22:stale and duplicate replies": true,
+  "22:10% garbage replies": true,
+  "23:agent off": true,
+  "23:agent reboots": true,
+  "23:20% lost replies": true,
+  "23:clock": true,
+  "23:server500": true,
+  "23:5% network loss": true,
+  "23:killdriver": true,
+  "23:stale and duplicate replies": true,
+  "23:serverhang": true,
+  "23:killbox": true,
+  "23:10% garbage replies": true
+ },
+ "lastBeat": 1791024774535,
+ "restarts_expected": {
+  "box": 4,
+  "driver": 6
+ },
+ "final": {
+  "kind": "snmp",
+  "loss": {
+   "box": 207103,
+   "server": 207103,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "box_dup_rows": 0
+  },
+  "gaps": 0,
+  "gap_examples": [],
+  "max_rate": [
+   "ups-01",
+   5
+  ],
+  "hours": 24,
+  "points": 161,
+  "samples": 207103,
+  "outages": [
+   {
+    "from": 1790958484149,
+    "to": 1790958557629
+   },
+   {
+    "from": 1790978662899,
+    "to": 1790978760434
+   },
+   {
+    "from": 1790998866906,
+    "to": 1790998939575
+   },
+   {
+    "from": 1791019634805,
+    "to": 1791019703905
+   }
+  ],
+  "unexpected_box_stops": 0
+ },
+ "pass": true,
+ "finished": true
+}

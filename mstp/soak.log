@@ -1,0 +1,296 @@
+2026-10-03T11:06:52.355Z MS/TP trunk: 20 devices, box port /dev/pts/0
+2026-10-03T11:07:06.561Z running until 2026-10-04T11:06:52.236Z
+2026-10-03T11:08:56.674Z fault on: MS/TP device 4 off
+2026-10-03T11:13:56.986Z fault off: MS/TP device 4 off
+2026-10-03T11:18:57.291Z fault on: trunk noise 5 bytes/s
+2026-10-03T11:28:57.910Z fault off: trunk noise 5 bytes/s
+2026-10-03T11:30:58.024Z fault on: trunk loses 0.02% of bytes
+2026-10-03T11:40:58.646Z fault off: trunk loses 0.02% of bytes
+2026-10-03T11:46:59.011Z fault on: box cable pulled
+2026-10-03T11:47:59.068Z fault off: box cable pulled
+2026-10-03T12:07:00.361Z hour 1: 0 gaps, box 101 MB, driver 32 MB
+2026-10-03T12:09:00.483Z fault on: MS/TP device 4 off
+2026-10-03T12:14:00.795Z fault off: MS/TP device 4 off
+2026-10-03T12:19:01.105Z fault on: trunk noise 5 bytes/s
+2026-10-03T12:27:01.601Z fault on: server errors
+2026-10-03T12:29:01.729Z fault off: trunk noise 5 bytes/s
+2026-10-03T12:31:01.846Z fault on: trunk loses 0.02% of bytes
+2026-10-03T12:37:02.217Z fault off: server errors
+2026-10-03T12:41:02.467Z fault off: trunk loses 0.02% of bytes
+2026-10-03T12:46:52.825Z fault on: box cable pulled
+2026-10-03T12:47:52.879Z fault off: box cable pulled
+2026-10-03T13:06:54.157Z hour 2: 0 gaps, box 96 MB, driver 32 MB
+2026-10-03T13:08:54.278Z fault on: MS/TP device 4 off
+2026-10-03T13:13:54.582Z fault off: MS/TP device 4 off
+2026-10-03T13:18:54.885Z fault on: trunk noise 5 bytes/s
+2026-10-03T13:28:55.501Z fault off: trunk noise 5 bytes/s
+2026-10-03T13:30:55.615Z fault on: trunk loses 0.02% of bytes
+2026-10-03T13:40:56.237Z fault off: trunk loses 0.02% of bytes
+2026-10-03T13:46:56.603Z fault on: box cable pulled
+2026-10-03T13:46:56.604Z fault on: server hangs
+2026-10-03T13:47:56.656Z fault off: box cable pulled
+2026-10-03T13:49:56.775Z fault off: server hangs
+2026-10-03T14:06:57.922Z hour 3: 0 gaps, box 105 MB, driver 32 MB
+2026-10-03T14:08:58.044Z fault on: MS/TP device 4 off
+2026-10-03T14:13:58.355Z fault off: MS/TP device 4 off
+2026-10-03T14:18:58.660Z fault on: trunk noise 5 bytes/s
+2026-10-03T14:26:59.156Z fault on: server errors
+2026-10-03T14:28:59.280Z fault off: trunk noise 5 bytes/s
+2026-10-03T14:30:59.397Z fault on: trunk loses 0.02% of bytes
+2026-10-03T14:36:59.770Z fault off: server errors
+2026-10-03T14:36:59.770Z fault on: driver killed
+2026-10-03T14:39:59.978Z fault off: driver killed
+2026-10-03T14:41:00.042Z fault off: trunk loses 0.02% of bytes
+2026-10-03T14:47:00.410Z fault on: box cable pulled
+2026-10-03T14:48:00.465Z fault off: box cable pulled
+2026-10-03T15:07:01.729Z hour 4: 0 gaps, box 106 MB, driver 32 MB
+2026-10-03T15:09:01.854Z fault on: MS/TP device 4 off
+2026-10-03T15:14:02.166Z fault off: MS/TP device 4 off
+2026-10-03T15:18:52.460Z fault on: trunk noise 5 bytes/s
+2026-10-03T15:28:53.084Z fault off: trunk noise 5 bytes/s
+2026-10-03T15:30:53.200Z fault on: trunk loses 0.02% of bytes
+2026-10-03T15:40:53.817Z fault off: trunk loses 0.02% of bytes
+2026-10-03T15:46:54.185Z fault on: box cable pulled
+2026-10-03T15:47:54.240Z fault off: box cable pulled
+2026-10-03T16:06:55.521Z hour 5: 0 gaps, box 106 MB, driver 32 MB
+2026-10-03T16:08:55.648Z fault on: MS/TP device 4 off
+2026-10-03T16:13:55.960Z fault off: MS/TP device 4 off
+2026-10-03T16:18:56.268Z fault on: trunk noise 5 bytes/s
+2026-10-03T16:26:56.763Z fault on: server errors
+2026-10-03T16:28:56.891Z fault off: trunk noise 5 bytes/s
+2026-10-03T16:30:57.005Z fault on: trunk loses 0.02% of bytes
+2026-10-03T16:36:57.380Z fault off: server errors
+2026-10-03T16:40:57.630Z fault off: trunk loses 0.02% of bytes
+2026-10-03T16:41:07.641Z segment finished; the next run continues from here
+2026-10-03T16:43:17.712Z resuming after 2 min away
+2026-10-03T16:43:17.829Z MS/TP trunk: 20 devices, box port /dev/pts/0
+2026-10-03T16:43:32.171Z running until 2026-10-04T11:06:52.236Z
+2026-10-03T16:46:52.383Z fault on: box cable pulled
+2026-10-03T16:46:52.385Z fault on: server hangs
+2026-10-03T16:47:52.441Z fault off: box cable pulled
+2026-10-03T16:49:52.559Z fault off: server hangs
+2026-10-03T16:51:52.683Z fault on: box killed
+2026-10-03T16:54:31.992Z fault off: box killed
+2026-10-03T17:06:52.872Z hour 6: 0 gaps, box 95 MB, driver 32 MB
+2026-10-03T17:08:52.996Z fault on: MS/TP device 4 off
+2026-10-03T17:13:53.306Z fault off: MS/TP device 4 off
+2026-10-03T17:18:53.611Z fault on: trunk noise 5 bytes/s
+2026-10-03T17:28:54.234Z fault off: trunk noise 5 bytes/s
+2026-10-03T17:30:54.351Z fault on: trunk loses 0.02% of bytes
+2026-10-03T17:40:54.973Z fault off: trunk loses 0.02% of bytes
+2026-10-03T17:46:55.343Z fault on: box cable pulled
+2026-10-03T17:47:55.398Z fault off: box cable pulled
+2026-10-03T18:06:56.674Z hour 7: 0 gaps, box 100 MB, driver 32 MB
+2026-10-03T18:08:56.796Z fault on: MS/TP device 4 off
+2026-10-03T18:13:57.104Z fault off: MS/TP device 4 off
+2026-10-03T18:18:57.412Z fault on: trunk noise 5 bytes/s
+2026-10-03T18:21:57.594Z fault on: clock +5 min
+2026-10-03T18:23:57.728Z fault off: clock +5 min
+2026-10-03T18:26:57.917Z fault on: server errors
+2026-10-03T18:28:58.045Z fault off: trunk noise 5 bytes/s
+2026-10-03T18:30:58.163Z fault on: trunk loses 0.02% of bytes
+2026-10-03T18:36:58.534Z fault off: server errors
+2026-10-03T18:36:58.534Z fault on: driver killed
+2026-10-03T18:39:58.738Z fault off: driver killed
+2026-10-03T18:40:58.801Z fault off: trunk loses 0.02% of bytes
+2026-10-03T18:46:59.168Z fault on: box cable pulled
+2026-10-03T18:47:59.222Z fault off: box cable pulled
+2026-10-03T19:07:00.508Z hour 8: 0 gaps, box 100 MB, driver 32 MB
+2026-10-03T19:09:00.631Z fault on: MS/TP device 4 off
+2026-10-03T19:14:00.943Z fault off: MS/TP device 4 off
+2026-10-03T19:19:01.247Z fault on: trunk noise 5 bytes/s
+2026-10-03T19:29:01.876Z fault off: trunk noise 5 bytes/s
+2026-10-03T19:31:01.993Z fault on: trunk loses 0.02% of bytes
+2026-10-03T19:41:02.616Z fault off: trunk loses 0.02% of bytes
+2026-10-03T19:46:52.974Z fault on: box cable pulled
+2026-10-03T19:46:52.975Z fault on: server hangs
+2026-10-03T19:47:53.026Z fault off: box cable pulled
+2026-10-03T19:49:53.146Z fault off: server hangs
+2026-10-03T20:06:54.305Z hour 9: 0 gaps, box 101 MB, driver 32 MB
+2026-10-03T20:08:54.429Z fault on: MS/TP device 4 off
+2026-10-03T20:13:54.733Z fault off: MS/TP device 4 off
+2026-10-03T20:18:55.038Z fault on: trunk noise 5 bytes/s
+2026-10-03T20:26:55.534Z fault on: server errors
+2026-10-03T20:28:55.660Z fault off: trunk noise 5 bytes/s
+2026-10-03T20:30:55.773Z fault on: trunk loses 0.02% of bytes
+2026-10-03T20:36:56.143Z fault off: server errors
+2026-10-03T20:40:56.393Z fault off: trunk loses 0.02% of bytes
+2026-10-03T20:46:56.765Z fault on: box cable pulled
+2026-10-03T20:47:56.819Z fault off: box cable pulled
+2026-10-03T21:06:58.101Z hour 10: 0 gaps, box 101 MB, driver 32 MB
+2026-10-03T21:08:58.223Z fault on: MS/TP device 4 off
+2026-10-03T21:13:58.531Z fault off: MS/TP device 4 off
+2026-10-03T21:18:58.834Z fault on: trunk noise 5 bytes/s
+2026-10-03T21:28:59.454Z fault off: trunk noise 5 bytes/s
+2026-10-03T21:30:59.570Z fault on: trunk loses 0.02% of bytes
+2026-10-03T21:41:00.192Z fault off: trunk loses 0.02% of bytes
+2026-10-03T21:47:00.563Z fault on: box cable pulled
+2026-10-03T21:48:00.619Z fault off: box cable pulled
+2026-10-03T22:07:01.903Z hour 11: 0 gaps, box 101 MB, driver 32 MB
+2026-10-03T22:09:02.026Z fault on: MS/TP device 4 off
+2026-10-03T22:14:02.336Z fault off: MS/TP device 4 off
+2026-10-03T22:14:12.347Z segment finished; the next run continues from here
+2026-10-03T22:16:13.967Z resuming after 2 min away
+2026-10-03T22:16:14.079Z MS/TP trunk: 20 devices, box port /dev/pts/0
+2026-10-03T22:16:28.633Z running until 2026-10-04T11:06:52.236Z
+2026-10-03T22:18:58.790Z fault on: trunk noise 5 bytes/s
+2026-10-03T22:26:59.293Z fault on: server errors
+2026-10-03T22:28:59.423Z fault off: trunk noise 5 bytes/s
+2026-10-03T22:30:59.543Z fault on: trunk loses 0.02% of bytes
+2026-10-03T22:36:59.915Z fault off: server errors
+2026-10-03T22:36:59.915Z fault on: driver killed
+2026-10-03T22:40:00.118Z fault off: driver killed
+2026-10-03T22:41:00.183Z fault off: trunk loses 0.02% of bytes
+2026-10-03T22:47:00.551Z fault on: box cable pulled
+2026-10-03T22:47:00.552Z fault on: server hangs
+2026-10-03T22:48:00.606Z fault off: box cable pulled
+2026-10-03T22:50:00.727Z fault off: server hangs
+2026-10-03T22:52:00.850Z fault on: box killed
+2026-10-03T22:54:40.253Z fault off: box killed
+2026-10-03T23:07:01.144Z hour 12: 0 gaps, box 94 MB, driver 32 MB
+2026-10-03T23:09:01.270Z fault on: MS/TP device 4 off
+2026-10-03T23:14:01.580Z fault off: MS/TP device 4 off
+2026-10-03T23:19:01.884Z fault on: trunk noise 5 bytes/s
+2026-10-03T23:29:02.511Z fault off: trunk noise 5 bytes/s
+2026-10-03T23:30:52.616Z fault on: trunk loses 0.02% of bytes
+2026-10-03T23:40:53.240Z fault off: trunk loses 0.02% of bytes
+2026-10-03T23:46:53.612Z fault on: box cable pulled
+2026-10-03T23:47:53.668Z fault off: box cable pulled
+2026-10-04T00:06:54.971Z hour 13: 0 gaps, box 105 MB, driver 32 MB
+2026-10-04T00:08:55.091Z fault on: MS/TP device 4 off
+2026-10-04T00:13:55.406Z fault off: MS/TP device 4 off
+2026-10-04T00:18:55.715Z fault on: trunk noise 5 bytes/s
+2026-10-04T00:26:56.212Z fault on: server errors
+2026-10-04T00:28:56.338Z fault off: trunk noise 5 bytes/s
+2026-10-04T00:30:56.455Z fault on: trunk loses 0.02% of bytes
+2026-10-04T00:36:56.830Z fault off: server errors
+2026-10-04T00:40:57.082Z fault off: trunk loses 0.02% of bytes
+2026-10-04T00:46:57.453Z fault on: box cable pulled
+2026-10-04T00:47:57.509Z fault off: box cable pulled
+2026-10-04T01:06:58.805Z hour 14: 0 gaps, box 105 MB, driver 32 MB
+2026-10-04T01:08:58.931Z fault on: MS/TP device 4 off
+2026-10-04T01:13:59.241Z fault off: MS/TP device 4 off
+2026-10-04T01:18:59.549Z fault on: trunk noise 5 bytes/s
+2026-10-04T01:29:00.176Z fault off: trunk noise 5 bytes/s
+2026-10-04T01:31:00.296Z fault on: trunk loses 0.02% of bytes
+2026-10-04T01:41:00.921Z fault off: trunk loses 0.02% of bytes
+2026-10-04T01:47:01.291Z fault on: box cable pulled
+2026-10-04T01:47:01.292Z fault on: server hangs
+2026-10-04T01:48:01.347Z fault off: box cable pulled
+2026-10-04T01:50:01.466Z fault off: server hangs
+2026-10-04T02:06:52.625Z hour 15: 0 gaps, box 106 MB, driver 32 MB
+2026-10-04T02:08:52.748Z fault on: MS/TP device 4 off
+2026-10-04T02:13:53.060Z fault off: MS/TP device 4 off
+2026-10-04T02:18:53.368Z fault on: trunk noise 5 bytes/s
+2026-10-04T02:21:53.548Z fault on: clock +5 min
+2026-10-04T02:23:53.675Z fault off: clock +5 min
+2026-10-04T02:26:53.866Z fault on: server errors
+2026-10-04T02:28:53.992Z fault off: trunk noise 5 bytes/s
+2026-10-04T02:30:54.109Z fault on: trunk loses 0.02% of bytes
+2026-10-04T02:36:54.480Z fault off: server errors
+2026-10-04T02:36:54.480Z fault on: driver killed
+2026-10-04T02:39:54.683Z fault off: driver killed
+2026-10-04T02:40:54.748Z fault off: trunk loses 0.02% of bytes
+2026-10-04T02:46:55.118Z fault on: box cable pulled
+2026-10-04T02:47:55.173Z fault off: box cable pulled
+2026-10-04T03:06:56.484Z hour 16: 0 gaps, box 103 MB, driver 33 MB
+2026-10-04T03:08:56.608Z fault on: MS/TP device 4 off
+2026-10-04T03:13:56.918Z fault off: MS/TP device 4 off
+2026-10-04T03:18:57.223Z fault on: trunk noise 5 bytes/s
+2026-10-04T03:28:57.847Z fault off: trunk noise 5 bytes/s
+2026-10-04T03:30:57.962Z fault on: trunk loses 0.02% of bytes
+2026-10-04T03:40:58.589Z fault off: trunk loses 0.02% of bytes
+2026-10-04T03:46:18.916Z segment finished; the next run continues from here
+2026-10-04T03:48:17.812Z resuming after 2 min away
+2026-10-04T03:48:17.924Z MS/TP trunk: 20 devices, box port /dev/pts/0
+2026-10-04T03:48:32.570Z running until 2026-10-04T11:06:52.236Z
+2026-10-04T04:06:53.835Z hour 17: 0 gaps, box 96 MB, driver 32 MB
+2026-10-04T04:08:53.956Z fault on: MS/TP device 4 off
+2026-10-04T04:13:54.267Z fault off: MS/TP device 4 off
+2026-10-04T04:18:54.574Z fault on: trunk noise 5 bytes/s
+2026-10-04T04:26:55.073Z fault on: server errors
+2026-10-04T04:28:55.203Z fault off: trunk noise 5 bytes/s
+2026-10-04T04:30:55.321Z fault on: trunk loses 0.02% of bytes
+2026-10-04T04:36:55.699Z fault off: server errors
+2026-10-04T04:40:55.949Z fault off: trunk loses 0.02% of bytes
+2026-10-04T04:46:56.322Z fault on: box cable pulled
+2026-10-04T04:46:56.324Z fault on: server hangs
+2026-10-04T04:47:56.381Z fault off: box cable pulled
+2026-10-04T04:49:56.499Z fault off: server hangs
+2026-10-04T04:51:56.621Z fault on: box killed
+2026-10-04T04:54:36.106Z fault off: box killed
+2026-10-04T05:06:57.007Z hour 18: 0 gaps, box 93 MB, driver 33 MB
+2026-10-04T05:08:57.130Z fault on: MS/TP device 4 off
+2026-10-04T05:13:57.442Z fault off: MS/TP device 4 off
+2026-10-04T05:18:57.746Z fault on: trunk noise 5 bytes/s
+2026-10-04T05:28:58.372Z fault off: trunk noise 5 bytes/s
+2026-10-04T05:30:58.491Z fault on: trunk loses 0.02% of bytes
+2026-10-04T05:40:59.122Z fault off: trunk loses 0.02% of bytes
+2026-10-04T05:46:59.495Z fault on: box cable pulled
+2026-10-04T05:47:59.549Z fault off: box cable pulled
+2026-10-04T06:07:00.844Z hour 19: 0 gaps, box 105 MB, driver 33 MB
+2026-10-04T06:09:00.967Z fault on: MS/TP device 4 off
+2026-10-04T06:14:01.282Z fault off: MS/TP device 4 off
+2026-10-04T06:19:01.591Z fault on: trunk noise 5 bytes/s
+2026-10-04T06:27:02.086Z fault on: server errors
+2026-10-04T06:29:02.214Z fault off: trunk noise 5 bytes/s
+2026-10-04T06:30:52.323Z fault on: trunk loses 0.02% of bytes
+2026-10-04T06:36:52.699Z fault on: driver killed
+2026-10-04T06:37:02.731Z fault off: server errors
+2026-10-04T06:39:52.907Z fault off: driver killed
+2026-10-04T06:40:52.971Z fault off: trunk loses 0.02% of bytes
+2026-10-04T06:46:53.344Z fault on: box cable pulled
+2026-10-04T06:47:53.398Z fault off: box cable pulled
+2026-10-04T07:06:54.721Z hour 20: 0 gaps, box 105 MB, driver 33 MB
+2026-10-04T07:08:54.847Z fault on: MS/TP device 4 off
+2026-10-04T07:13:55.162Z fault off: MS/TP device 4 off
+2026-10-04T07:18:55.469Z fault on: trunk noise 5 bytes/s
+2026-10-04T07:28:56.098Z fault off: trunk noise 5 bytes/s
+2026-10-04T07:30:56.217Z fault on: trunk loses 0.02% of bytes
+2026-10-04T07:40:56.844Z fault off: trunk loses 0.02% of bytes
+2026-10-04T07:46:57.217Z fault on: box cable pulled
+2026-10-04T07:46:57.218Z fault on: server hangs
+2026-10-04T07:47:57.271Z fault off: box cable pulled
+2026-10-04T07:49:57.389Z fault off: server hangs
+2026-10-04T08:06:58.570Z hour 21: 0 gaps, box 106 MB, driver 33 MB
+2026-10-04T08:08:58.695Z fault on: MS/TP device 4 off
+2026-10-04T08:13:59.007Z fault off: MS/TP device 4 off
+2026-10-04T08:18:59.315Z fault on: trunk noise 5 bytes/s
+2026-10-04T08:26:59.815Z fault on: server errors
+2026-10-04T08:28:59.943Z fault off: trunk noise 5 bytes/s
+2026-10-04T08:31:00.060Z fault on: trunk loses 0.02% of bytes
+2026-10-04T08:37:00.437Z fault off: server errors
+2026-10-04T08:41:00.687Z fault off: trunk loses 0.02% of bytes
+2026-10-04T08:47:01.058Z fault on: box cable pulled
+2026-10-04T08:48:01.113Z fault off: box cable pulled
+2026-10-04T09:06:52.400Z hour 22: 0 gaps, box 106 MB, driver 33 MB
+2026-10-04T09:08:52.526Z fault on: MS/TP device 4 off
+2026-10-04T09:13:52.839Z fault off: MS/TP device 4 off
+2026-10-04T09:18:23.116Z segment finished; the next run continues from here
+2026-10-04T09:20:22.442Z resuming after 2 min away
+2026-10-04T09:20:22.552Z MS/TP trunk: 20 devices, box port /dev/pts/0
+2026-10-04T09:20:37.359Z running until 2026-10-04T11:06:52.236Z
+2026-10-04T09:30:58.020Z fault on: trunk loses 0.02% of bytes
+2026-10-04T09:40:58.651Z fault off: trunk loses 0.02% of bytes
+2026-10-04T09:46:59.020Z fault on: box cable pulled
+2026-10-04T09:47:59.077Z fault off: box cable pulled
+2026-10-04T10:07:00.432Z hour 23: 0 gaps, box 96 MB, driver 32 MB
+2026-10-04T10:09:00.555Z fault on: MS/TP device 4 off
+2026-10-04T10:14:00.870Z fault off: MS/TP device 4 off
+2026-10-04T10:19:01.176Z fault on: trunk noise 5 bytes/s
+2026-10-04T10:22:01.357Z fault on: clock +5 min
+2026-10-04T10:24:01.485Z fault off: clock +5 min
+2026-10-04T10:27:01.677Z fault on: server errors
+2026-10-04T10:29:01.807Z fault off: trunk noise 5 bytes/s
+2026-10-04T10:31:01.924Z fault on: trunk loses 0.02% of bytes
+2026-10-04T10:36:52.283Z fault on: driver killed
+2026-10-04T10:37:02.313Z fault off: server errors
+2026-10-04T10:39:52.489Z fault off: driver killed
+2026-10-04T10:41:02.565Z fault off: trunk loses 0.02% of bytes
+2026-10-04T10:46:52.927Z fault on: box cable pulled
+2026-10-04T10:46:52.928Z fault on: server hangs
+2026-10-04T10:47:52.983Z fault off: box cable pulled
+2026-10-04T10:49:53.101Z fault off: server hangs
+2026-10-04T10:51:53.226Z fault on: box killed
+2026-10-04T10:54:32.756Z fault off: box killed
+2026-10-04T11:10:03.460Z FINISHED: PASS {"kind":"mstp","loss":{"box":343680,"server":343680,"missing":0,"extra":0,"duplicates":0,"box_dup_rows":0},"gaps":0,"gap_examples":[],"max_rate":["n/a",0],"hours":24,"points":240,"samples":343680,"outages":[{"from":1791045667641,"to":1791045797712},{"from":1791065652347,"to":1791065773966},{"from":1791085578916,"to":1791085697812},{"from":1791105503115,"to":1791105622442}],"unexpected_box_stops":0}

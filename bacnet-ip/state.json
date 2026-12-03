@@ -1,0 +1,2559 @@
+{
+ "start": 1790876687194,
+ "end": 1790963087194,
+ "faults": [
+  {
+   "device": "bacnet://1201",
+   "from": 1790876811027,
+   "to": 1790877111306,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790877231403,
+   "to": 1790877321478,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790877411572,
+   "to": 1790878012113,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790878132219,
+   "to": 1790878732802,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790878852913,
+   "to": 1790879453460,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790879513509,
+   "to": 1790879813795,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790879873846,
+   "to": 1790880054023,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790879873846,
+   "to": 1790880054023,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790879873846,
+   "to": 1790880054023,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790880114070,
+   "to": 1790880134091,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790880414435,
+   "to": 1790880714701,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790880834816,
+   "to": 1790880924901,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790881014983,
+   "to": 1790881615546,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790881495434,
+   "to": 1790882096012,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790881735653,
+   "to": 1790882336252,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790882456369,
+   "to": 1790883057111,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790883117156,
+   "to": 1790883417414,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790883467458,
+   "to": 1790883647619,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790883467458,
+   "to": 1790883647619,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790883467458,
+   "to": 1790883647619,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790883707665,
+   "to": 1790883727686,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790884008019,
+   "to": 1790884308304,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790884428422,
+   "to": 1790884518497,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790884608587,
+   "to": 1790885209171,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790885329277,
+   "to": 1790885929894,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790886049989,
+   "to": 1790886650540,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790886290189,
+   "to": 1790886470367,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790886710593,
+   "to": 1790887010875,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790887070921,
+   "to": 1790887251091,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790887070921,
+   "to": 1790887251091,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790887070921,
+   "to": 1790887251091,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790887311145,
+   "to": 1790887331162,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790887611475,
+   "to": 1790887911781,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790888031885,
+   "to": 1790888121962,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790888212044,
+   "to": 1790888812609,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790888692491,
+   "to": 1790889293088,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790888932722,
+   "to": 1790889533344,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790889293088,
+   "to": 1790889473265,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790889653462,
+   "to": 1790890254044,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790890314092,
+   "to": 1790890614381,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790890674427,
+   "to": 1790890854600,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790890674427,
+   "to": 1790890854600,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790890674427,
+   "to": 1790890854600,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790890914642,
+   "to": 1790890934743,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790891215078,
+   "to": 1790891515375,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790891635478,
+   "to": 1790891725570,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790891815667,
+   "to": 1790892416220,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790892536327,
+   "to": 1790893136913,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790893257023,
+   "to": 1790893857548,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790893907583,
+   "to": 1790894207862,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790894267916,
+   "to": 1790894448081,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790894267916,
+   "to": 1790894448081,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790894267916,
+   "to": 1790894448081,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790894508135,
+   "to": 1790894528151,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790894808470,
+   "to": 1790895108764,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790895228883,
+   "to": 1790895318950,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790895409035,
+   "to": 1790896009685,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790895889558,
+   "to": 1790896490154,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790896129790,
+   "to": 1790896730396,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790896790454,
+   "to": 1790897161784,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790896865795,
+   "to": 1790897469474,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790897096002,
+   "to": 1790897276185,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790897396300,
+   "to": 1790897549538,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790897509505,
+   "to": 1790897809789,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790897869831,
+   "to": 1790898049991,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790897869831,
+   "to": 1790898049991,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790897869831,
+   "to": 1790898049991,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790898110044,
+   "to": 1790898130067,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790898410454,
+   "to": 1790898710715,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790898830834,
+   "to": 1790898920921,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790899011014,
+   "to": 1790899611621,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790899731718,
+   "to": 1790900332323,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790900452426,
+   "to": 1790901053025,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790901113066,
+   "to": 1790901413362,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790901473407,
+   "to": 1790901653580,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790901473407,
+   "to": 1790901653580,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790901473407,
+   "to": 1790901653580,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790901713632,
+   "to": 1790901733654,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790902014018,
+   "to": 1790902314312,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790902434422,
+   "to": 1790902524500,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790902614596,
+   "to": 1790903215193,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": "*",
+   "from": 1790902794770,
+   "to": 1790903514894,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790903095072,
+   "to": 1790903695664,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790903335307,
+   "to": 1790903935921,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790903695664,
+   "to": 1790903875853,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790904056050,
+   "to": 1790904656635,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790904716685,
+   "to": 1790905016973,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790905077020,
+   "to": 1790905257168,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790905077020,
+   "to": 1790905257168,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790905077020,
+   "to": 1790905257168,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790905307204,
+   "to": 1790905327227,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790905607583,
+   "to": 1790905907878,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790906027987,
+   "to": 1790906118066,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790906208154,
+   "to": 1790906808730,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790906928837,
+   "to": 1790907529449,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790907649573,
+   "to": 1790908250131,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790907889788,
+   "to": 1790908069966,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790908310181,
+   "to": 1790908610470,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790908670509,
+   "to": 1790908850666,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790908670509,
+   "to": 1790908850666,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790908670509,
+   "to": 1790908850666,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790908910720,
+   "to": 1790908930742,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790909211121,
+   "to": 1790909511416,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790909631524,
+   "to": 1790909721600,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790909811686,
+   "to": 1790910412226,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790910292105,
+   "to": 1790910892699,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790910532327,
+   "to": 1790911132966,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790911253092,
+   "to": 1790911853662,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790911913700,
+   "to": 1790912213994,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790912274048,
+   "to": 1790912454211,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790912274048,
+   "to": 1790912454211,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790912274048,
+   "to": 1790912454211,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790912514252,
+   "to": 1790912534275,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790912814628,
+   "to": 1790913114922,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790913235023,
+   "to": 1790913325112,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790913415208,
+   "to": 1790914015800,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790914135914,
+   "to": 1790914736560,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790914856688,
+   "to": 1790915457295,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790915507338,
+   "to": 1790915807618,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790915867663,
+   "to": 1790916047818,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790915867663,
+   "to": 1790916047818,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790915867663,
+   "to": 1790916047818,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790916107866,
+   "to": 1790916127889,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790916408246,
+   "to": 1790916708541,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790916828652,
+   "to": 1790916918722,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": "*",
+   "from": 1790916968776,
+   "to": 1790917348977,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790917052990,
+   "to": 1790917653649,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790917493500,
+   "to": 1790918094073,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790917733720,
+   "to": 1790918334404,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790918094073,
+   "to": 1790918274322,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790918454524,
+   "to": 1790919058264,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790918694801,
+   "to": 1790918874972,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790918995089,
+   "to": 1790919148338,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790919108304,
+   "to": 1790919408630,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790919468684,
+   "to": 1790919648852,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790919468684,
+   "to": 1790919648852,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790919468684,
+   "to": 1790919648852,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790919708899,
+   "to": 1790919728921,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790920009294,
+   "to": 1790920309594,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790920429700,
+   "to": 1790920519844,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790920609929,
+   "to": 1790921210585,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790921330705,
+   "to": 1790921931386,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790922051550,
+   "to": 1790922652186,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790922712240,
+   "to": 1790923012492,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790923072547,
+   "to": 1790923252735,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790923072547,
+   "to": 1790923252735,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790923072547,
+   "to": 1790923252735,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790923312798,
+   "to": 1790923332819,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790923613180,
+   "to": 1790923913469,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790924033580,
+   "to": 1790924123666,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790924213763,
+   "to": 1790924814390,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790924694237,
+   "to": 1790925294864,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790924934489,
+   "to": 1790925535090,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790925655205,
+   "to": 1790926255987,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790926316108,
+   "to": 1790926616452,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790926676506,
+   "to": 1790926856674,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790926676506,
+   "to": 1790926856674,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790926676506,
+   "to": 1790926856674,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790926916728,
+   "to": 1790926936750,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790927217123,
+   "to": 1790927517423,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790927627520,
+   "to": 1790927717607,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790927807700,
+   "to": 1790928408324,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790928528420,
+   "to": 1790929129076,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790929249163,
+   "to": 1790929849758,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790929489397,
+   "to": 1790929669579,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790929909808,
+   "to": 1790930210107,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790930270203,
+   "to": 1790930450428,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790930270203,
+   "to": 1790930450428,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790930270203,
+   "to": 1790930450428,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790930510473,
+   "to": 1790930530478,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790930810878,
+   "to": 1790931111154,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790931231268,
+   "to": 1790931321347,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790931411477,
+   "to": 1790932012207,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": "*",
+   "from": 1790931591702,
+   "to": 1790932311856,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790931892078,
+   "to": 1790932492814,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790932132320,
+   "to": 1790932733070,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790932492814,
+   "to": 1790932673001,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790932853252,
+   "to": 1790933453852,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790933513884,
+   "to": 1790933814178,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790933874232,
+   "to": 1790934054394,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790933874232,
+   "to": 1790934054394,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790933874232,
+   "to": 1790934054394,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790934114441,
+   "to": 1790934134463,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790934414816,
+   "to": 1790934715111,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790934835229,
+   "to": 1790934925373,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790935015455,
+   "to": 1790935616076,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790935736195,
+   "to": 1790936336791,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790936456901,
+   "to": 1790937057513,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790937107554,
+   "to": 1790937407883,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "*",
+   "from": 1790937417894,
+   "to": 1790937792771,
+   "why": "test machine restart"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790937497082,
+   "to": 1790937677261,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790937497082,
+   "to": 1790937677261,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790937497082,
+   "to": 1790937677261,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790937707270,
+   "to": 1790937727284,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790938007701,
+   "to": 1790938307973,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790938428092,
+   "to": 1790938518177,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790938608276,
+   "to": 1790939208872,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790939088746,
+   "to": 1790939689383,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790939328986,
+   "to": 1790939929629,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790940049742,
+   "to": 1790940653528,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790940289975,
+   "to": 1790940470167,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790940590283,
+   "to": 1790940743607,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790940713583,
+   "to": 1790941013884,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790941073940,
+   "to": 1790941254112,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790941073940,
+   "to": 1790941254112,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790941073940,
+   "to": 1790941254112,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790941314157,
+   "to": 1790941334172,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790941614568,
+   "to": 1790941914842,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790942034965,
+   "to": 1790942125037,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790942215136,
+   "to": 1790942815723,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790942935835,
+   "to": 1790943536483,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790943656598,
+   "to": 1790944257192,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790944307223,
+   "to": 1790944607485,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790944667535,
+   "to": 1790944847704,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790944667535,
+   "to": 1790944847704,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790944667535,
+   "to": 1790944847704,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790944907751,
+   "to": 1790944927774,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790945208151,
+   "to": 1790945508463,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790945628571,
+   "to": 1790945718655,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790945808747,
+   "to": 1790946409310,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790946289197,
+   "to": 1790946889769,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790946529405,
+   "to": 1790947130052,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790946889770,
+   "to": 1790947069968,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790947250179,
+   "to": 1790947850792,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790947910834,
+   "to": 1790948211095,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790948271152,
+   "to": 1790948451313,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790948271152,
+   "to": 1790948451313,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790948271152,
+   "to": 1790948451313,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790948511369,
+   "to": 1790948531393,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790948811816,
+   "to": 1790949112123,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790949232237,
+   "to": 1790949322320,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790949412419,
+   "to": 1790950013051,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790950133161,
+   "to": 1790950733768,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790950853887,
+   "to": 1790951454504,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790951094127,
+   "to": 1790951274322,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790951514560,
+   "to": 1790951814866,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790951874923,
+   "to": 1790952055095,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790951874923,
+   "to": 1790952055095,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790951874923,
+   "to": 1790952055095,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790952115152,
+   "to": 1790952135175,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790952415579,
+   "to": 1790952715878,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790952835976,
+   "to": 1790952926067,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790953016167,
+   "to": 1790953616791,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790953496666,
+   "to": 1790954097286,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790953736905,
+   "to": 1790954337550,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790954447665,
+   "to": 1790955048271,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790955108323,
+   "to": 1790955408612,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790955468666,
+   "to": 1790955648829,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790955468666,
+   "to": 1790955648829,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790955468666,
+   "to": 1790955648829,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790955708883,
+   "to": 1790955728897,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790956009294,
+   "to": 1790956309569,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790956429683,
+   "to": 1790956519774,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790956609874,
+   "to": 1790957210491,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": null,
+   "from": 1790957330611,
+   "to": 1790957931265,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790957941276,
+   "to": 1790958322022,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790958056384,
+   "to": 1790958656961,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790958717011,
+   "to": 1790959017351,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790959067389,
+   "to": 1790959247568,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790959067389,
+   "to": 1790959247568,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790959067389,
+   "to": 1790959247568,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790959307623,
+   "to": 1790959327645,
+   "why": "I-Am storm"
+  },
+  {
+   "device": "bacnet://1201",
+   "from": 1790959608118,
+   "to": 1790959908417,
+   "why": "device 1201 off"
+  },
+  {
+   "device": "bacnet://20005",
+   "from": 1790960028536,
+   "to": 1790960118623,
+   "why": "device 20005 reboot"
+  },
+  {
+   "device": null,
+   "from": 1790960208716,
+   "to": 1790960809322,
+   "why": "20% loss to 1205"
+  },
+  {
+   "device": "*",
+   "from": 1790960388893,
+   "to": 1790961109019,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790960689204,
+   "to": 1790961289798,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790960929435,
+   "to": 1790961530049,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790961289798,
+   "to": 1790961469975,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790961650166,
+   "to": 1790962253937,
+   "why": "device 1206 slow"
+  },
+  {
+   "device": null,
+   "from": 1790961890385,
+   "to": 1790962070579,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790962190700,
+   "to": 1790962344056,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://1100",
+   "from": 1790962314032,
+   "to": 1790962614345,
+   "why": "device 1100 errors"
+  },
+  {
+   "device": "bacnet://1202/analog-input:1",
+   "from": 1790962674399,
+   "to": 1790962854572,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:2",
+   "from": 1790962674399,
+   "to": 1790962854572,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": "bacnet://1202/analog-input:3",
+   "from": 1790962674399,
+   "to": 1790962854572,
+   "why": "device 1202 odd values"
+  },
+  {
+   "device": null,
+   "from": 1790962914624,
+   "to": 1790962934646,
+   "why": "I-Am storm"
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 1,
+   "at": "2026-10-01T18:44:54.267Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 112,
+   "driver_rss_mb": 33,
+   "samples": 30496,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 3791,
+    "read_errors": 11,
+    "samples": 30496,
+    "cov_samples": 0,
+    "last_read": 1790880269768,
+    "missed_slots": 0,
+    "point_errors": 9,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 34
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 2,
+   "at": "2026-10-01T19:44:47.882Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 60896,
+   "backlog": 114,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 7260,
+    "read_errors": 22,
+    "samples": 60896,
+    "cov_samples": 0,
+    "last_read": 1790883869748,
+    "missed_slots": 0,
+    "point_errors": 18,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 68
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 3,
+   "at": "2026-10-01T20:44:51.344Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 91288,
+   "backlog": 83,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 10728,
+    "read_errors": 33,
+    "samples": 91288,
+    "cov_samples": 0,
+    "last_read": 1790887469650,
+    "missed_slots": 0,
+    "point_errors": 27,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 102
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 4,
+   "at": "2026-10-01T21:44:54.944Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 121688,
+   "backlog": 40,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 14197,
+    "read_errors": 44,
+    "samples": 121688,
+    "cov_samples": 0,
+    "last_read": 1790891069635,
+    "missed_slots": 0,
+    "point_errors": 36,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 136
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 5,
+   "at": "2026-10-01T22:44:48.327Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 152088,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 17666,
+    "read_errors": 55,
+    "samples": 152088,
+    "cov_samples": 0,
+    "last_read": 1790894669600,
+    "missed_slots": 0,
+    "point_errors": 45,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 170
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 6,
+   "at": "2026-10-01T23:44:50.297Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 33,
+   "samples": 182363,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1223,
+    "read_errors": 4,
+    "samples": 7571,
+    "cov_samples": 0,
+    "last_read": 1790898269764,
+    "missed_slots": 0,
+    "point_errors": 9,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 11
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 7,
+   "at": "2026-10-02T00:44:53.874Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 212755,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 4691,
+    "read_errors": 15,
+    "samples": 37963,
+    "cov_samples": 0,
+    "last_read": 1790901869546,
+    "missed_slots": 0,
+    "point_errors": 18,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 45
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 8,
+   "at": "2026-10-02T01:44:47.437Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 33,
+   "samples": 244173,
+   "backlog": 59,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 8278,
+    "read_errors": 26,
+    "samples": 69381,
+    "cov_samples": 0,
+    "last_read": 1790905469766,
+    "missed_slots": 0,
+    "point_errors": 27,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 79
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 9,
+   "at": "2026-10-02T02:44:50.967Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 274565,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 11746,
+    "read_errors": 37,
+    "samples": 99773,
+    "cov_samples": 0,
+    "last_read": 1790909069674,
+    "missed_slots": 0,
+    "point_errors": 36,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 113
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 10,
+   "at": "2026-10-02T03:44:54.493Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 304957,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 15214,
+    "read_errors": 48,
+    "samples": 130165,
+    "cov_samples": 0,
+    "last_read": 1790912669785,
+    "missed_slots": 0,
+    "point_errors": 45,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 147
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 11,
+   "at": "2026-10-02T04:44:48.111Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 335357,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 18683,
+    "read_errors": 59,
+    "samples": 160565,
+    "cov_samples": 0,
+    "last_read": 1790916269712,
+    "missed_slots": 0,
+    "point_errors": 54,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 181
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 12,
+   "at": "2026-10-02T05:44:49.152Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 33,
+   "samples": 365367,
+   "backlog": 32,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1172,
+    "read_errors": 4,
+    "samples": 7571,
+    "cov_samples": 0,
+    "last_read": 1790919869728,
+    "missed_slots": 0,
+    "point_errors": 9,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 11
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 13,
+   "at": "2026-10-02T06:44:53.029Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 33,
+   "samples": 395759,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 4640,
+    "read_errors": 15,
+    "samples": 37963,
+    "cov_samples": 0,
+    "last_read": 1790923469805,
+    "missed_slots": 0,
+    "point_errors": 18,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 45
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 14,
+   "at": "2026-10-02T07:44:56.968Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 33,
+   "samples": 426159,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 8109,
+    "read_errors": 26,
+    "samples": 68363,
+    "cov_samples": 0,
+    "last_read": 1790927069657,
+    "missed_slots": 0,
+    "point_errors": 27,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 79
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 15,
+   "at": "2026-10-02T08:44:50.724Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 456551,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 11577,
+    "read_errors": 37,
+    "samples": 98755,
+    "cov_samples": 0,
+    "last_read": 1790930669558,
+    "missed_slots": 0,
+    "point_errors": 36,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 113
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 16,
+   "at": "2026-10-02T09:44:54.670Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 487961,
+   "backlog": 114,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 15164,
+    "read_errors": 48,
+    "samples": 130165,
+    "cov_samples": 0,
+    "last_read": 1790934269590,
+    "missed_slots": 0,
+    "point_errors": 45,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 147
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 17,
+   "at": "2026-10-02T10:44:47.546Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 94,
+   "driver_rss_mb": 33,
+   "samples": 518041,
+   "backlog": 240,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 803,
+    "read_errors": 0,
+    "samples": 3743,
+    "cov_samples": 0,
+    "last_read": 1790937869658,
+    "missed_slots": 0,
+    "point_errors": 12,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 18,
+   "at": "2026-10-02T11:44:54.416Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 33,
+   "samples": 548433,
+   "backlog": 114,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1142,
+    "read_errors": 4,
+    "samples": 7571,
+    "cov_samples": 0,
+    "last_read": 1790941469541,
+    "missed_slots": 0,
+    "point_errors": 9,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 11
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 19,
+   "at": "2026-10-02T12:44:48.019Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 578833,
+   "backlog": 114,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 4611,
+    "read_errors": 15,
+    "samples": 37971,
+    "cov_samples": 0,
+    "last_read": 1790945069599,
+    "missed_slots": 0,
+    "point_errors": 18,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 45
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 20,
+   "at": "2026-10-02T13:44:51.655Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 609225,
+   "backlog": 67,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 8079,
+    "read_errors": 26,
+    "samples": 68363,
+    "cov_samples": 0,
+    "last_read": 1790948669582,
+    "missed_slots": 0,
+    "point_errors": 27,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 79
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 21,
+   "at": "2026-10-02T14:44:55.421Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 639625,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 11548,
+    "read_errors": 37,
+    "samples": 98763,
+    "cov_samples": 0,
+    "last_read": 1790952269625,
+    "missed_slots": 0,
+    "point_errors": 36,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 113
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 22,
+   "at": "2026-10-02T15:44:49.147Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 107,
+   "driver_rss_mb": 33,
+   "samples": 670025,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 15017,
+    "read_errors": 48,
+    "samples": 129163,
+    "cov_samples": 0,
+    "last_read": 1790955869612,
+    "missed_slots": 0,
+    "point_errors": 45,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 147
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 23,
+   "at": "2026-10-02T16:44:47.975Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 699956,
+   "backlog": 75,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1829,
+    "read_errors": 4,
+    "samples": 12701,
+    "cov_samples": 0,
+    "last_read": 1790959469769,
+    "missed_slots": 0,
+    "point_errors": 9,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "late_reads": 1,
+    "retries": 11
+   },
+   "lanes_behind": []
+  }
+ ],
+ "outages": [
+  {
+   "from": 1790896790454,
+   "to": 1790896861784
+  },
+  {
+   "from": 1790916968776,
+   "to": 1790917048977
+  },
+  {
+   "from": 1790937417894,
+   "to": 1790937492771
+  },
+  {
+   "from": 1790957941276,
+   "to": 1790958022022
+  }
+ ],
+ "done": {
+  "0:offline": true,
+  "0:reboot": true,
+  "0:drop": true,
+  "0:netloss": true,
+  "0:slow": true,
+  "0:error": true,
+  "0:odd": true,
+  "0:storm": true,
+  "1:offline": true,
+  "1:reboot": true,
+  "1:drop": true,
+  "1:server500": true,
+  "1:netloss": true,
+  "1:slow": true,
+  "1:error": true,
+  "1:odd": true,
+  "1:storm": true,
+  "2:offline": true,
+  "2:reboot": true,
+  "2:drop": true,
+  "2:netloss": true,
+  "2:slow": true,
+  "2:serverhang": true,
+  "2:error": true,
+  "2:odd": true,
+  "2:storm": true,
+  "3:offline": true,
+  "3:reboot": true,
+  "3:drop": true,
+  "3:server500": true,
+  "3:netloss": true,
+  "3:killdriver": true,
+  "3:slow": true,
+  "3:error": true,
+  "3:odd": true,
+  "3:storm": true,
+  "4:offline": true,
+  "4:reboot": true,
+  "4:drop": true,
+  "4:netloss": true,
+  "4:slow": true,
+  "4:error": true,
+  "4:odd": true,
+  "4:storm": true,
+  "5:offline": true,
+  "5:reboot": true,
+  "5:drop": true,
+  "5:server500": true,
+  "5:netloss": true,
+  "5:slow": true,
+  "5:serverhang": true,
+  "5:killbox": true,
+  "5:error": true,
+  "5:odd": true,
+  "5:storm": true,
+  "6:offline": true,
+  "6:reboot": true,
+  "6:drop": true,
+  "6:netloss": true,
+  "6:slow": true,
+  "6:error": true,
+  "6:odd": true,
+  "6:storm": true,
+  "7:offline": true,
+  "7:reboot": true,
+  "7:drop": true,
+  "7:clock": true,
+  "7:server500": true,
+  "7:netloss": true,
+  "7:killdriver": true,
+  "7:slow": true,
+  "7:error": true,
+  "7:odd": true,
+  "7:storm": true,
+  "8:offline": true,
+  "8:reboot": true,
+  "8:drop": true,
+  "8:netloss": true,
+  "8:slow": true,
+  "8:serverhang": true,
+  "8:error": true,
+  "8:odd": true,
+  "8:storm": true,
+  "9:offline": true,
+  "9:reboot": true,
+  "9:drop": true,
+  "9:server500": true,
+  "9:netloss": true,
+  "9:slow": true,
+  "9:error": true,
+  "9:odd": true,
+  "9:storm": true,
+  "10:offline": true,
+  "10:reboot": true,
+  "10:drop": true,
+  "10:netloss": true,
+  "10:slow": true,
+  "10:error": true,
+  "10:odd": true,
+  "10:storm": true,
+  "11:offline": true,
+  "11:reboot": true,
+  "11:drop": true,
+  "11:server500": true,
+  "11:netloss": true,
+  "11:killdriver": true,
+  "11:slow": true,
+  "11:serverhang": true,
+  "11:killbox": true,
+  "11:error": true,
+  "11:odd": true,
+  "11:storm": true,
+  "12:offline": true,
+  "12:reboot": true,
+  "12:drop": true,
+  "12:netloss": true,
+  "12:slow": true,
+  "12:error": true,
+  "12:odd": true,
+  "12:storm": true,
+  "13:offline": true,
+  "13:reboot": true,
+  "13:drop": true,
+  "13:server500": true,
+  "13:netloss": true,
+  "13:slow": true,
+  "13:error": true,
+  "13:odd": true,
+  "13:storm": true,
+  "14:offline": true,
+  "14:reboot": true,
+  "14:drop": true,
+  "14:netloss": true,
+  "14:slow": true,
+  "14:serverhang": true,
+  "14:error": true,
+  "14:odd": true,
+  "14:storm": true,
+  "15:offline": true,
+  "15:reboot": true,
+  "15:drop": true,
+  "15:clock": true,
+  "15:server500": true,
+  "15:netloss": true,
+  "15:killdriver": true,
+  "15:slow": true,
+  "15:error": true,
+  "15:odd": true,
+  "15:storm": true,
+  "16:offline": true,
+  "16:reboot": true,
+  "16:drop": true,
+  "16:netloss": true,
+  "16:slow": true,
+  "16:error": true,
+  "16:odd": true,
+  "16:storm": true,
+  "17:offline": true,
+  "17:reboot": true,
+  "17:drop": true,
+  "17:server500": true,
+  "17:netloss": true,
+  "17:slow": true,
+  "17:serverhang": true,
+  "17:killbox": true,
+  "17:error": true,
+  "17:odd": true,
+  "17:storm": true,
+  "18:offline": true,
+  "18:reboot": true,
+  "18:drop": true,
+  "18:netloss": true,
+  "18:slow": true,
+  "18:error": true,
+  "18:odd": true,
+  "18:storm": true,
+  "19:offline": true,
+  "19:reboot": true,
+  "19:drop": true,
+  "19:server500": true,
+  "19:netloss": true,
+  "19:killdriver": true,
+  "19:slow": true,
+  "19:error": true,
+  "19:odd": true,
+  "19:storm": true,
+  "20:offline": true,
+  "20:reboot": true,
+  "20:drop": true,
+  "20:netloss": true,
+  "20:slow": true,
+  "20:serverhang": true,
+  "20:error": true,
+  "20:odd": true,
+  "20:storm": true,
+  "21:offline": true,
+  "21:reboot": true,
+  "21:drop": true,
+  "21:server500": true,
+  "21:netloss": true,
+  "21:slow": true,
+  "21:error": true,
+  "21:odd": true,
+  "21:storm": true,
+  "22:offline": true,
+  "22:reboot": true,
+  "22:drop": true,
+  "22:netloss": true,
+  "22:slow": true,
+  "22:error": true,
+  "22:odd": true,
+  "22:storm": true,
+  "23:offline": true,
+  "23:reboot": true,
+  "23:drop": true,
+  "23:clock": true,
+  "23:server500": true,
+  "23:netloss": true,
+  "23:killdriver": true,
+  "23:slow": true,
+  "23:serverhang": true,
+  "23:killbox": true,
+  "23:error": true,
+  "23:odd": true,
+  "23:storm": true
+ },
+ "lastBeat": 1790963084792,
+ "restarts_expected": {
+  "box": 4,
+  "driver": 6
+ },
+ "final": {
+  "kind": "bacnet-ip",
+  "loss": {
+   "box": 732893,
+   "server": 732893,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "box_dup_rows": 0
+  },
+  "gaps": 0,
+  "gap_examples": [],
+  "max_rate": [
+   "CUP-PLANT@10.77.0.10",
+   6
+  ],
+  "hours": 24,
+  "points": 509,
+  "samples": 732893,
+  "outages": [
+   {
+    "from": 1790896790454,
+    "to": 1790896861784
+   },
+   {
+    "from": 1790916968776,
+    "to": 1790917048977
+   },
+   {
+    "from": 1790937417894,
+    "to": 1790937492771
+   },
+   {
+    "from": 1790957941276,
+    "to": 1790958022022
+   }
+  ],
+  "unexpected_box_stops": 0
+ },
+ "pass": true,
+ "finished": true
+}

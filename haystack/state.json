@@ -1,0 +1,1924 @@
+{
+ "start": 1790938371031,
+ "end": 1791024771031,
+ "faults": [
+  {
+   "device": "haystack://hs-01",
+   "from": 1790938492552,
+   "to": 1790938792873,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790939093153,
+   "to": 1790939693738,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790939813851,
+   "to": 1790940414464,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790940534582,
+   "to": 1790940594630,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790940774841,
+   "to": 1790940834895,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790941555584,
+   "to": 1790941855881,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790942096174,
+   "to": 1790942396558,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790942696843,
+   "to": 1790943297449,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790943177304,
+   "to": 1790943777918,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790943417567,
+   "to": 1790944018127,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790944138249,
+   "to": 1790944198290,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790944378456,
+   "to": 1790944438511,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790945159245,
+   "to": 1790945459529,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790945699808,
+   "to": 1790946000138,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790946300416,
+   "to": 1790946901001,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790947011108,
+   "to": 1790947611776,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790947731881,
+   "to": 1790947791937,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790947972173,
+   "to": 1790948032221,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790947972174,
+   "to": 1790948152338,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790948752926,
+   "to": 1790949053189,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790949293470,
+   "to": 1790949593806,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790949894081,
+   "to": 1790950494662,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790950374537,
+   "to": 1790950975141,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790950614765,
+   "to": 1790951215379,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790950975141,
+   "to": 1790951155310,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790951335498,
+   "to": 1790951395551,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790951575716,
+   "to": 1790951635772,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790952356612,
+   "to": 1790952656879,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790952897145,
+   "to": 1790953197525,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790953497819,
+   "to": 1790954098388,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790954218497,
+   "to": 1790954819146,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790954939262,
+   "to": 1790954999312,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790955179486,
+   "to": 1790955239535,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790955960233,
+   "to": 1790956260527,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790956500793,
+   "to": 1790956801100,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790957091369,
+   "to": 1790957691976,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790957571854,
+   "to": 1790958172442,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790957812074,
+   "to": 1790958412701,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790958472764,
+   "to": 1790958852442,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790958553837,
+   "to": 1790958614165,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790958774348,
+   "to": 1790958834403,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790958774349,
+   "to": 1790958954515,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790959074616,
+   "to": 1790959225819,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790959556150,
+   "to": 1790959856512,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790960096825,
+   "to": 1790960397196,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790960697483,
+   "to": 1790961298047,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790961418155,
+   "to": 1790962018807,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790962138923,
+   "to": 1790962198978,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790962379147,
+   "to": 1790962439201,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790963159941,
+   "to": 1790963460245,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790963700511,
+   "to": 1790964000820,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790964291105,
+   "to": 1790964891622,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1790964471270,
+   "to": 1790965191388,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790964771503,
+   "to": 1790965372109,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790965011737,
+   "to": 1790965612370,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790965372109,
+   "to": 1790965552288,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790965732491,
+   "to": 1790965792540,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790965972720,
+   "to": 1790966032769,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790966753681,
+   "to": 1790967053964,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790967294270,
+   "to": 1790967594594,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790967894875,
+   "to": 1790968495443,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790968615546,
+   "to": 1790969216156,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790969336275,
+   "to": 1790969396325,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790969576499,
+   "to": 1790969636545,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790969576500,
+   "to": 1790969756647,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790970357265,
+   "to": 1790970657553,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790970897803,
+   "to": 1790971198123,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790971498420,
+   "to": 1790972099020,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790971978902,
+   "to": 1790972579511,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790972219137,
+   "to": 1790972819772,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790972939894,
+   "to": 1790972999942,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790973180111,
+   "to": 1790973240166,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790973960838,
+   "to": 1790974261217,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790974491472,
+   "to": 1790974791792,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790975092098,
+   "to": 1790975692729,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790975812838,
+   "to": 1790976413442,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790976533568,
+   "to": 1790976593623,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790976773792,
+   "to": 1790976833841,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790977554579,
+   "to": 1790977854881,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790978095137,
+   "to": 1790978395447,
+   "why": "server off"
+  },
+  {
+   "device": "*",
+   "from": 1790978655695,
+   "to": 1790979028587,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790978730019,
+   "to": 1790979330596,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790979180457,
+   "to": 1790979781027,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790979420678,
+   "to": 1790980021293,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790979781028,
+   "to": 1790979961217,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790980131404,
+   "to": 1790980191459,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790980371611,
+   "to": 1790980431666,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790980371612,
+   "to": 1790980551782,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790980671899,
+   "to": 1790980823117,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1790981153435,
+   "to": 1790981453740,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790981694001,
+   "to": 1790981994311,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790982294549,
+   "to": 1790982895144,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790983015254,
+   "to": 1790983615840,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790983735958,
+   "to": 1790983796013,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790983976180,
+   "to": 1790984036235,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790984756972,
+   "to": 1790985057264,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790985297542,
+   "to": 1790985597844,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790985898129,
+   "to": 1790986498715,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790986378597,
+   "to": 1790986979184,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790986618823,
+   "to": 1790987219431,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790987339550,
+   "to": 1790987399606,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790987579783,
+   "to": 1790987639829,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790988360539,
+   "to": 1790988660833,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790988891110,
+   "to": 1790989191420,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790989491718,
+   "to": 1790990092291,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790990212411,
+   "to": 1790990813011,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790990933137,
+   "to": 1790990993192,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790991173356,
+   "to": 1790991233410,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790991173357,
+   "to": 1790991353522,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790991954144,
+   "to": 1790992254441,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790992494712,
+   "to": 1790992795044,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790993095341,
+   "to": 1790993695924,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1790993275500,
+   "to": 1790993995622,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1790993575803,
+   "to": 1790994176405,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1790993816035,
+   "to": 1790994416657,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1790994176405,
+   "to": 1790994356586,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1790994536763,
+   "to": 1790994596809,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790994776979,
+   "to": 1790994837032,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1790995557760,
+   "to": 1790995858061,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790996098346,
+   "to": 1790996398673,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1790996698928,
+   "to": 1790997299520,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1790997419627,
+   "to": 1790998020162,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1790998140289,
+   "to": 1790998200345,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1790998380528,
+   "to": 1790998440583,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1790998830973,
+   "to": 1790999201574,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1790999153281,
+   "to": 1790999453581,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1790999693870,
+   "to": 1790999994209,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791000294497,
+   "to": 1791000895060,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791000774954,
+   "to": 1791001375523,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791001015161,
+   "to": 1791001615768,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791001735881,
+   "to": 1791001795937,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791001976114,
+   "to": 1791002036168,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791001976115,
+   "to": 1791002156290,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791002276412,
+   "to": 1791002427631,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791002757943,
+   "to": 1791003058234,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791003298502,
+   "to": 1791003598845,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791003899137,
+   "to": 1791004499711,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791004619820,
+   "to": 1791005220428,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791005340552,
+   "to": 1791005400599,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791005580757,
+   "to": 1791005640803,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791006351498,
+   "to": 1791006651787,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791006892052,
+   "to": 1791007192360,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791007492662,
+   "to": 1791008093256,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791007973130,
+   "to": 1791008573731,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791008213361,
+   "to": 1791008813986,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791008573731,
+   "to": 1791008753926,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1791008934098,
+   "to": 1791008994148,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791009174321,
+   "to": 1791009234374,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791009955106,
+   "to": 1791010255377,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791010495666,
+   "to": 1791010795985,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791011096274,
+   "to": 1791011696850,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791011816964,
+   "to": 1791012417593,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791012537723,
+   "to": 1791012597775,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791012777948,
+   "to": 1791012838002,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791012777949,
+   "to": 1791012958113,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791013558702,
+   "to": 1791013858986,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791014099271,
+   "to": 1791014399592,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791014699871,
+   "to": 1791015300414,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": null,
+   "from": 1791015180289,
+   "to": 1791015780850,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791015420534,
+   "to": 1791016021120,
+   "why": "5% network loss"
+  },
+  {
+   "device": null,
+   "from": 1791016131213,
+   "to": 1791016191268,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791016371436,
+   "to": 1791016431493,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791017152209,
+   "to": 1791017452505,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791017692786,
+   "to": 1791017993095,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791018293385,
+   "to": 1791018893989,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1791019004091,
+   "to": 1791019391481,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1791019733604,
+   "to": 1791019793664,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791019973829,
+   "to": 1791020033880,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791020754555,
+   "to": 1791021054859,
+   "why": "10% broken replies"
+  },
+  {
+   "device": "haystack://hs-01",
+   "from": 1791021295139,
+   "to": 1791021595460,
+   "why": "server off"
+  },
+  {
+   "device": null,
+   "from": 1791021895749,
+   "to": 1791022496352,
+   "why": "15% HTTP 500"
+  },
+  {
+   "device": "*",
+   "from": 1791022075930,
+   "to": 1791022796053,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791022376238,
+   "to": 1791022976821,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791022616475,
+   "to": 1791023217089,
+   "why": "5% network loss"
+  },
+  {
+   "device": "*",
+   "from": 1791022976821,
+   "to": 1791023157009,
+   "why": "driver killed"
+  },
+  {
+   "device": null,
+   "from": 1791023337211,
+   "to": 1791023397265,
+   "why": "login tokens expire"
+  },
+  {
+   "device": "haystack://hs-04",
+   "from": 1791023577440,
+   "to": 1791023637496,
+   "why": "server hangs"
+  },
+  {
+   "device": null,
+   "from": 1791023577441,
+   "to": 1791023757610,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791023877729,
+   "to": 1791024028939,
+   "why": "box killed"
+  },
+  {
+   "device": null,
+   "from": 1791024359269,
+   "to": 1791024659544,
+   "why": "10% broken replies"
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 1,
+   "at": "2026-10-02T11:52:56.004Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 25,
+   "samples": 6426,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 273,
+    "read_errors": 6,
+    "samples": 6426,
+    "cov_samples": 0,
+    "last_read": 1790941949661,
+    "missed_slots": 0,
+    "point_errors": 714,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 60
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 2,
+   "at": "2026-10-02T12:52:59.658Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 99,
+   "driver_rss_mb": 25,
+   "samples": 12744,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 507,
+    "read_errors": 12,
+    "samples": 12744,
+    "cov_samples": 0,
+    "last_read": 1790945549511,
+    "missed_slots": 0,
+    "point_errors": 1416,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 120
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 3,
+   "at": "2026-10-02T13:52:53.322Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 99,
+   "driver_rss_mb": 25,
+   "samples": 19062,
+   "backlog": 27,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 741,
+    "read_errors": 18,
+    "samples": 19062,
+    "cov_samples": 0,
+    "last_read": 1790949149667,
+    "missed_slots": 0,
+    "point_errors": 2118,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 180
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 4,
+   "at": "2026-10-02T14:52:57.005Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 25,
+   "samples": 25380,
+   "backlog": 27,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 975,
+    "read_errors": 24,
+    "samples": 25380,
+    "cov_samples": 0,
+    "last_read": 1790952749399,
+    "missed_slots": 0,
+    "point_errors": 2820,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 240
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 5,
+   "at": "2026-10-02T15:53:00.643Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 25,
+   "samples": 31698,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1209,
+    "read_errors": 30,
+    "samples": 31698,
+    "cov_samples": 0,
+    "last_read": 1790956349459,
+    "missed_slots": 0,
+    "point_errors": 3522,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 300
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 6,
+   "at": "2026-10-02T16:52:56.668Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 87,
+   "driver_rss_mb": 25,
+   "samples": 37967,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 87,
+    "read_errors": 0,
+    "samples": 1620,
+    "cov_samples": 0,
+    "last_read": 1790959949569,
+    "missed_slots": 0,
+    "point_errors": 182,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 7,
+   "at": "2026-10-02T17:53:00.361Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 97,
+   "driver_rss_mb": 25,
+   "samples": 44285,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 321,
+    "read_errors": 6,
+    "samples": 7938,
+    "cov_samples": 0,
+    "last_read": 1790963549702,
+    "missed_slots": 0,
+    "point_errors": 884,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 60
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 8,
+   "at": "2026-10-02T18:52:54.120Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 24,
+   "samples": 50819,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 567,
+    "read_errors": 12,
+    "samples": 14472,
+    "cov_samples": 0,
+    "last_read": 1790967149493,
+    "missed_slots": 0,
+    "point_errors": 1610,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 120
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 9,
+   "at": "2026-10-02T19:52:57.662Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 24,
+   "samples": 57137,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 801,
+    "read_errors": 18,
+    "samples": 20790,
+    "cov_samples": 0,
+    "last_read": 1790970749573,
+    "missed_slots": 0,
+    "point_errors": 2312,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 180
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 10,
+   "at": "2026-10-02T20:52:51.332Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 24,
+   "samples": 63455,
+   "backlog": 27,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1035,
+    "read_errors": 24,
+    "samples": 27108,
+    "cov_samples": 0,
+    "last_read": 1790974349739,
+    "missed_slots": 0,
+    "point_errors": 3014,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 240
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 11,
+   "at": "2026-10-02T21:52:55.001Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 104,
+   "driver_rss_mb": 24,
+   "samples": 69773,
+   "backlog": 27,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1269,
+    "read_errors": 30,
+    "samples": 33426,
+    "cov_samples": 0,
+    "last_read": 1790977949465,
+    "missed_slots": 0,
+    "point_errors": 3716,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 300
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 12,
+   "at": "2026-10-02T22:52:53.861Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 89,
+   "driver_rss_mb": 25,
+   "samples": 76037,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 88,
+    "read_errors": 0,
+    "samples": 1620,
+    "cov_samples": 0,
+    "last_read": 1790981549434,
+    "missed_slots": 0,
+    "point_errors": 183,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 13,
+   "at": "2026-10-02T23:52:57.384Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 25,
+   "samples": 82355,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 322,
+    "read_errors": 6,
+    "samples": 7938,
+    "cov_samples": 0,
+    "last_read": 1790985149702,
+    "missed_slots": 0,
+    "point_errors": 885,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 60
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 14,
+   "at": "2026-10-03T00:53:00.962Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 25,
+   "samples": 88673,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 556,
+    "read_errors": 12,
+    "samples": 14256,
+    "cov_samples": 0,
+    "last_read": 1790988749540,
+    "missed_slots": 0,
+    "point_errors": 1587,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 120
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 15,
+   "at": "2026-10-03T01:52:54.564Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 102,
+   "driver_rss_mb": 25,
+   "samples": 94991,
+   "backlog": 27,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 790,
+    "read_errors": 18,
+    "samples": 20574,
+    "cov_samples": 0,
+    "last_read": 1790992349357,
+    "missed_slots": 0,
+    "point_errors": 2289,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 180
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 16,
+   "at": "2026-10-03T02:52:58.193Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 95,
+   "driver_rss_mb": 25,
+   "samples": 101525,
+   "backlog": 27,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1036,
+    "read_errors": 24,
+    "samples": 27108,
+    "cov_samples": 0,
+    "last_read": 1790995949677,
+    "missed_slots": 0,
+    "point_errors": 3015,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 240
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 17,
+   "at": "2026-10-03T03:52:53.723Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 86,
+   "driver_rss_mb": 25,
+   "samples": 107843,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 87,
+    "read_errors": 0,
+    "samples": 1296,
+    "cov_samples": 0,
+    "last_read": 1790999549706,
+    "missed_slots": 0,
+    "point_errors": 144,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 18,
+   "at": "2026-10-03T04:52:58.365Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 90,
+   "driver_rss_mb": 25,
+   "samples": 114161,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 89,
+    "read_errors": 0,
+    "samples": 1620,
+    "cov_samples": 0,
+    "last_read": 1791003149789,
+    "missed_slots": 0,
+    "point_errors": 182,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 19,
+   "at": "2026-10-03T05:52:51.898Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 98,
+   "driver_rss_mb": 25,
+   "samples": 120479,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 323,
+    "read_errors": 6,
+    "samples": 7938,
+    "cov_samples": 0,
+    "last_read": 1791006749561,
+    "missed_slots": 0,
+    "point_errors": 884,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 60
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 20,
+   "at": "2026-10-03T06:52:55.518Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 25,
+   "samples": 126797,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 557,
+    "read_errors": 12,
+    "samples": 14256,
+    "cov_samples": 0,
+    "last_read": 1791010349416,
+    "missed_slots": 0,
+    "point_errors": 1586,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 120
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 21,
+   "at": "2026-10-03T07:52:59.114Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 25,
+   "samples": 133115,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 791,
+    "read_errors": 18,
+    "samples": 20574,
+    "cov_samples": 0,
+    "last_read": 1791013949695,
+    "missed_slots": 0,
+    "point_errors": 2288,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 180
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 22,
+   "at": "2026-10-03T08:52:52.629Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 25,
+   "samples": 139433,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 1025,
+    "read_errors": 24,
+    "samples": 26892,
+    "cov_samples": 0,
+    "last_read": 1791017549530,
+    "missed_slots": 0,
+    "point_errors": 2990,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 240
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 23,
+   "at": "2026-10-03T09:52:54.987Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 92,
+   "driver_rss_mb": 25,
+   "samples": 145706,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 181,
+    "read_errors": 2,
+    "samples": 3816,
+    "cov_samples": 0,
+    "last_read": 1791021149783,
+    "missed_slots": 0,
+    "point_errors": 424,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 30
+   },
+   "lanes_behind": []
+  }
+ ],
+ "outages": [
+  {
+   "from": 1790958472764,
+   "to": 1790958552442
+  },
+  {
+   "from": 1790978655695,
+   "to": 1790978728587
+  },
+  {
+   "from": 1790998830973,
+   "to": 1790998901574
+  },
+  {
+   "from": 1791019004091,
+   "to": 1791019091481
+  }
+ ],
+ "done": {
+  "0:server off": true,
+  "0:15% HTTP 500": true,
+  "0:5% network loss": true,
+  "0:login tokens expire": true,
+  "0:server hangs": true,
+  "0:10% broken replies": true,
+  "1:server off": true,
+  "1:15% HTTP 500": true,
+  "1:server500": true,
+  "1:5% network loss": true,
+  "1:login tokens expire": true,
+  "1:server hangs": true,
+  "1:10% broken replies": true,
+  "2:server off": true,
+  "2:15% HTTP 500": true,
+  "2:5% network loss": true,
+  "2:login tokens expire": true,
+  "2:server hangs": true,
+  "2:serverhang": true,
+  "2:10% broken replies": true,
+  "3:server off": true,
+  "3:15% HTTP 500": true,
+  "3:server500": true,
+  "3:5% network loss": true,
+  "3:killdriver": true,
+  "3:login tokens expire": true,
+  "3:server hangs": true,
+  "3:10% broken replies": true,
+  "4:server off": true,
+  "4:15% HTTP 500": true,
+  "4:5% network loss": true,
+  "4:login tokens expire": true,
+  "4:server hangs": true,
+  "4:10% broken replies": true,
+  "5:server off": true,
+  "5:15% HTTP 500": true,
+  "5:server500": true,
+  "5:5% network loss": true,
+  "5:login tokens expire": true,
+  "5:server hangs": true,
+  "5:serverhang": true,
+  "5:killbox": true,
+  "5:10% broken replies": true,
+  "6:server off": true,
+  "6:15% HTTP 500": true,
+  "6:5% network loss": true,
+  "6:login tokens expire": true,
+  "6:server hangs": true,
+  "6:10% broken replies": true,
+  "7:server off": true,
+  "7:15% HTTP 500": true,
+  "7:clock": true,
+  "7:server500": true,
+  "7:5% network loss": true,
+  "7:killdriver": true,
+  "7:login tokens expire": true,
+  "7:server hangs": true,
+  "7:10% broken replies": true,
+  "8:server off": true,
+  "8:15% HTTP 500": true,
+  "8:5% network loss": true,
+  "8:login tokens expire": true,
+  "8:server hangs": true,
+  "8:serverhang": true,
+  "8:10% broken replies": true,
+  "9:server off": true,
+  "9:15% HTTP 500": true,
+  "9:server500": true,
+  "9:5% network loss": true,
+  "9:login tokens expire": true,
+  "9:server hangs": true,
+  "9:10% broken replies": true,
+  "10:server off": true,
+  "10:15% HTTP 500": true,
+  "10:5% network loss": true,
+  "10:login tokens expire": true,
+  "10:server hangs": true,
+  "10:10% broken replies": true,
+  "11:server off": true,
+  "11:15% HTTP 500": true,
+  "11:server500": true,
+  "11:5% network loss": true,
+  "11:killdriver": true,
+  "11:login tokens expire": true,
+  "11:server hangs": true,
+  "11:serverhang": true,
+  "11:killbox": true,
+  "11:10% broken replies": true,
+  "12:server off": true,
+  "12:15% HTTP 500": true,
+  "12:5% network loss": true,
+  "12:login tokens expire": true,
+  "12:server hangs": true,
+  "12:10% broken replies": true,
+  "13:server off": true,
+  "13:15% HTTP 500": true,
+  "13:server500": true,
+  "13:5% network loss": true,
+  "13:login tokens expire": true,
+  "13:server hangs": true,
+  "13:10% broken replies": true,
+  "14:server off": true,
+  "14:15% HTTP 500": true,
+  "14:5% network loss": true,
+  "14:login tokens expire": true,
+  "14:server hangs": true,
+  "14:serverhang": true,
+  "14:10% broken replies": true,
+  "15:server off": true,
+  "15:15% HTTP 500": true,
+  "15:clock": true,
+  "15:server500": true,
+  "15:5% network loss": true,
+  "15:killdriver": true,
+  "15:login tokens expire": true,
+  "15:server hangs": true,
+  "15:10% broken replies": true,
+  "16:server off": true,
+  "16:15% HTTP 500": true,
+  "16:5% network loss": true,
+  "16:login tokens expire": true,
+  "16:server hangs": true,
+  "16:10% broken replies": true,
+  "17:server off": true,
+  "17:15% HTTP 500": true,
+  "17:server500": true,
+  "17:5% network loss": true,
+  "17:login tokens expire": true,
+  "17:server hangs": true,
+  "17:serverhang": true,
+  "17:killbox": true,
+  "17:10% broken replies": true,
+  "18:server off": true,
+  "18:15% HTTP 500": true,
+  "18:5% network loss": true,
+  "18:login tokens expire": true,
+  "18:server hangs": true,
+  "18:10% broken replies": true,
+  "19:server off": true,
+  "19:15% HTTP 500": true,
+  "19:server500": true,
+  "19:5% network loss": true,
+  "19:killdriver": true,
+  "19:login tokens expire": true,
+  "19:server hangs": true,
+  "19:10% broken replies": true,
+  "20:server off": true,
+  "20:15% HTTP 500": true,
+  "20:5% network loss": true,
+  "20:login tokens expire": true,
+  "20:server hangs": true,
+  "20:serverhang": true,
+  "20:10% broken replies": true,
+  "21:server off": true,
+  "21:15% HTTP 500": true,
+  "21:server500": true,
+  "21:5% network loss": true,
+  "21:login tokens expire": true,
+  "21:server hangs": true,
+  "21:10% broken replies": true,
+  "22:server off": true,
+  "22:15% HTTP 500": true,
+  "22:login tokens expire": true,
+  "22:server hangs": true,
+  "22:10% broken replies": true,
+  "23:server off": true,
+  "23:15% HTTP 500": true,
+  "23:clock": true,
+  "23:server500": true,
+  "23:5% network loss": true,
+  "23:killdriver": true,
+  "23:login tokens expire": true,
+  "23:server hangs": true,
+  "23:serverhang": true,
+  "23:killbox": true,
+  "23:10% broken replies": true
+ },
+ "lastBeat": 1791024769651,
+ "restarts_expected": {
+  "box": 4,
+  "driver": 6
+ },
+ "final": {
+  "kind": "haystack",
+  "loss": {
+   "box": 152564,
+   "server": 152564,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "box_dup_rows": 0
+  },
+  "gaps": 0,
+  "gap_examples": [],
+  "max_rate": [
+   "hs-01",
+   6
+  ],
+  "hours": 24,
+  "points": 120,
+  "samples": 152564,
+  "outages": [
+   {
+    "from": 1790958472764,
+    "to": 1790958552442
+   },
+   {
+    "from": 1790978655695,
+    "to": 1790978728587
+   },
+   {
+    "from": 1790998830973,
+    "to": 1790998901574
+   },
+   {
+    "from": 1791019004091,
+    "to": 1791019091481
+   }
+  ],
+  "unexpected_box_stops": 0
+ },
+ "pass": true,
+ "finished": true
+}

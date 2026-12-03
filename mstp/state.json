@@ -1,0 +1,1593 @@
+{
+ "start": 1791025612236,
+ "end": 1791112012236,
+ "faults": [
+  {
+   "device": "bacnet://30004",
+   "from": 1791025736674,
+   "to": 1791026036986,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791026337291,
+   "to": 1791026937910,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791027058024,
+   "to": 1791027658646,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791028019011,
+   "to": 1791028079068,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791029340483,
+   "to": 1791029640795,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791029941105,
+   "to": 1791030541729,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791030421601,
+   "to": 1791031022217,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791030661846,
+   "to": 1791031262467,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791031612825,
+   "to": 1791031672879,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791032934278,
+   "to": 1791033234582,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791033534885,
+   "to": 1791034135501,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791034255615,
+   "to": 1791034856237,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791035216603,
+   "to": 1791035276656,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791035216604,
+   "to": 1791035396775,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791036538044,
+   "to": 1791036838355,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791037138660,
+   "to": 1791037739280,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791037619156,
+   "to": 1791038219770,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791037859397,
+   "to": 1791038460042,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791038219770,
+   "to": 1791038399977,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791038820410,
+   "to": 1791038880465,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791040141854,
+   "to": 1791040442166,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791040732460,
+   "to": 1791041333084,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791041453200,
+   "to": 1791042053817,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791042414185,
+   "to": 1791042474240,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791043735648,
+   "to": 1791044035960,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791044336268,
+   "to": 1791044936891,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791044816763,
+   "to": 1791045417380,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791045057005,
+   "to": 1791045657630,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791045667641,
+   "to": 1791046097712,
+   "why": "test machine restart"
+  },
+  {
+   "device": "*",
+   "from": 1791046012383,
+   "to": 1791046072441,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791046012385,
+   "to": 1791046192559,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791046312683,
+   "to": 1791046471992,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791047332996,
+   "to": 1791047633306,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791047933611,
+   "to": 1791048534234,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791048654351,
+   "to": 1791049254973,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791049615343,
+   "to": 1791049675398,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791050936796,
+   "to": 1791051237104,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791051537412,
+   "to": 1791052138045,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": "*",
+   "from": 1791051717594,
+   "to": 1791052437728,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791052017917,
+   "to": 1791052618534,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791052258163,
+   "to": 1791052858801,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791052618534,
+   "to": 1791052798738,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791053219168,
+   "to": 1791053279222,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791054540631,
+   "to": 1791054840943,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791055141247,
+   "to": 1791055741876,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791055861993,
+   "to": 1791056462616,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791056812974,
+   "to": 1791056873026,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791056812975,
+   "to": 1791056993146,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791058134429,
+   "to": 1791058434732,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791058735038,
+   "to": 1791059335660,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791059215534,
+   "to": 1791059816143,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791059455773,
+   "to": 1791060056393,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791060416765,
+   "to": 1791060476819,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791061738223,
+   "to": 1791062038531,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791062338834,
+   "to": 1791062939454,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791063059570,
+   "to": 1791063660192,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791064020563,
+   "to": 1791064080619,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791065342026,
+   "to": 1791065642336,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": "*",
+   "from": 1791065652347,
+   "to": 1791066073966,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1791065938790,
+   "to": 1791066539423,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791066419293,
+   "to": 1791067019915,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791066659543,
+   "to": 1791067260183,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791067019915,
+   "to": 1791067200118,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791067620551,
+   "to": 1791067680606,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791067620552,
+   "to": 1791067800727,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791067920850,
+   "to": 1791068080253,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791068941270,
+   "to": 1791069241580,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791069541884,
+   "to": 1791070142511,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791070252616,
+   "to": 1791070853240,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791071213612,
+   "to": 1791071273668,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791072535091,
+   "to": 1791072835405,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791073135715,
+   "to": 1791073736338,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791073616212,
+   "to": 1791074216830,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791073856455,
+   "to": 1791074457082,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791074817453,
+   "to": 1791074877509,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791076138931,
+   "to": 1791076439241,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791076739549,
+   "to": 1791077340176,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791077460296,
+   "to": 1791078060921,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791078421291,
+   "to": 1791078481347,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791078421292,
+   "to": 1791078601466,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791079732748,
+   "to": 1791080033060,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791080333368,
+   "to": 1791080933992,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": "*",
+   "from": 1791080513548,
+   "to": 1791081233675,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791080813866,
+   "to": 1791081414480,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791081054109,
+   "to": 1791081654748,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791081414480,
+   "to": 1791081594683,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791082015118,
+   "to": 1791082075173,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791083336608,
+   "to": 1791083636918,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791083937223,
+   "to": 1791084537847,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791084657962,
+   "to": 1791085258589,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791085578916,
+   "to": 1791085997812,
+   "why": "test machine restart"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791086933956,
+   "to": 1791087234267,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791087534574,
+   "to": 1791088135203,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791088015073,
+   "to": 1791088615699,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791088255321,
+   "to": 1791088855949,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791089216322,
+   "to": 1791089276381,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791089216324,
+   "to": 1791089396499,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791089516621,
+   "to": 1791089676106,
+   "why": "box killed"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791090537130,
+   "to": 1791090837442,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791091137746,
+   "to": 1791091738372,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791091858491,
+   "to": 1791092459122,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791092819495,
+   "to": 1791092879549,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791094140967,
+   "to": 1791094441282,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791094741590,
+   "to": 1791095342214,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791095222086,
+   "to": 1791095822731,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791095452323,
+   "to": 1791096052971,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791095812699,
+   "to": 1791095992907,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791096413344,
+   "to": 1791096473398,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791097734847,
+   "to": 1791098035162,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791098335469,
+   "to": 1791098936098,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791099056217,
+   "to": 1791099656844,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791100017217,
+   "to": 1791100077271,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791100017218,
+   "to": 1791100197389,
+   "why": "server hangs"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791101338695,
+   "to": 1791101639007,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791101939315,
+   "to": 1791102539943,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": null,
+   "from": 1791102419815,
+   "to": 1791103020437,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791102660060,
+   "to": 1791103260687,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791103621058,
+   "to": 1791103681113,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791104932526,
+   "to": 1791105232839,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": "*",
+   "from": 1791105503115,
+   "to": 1791105922442,
+   "why": "test machine restart"
+  },
+  {
+   "device": null,
+   "from": 1791106258020,
+   "to": 1791106858651,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791107219020,
+   "to": 1791107279077,
+   "why": "box cable pulled"
+  },
+  {
+   "device": "bacnet://30004",
+   "from": 1791108540555,
+   "to": 1791108840870,
+   "why": "MS/TP device 4 off"
+  },
+  {
+   "device": null,
+   "from": 1791109141176,
+   "to": 1791109741807,
+   "why": "trunk noise 5 bytes/s"
+  },
+  {
+   "device": "*",
+   "from": 1791109321357,
+   "to": 1791110041485,
+   "why": "clock +5 min"
+  },
+  {
+   "device": null,
+   "from": 1791109621677,
+   "to": 1791110222312,
+   "why": "server errors"
+  },
+  {
+   "device": null,
+   "from": 1791109861924,
+   "to": 1791110462565,
+   "why": "trunk loses 0.02% of bytes"
+  },
+  {
+   "device": "*",
+   "from": 1791110212283,
+   "to": 1791110392489,
+   "why": "driver killed"
+  },
+  {
+   "device": "*",
+   "from": 1791110812927,
+   "to": 1791110872982,
+   "why": "box cable pulled"
+  },
+  {
+   "device": null,
+   "from": 1791110812928,
+   "to": 1791110993101,
+   "why": "server hangs"
+  },
+  {
+   "device": "*",
+   "from": 1791111113226,
+   "to": 1791111272756,
+   "why": "box killed"
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 1,
+   "at": "2026-10-03T12:07:00.280Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 32,
+   "samples": 14232,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1336,
+    "read_errors": 20,
+    "samples": 14232,
+    "cov_samples": 0,
+    "last_read": 1791029186500,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 144,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 2,
+   "at": "2026-10-03T13:06:54.107Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 32,
+   "samples": 28536,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 2528,
+    "read_errors": 35,
+    "samples": 28536,
+    "cov_samples": 0,
+    "last_read": 1791032786871,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 252,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 3,
+   "at": "2026-10-03T14:06:57.874Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 32,
+   "samples": 42852,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 3721,
+    "read_errors": 50,
+    "samples": 42852,
+    "cov_samples": 0,
+    "last_read": 1791036386816,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 360,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 4,
+   "at": "2026-10-03T15:07:01.683Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 32,
+   "samples": 57108,
+   "backlog": 12,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 4908,
+    "read_errors": 70,
+    "samples": 57096,
+    "cov_samples": 0,
+    "last_read": 1791040020163,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 504,
+    "late_reads": 24
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 5,
+   "at": "2026-10-03T16:06:55.470Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 32,
+   "samples": 71400,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 6100,
+    "read_errors": 85,
+    "samples": 71400,
+    "cov_samples": 0,
+    "last_read": 1791043586618,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 612,
+    "late_reads": 24
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 6,
+   "at": "2026-10-03T17:06:52.811Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 95,
+   "driver_rss_mb": 32,
+   "samples": 85296,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 308,
+    "read_errors": 0,
+    "samples": 3600,
+    "cov_samples": 0,
+    "last_read": 1791047186435,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 7,
+   "at": "2026-10-03T18:06:56.628Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 32,
+   "samples": 99612,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1501,
+    "read_errors": 15,
+    "samples": 17916,
+    "cov_samples": 0,
+    "last_read": 1791050786816,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 108
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 8,
+   "at": "2026-10-03T19:07:00.458Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 100,
+   "driver_rss_mb": 32,
+   "samples": 114324,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 2728,
+    "read_errors": 35,
+    "samples": 32628,
+    "cov_samples": 0,
+    "last_read": 1791054386617,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 252,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 9,
+   "at": "2026-10-03T20:06:54.256Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 32,
+   "samples": 128616,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 3919,
+    "read_errors": 53,
+    "samples": 46920,
+    "cov_samples": 0,
+    "last_read": 1791057986512,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 384,
+    "late_reads": 24
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 10,
+   "at": "2026-10-03T21:06:58.057Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 32,
+   "samples": 142932,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 5112,
+    "read_errors": 68,
+    "samples": 61236,
+    "cov_samples": 0,
+    "last_read": 1791061586776,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 492,
+    "late_reads": 24
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 11,
+   "at": "2026-10-03T22:07:01.860Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 101,
+   "driver_rss_mb": 32,
+   "samples": 157248,
+   "backlog": 24,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 6305,
+    "read_errors": 86,
+    "samples": 75552,
+    "cov_samples": 0,
+    "last_read": 1791065221667,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 624,
+    "late_reads": 24
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 12,
+   "at": "2026-10-03T23:07:01.082Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 94,
+   "driver_rss_mb": 32,
+   "samples": 171156,
+   "backlog": 12,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 309,
+    "read_errors": 0,
+    "samples": 3600,
+    "cov_samples": 0,
+    "last_read": 1791068820623,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 13,
+   "at": "2026-10-04T00:06:54.921Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 32,
+   "samples": 185460,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1501,
+    "read_errors": 15,
+    "samples": 17904,
+    "cov_samples": 0,
+    "last_read": 1791072386706,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 108
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 14,
+   "at": "2026-10-04T01:06:58.755Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 32,
+   "samples": 199776,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 2694,
+    "read_errors": 31,
+    "samples": 32220,
+    "cov_samples": 0,
+    "last_read": 1791075986686,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 228
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 15,
+   "at": "2026-10-04T02:06:52.579Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 32,
+   "samples": 214068,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 3885,
+    "read_errors": 49,
+    "samples": 46512,
+    "cov_samples": 0,
+    "last_read": 1791079586570,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 360
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 16,
+   "at": "2026-10-04T03:06:56.432Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 103,
+   "driver_rss_mb": 33,
+   "samples": 228864,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 5119,
+    "read_errors": 64,
+    "samples": 61308,
+    "cov_samples": 0,
+    "last_read": 1791083186483,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 2,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 468
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 17,
+   "at": "2026-10-04T04:06:53.788Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 32,
+   "samples": 242880,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 387,
+    "read_errors": 0,
+    "samples": 4560,
+    "cov_samples": 0,
+    "last_read": 1791086786546,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 18,
+   "at": "2026-10-04T05:06:56.964Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 93,
+   "driver_rss_mb": 33,
+   "samples": 257160,
+   "backlog": 0,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 308,
+    "read_errors": 0,
+    "samples": 3600,
+    "cov_samples": 0,
+    "last_read": 1791090386777,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 19,
+   "at": "2026-10-04T06:07:00.797Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 33,
+   "samples": 271476,
+   "backlog": 12,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 1501,
+    "read_errors": 18,
+    "samples": 17916,
+    "cov_samples": 0,
+    "last_read": 1791094020232,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 132
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 20,
+   "at": "2026-10-04T07:06:54.670Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 105,
+   "driver_rss_mb": 33,
+   "samples": 285780,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 2693,
+    "read_errors": 33,
+    "samples": 32220,
+    "cov_samples": 0,
+    "last_read": 1791097586694,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 240
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 21,
+   "at": "2026-10-04T08:06:58.526Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 300012,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 3879,
+    "read_errors": 54,
+    "samples": 46452,
+    "cov_samples": 0,
+    "last_read": 1791101186604,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 396,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 22,
+   "at": "2026-10-04T09:06:52.356Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 106,
+   "driver_rss_mb": 33,
+   "samples": 314304,
+   "backlog": 0,
+   "driver_restarts": 1,
+   "poll": {
+    "reads": 5070,
+    "read_errors": 72,
+    "samples": 60744,
+    "cov_samples": 0,
+    "last_read": 1791104786563,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 528,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  },
+  {
+   "hour": 23,
+   "at": "2026-10-04T10:07:00.340Z",
+   "gaps": 0,
+   "gap_examples": [],
+   "box_rss_mb": 96,
+   "driver_rss_mb": 32,
+   "samples": 328248,
+   "backlog": 12,
+   "driver_restarts": 0,
+   "poll": {
+    "reads": 938,
+    "read_errors": 17,
+    "samples": 11172,
+    "cov_samples": 0,
+    "last_read": 1791108420142,
+    "missed_slots": 0,
+    "point_errors": 0,
+    "bad_values": 0,
+    "clock_jumps": 0,
+    "relocated": 0,
+    "store_errors": 0,
+    "retries": 144,
+    "late_reads": 12
+   },
+   "lanes_behind": []
+  }
+ ],
+ "outages": [
+  {
+   "from": 1791045667641,
+   "to": 1791045797712
+  },
+  {
+   "from": 1791065652347,
+   "to": 1791065773966
+  },
+  {
+   "from": 1791085578916,
+   "to": 1791085697812
+  },
+  {
+   "from": 1791105503115,
+   "to": 1791105622442
+  }
+ ],
+ "done": {
+  "0:MS/TP device 4 off": true,
+  "0:trunk noise 5 bytes/s": true,
+  "0:trunk loses 0.02% of bytes": true,
+  "0:box cable pulled": true,
+  "1:MS/TP device 4 off": true,
+  "1:trunk noise 5 bytes/s": true,
+  "1:server500": true,
+  "1:trunk loses 0.02% of bytes": true,
+  "1:box cable pulled": true,
+  "2:MS/TP device 4 off": true,
+  "2:trunk noise 5 bytes/s": true,
+  "2:trunk loses 0.02% of bytes": true,
+  "2:box cable pulled": true,
+  "2:serverhang": true,
+  "3:MS/TP device 4 off": true,
+  "3:trunk noise 5 bytes/s": true,
+  "3:server500": true,
+  "3:trunk loses 0.02% of bytes": true,
+  "3:killdriver": true,
+  "3:box cable pulled": true,
+  "4:MS/TP device 4 off": true,
+  "4:trunk noise 5 bytes/s": true,
+  "4:trunk loses 0.02% of bytes": true,
+  "4:box cable pulled": true,
+  "5:MS/TP device 4 off": true,
+  "5:trunk noise 5 bytes/s": true,
+  "5:server500": true,
+  "5:trunk loses 0.02% of bytes": true,
+  "5:box cable pulled": true,
+  "5:serverhang": true,
+  "5:killbox": true,
+  "6:MS/TP device 4 off": true,
+  "6:trunk noise 5 bytes/s": true,
+  "6:trunk loses 0.02% of bytes": true,
+  "6:box cable pulled": true,
+  "7:MS/TP device 4 off": true,
+  "7:trunk noise 5 bytes/s": true,
+  "7:clock": true,
+  "7:server500": true,
+  "7:trunk loses 0.02% of bytes": true,
+  "7:killdriver": true,
+  "7:box cable pulled": true,
+  "8:MS/TP device 4 off": true,
+  "8:trunk noise 5 bytes/s": true,
+  "8:trunk loses 0.02% of bytes": true,
+  "8:box cable pulled": true,
+  "8:serverhang": true,
+  "9:MS/TP device 4 off": true,
+  "9:trunk noise 5 bytes/s": true,
+  "9:server500": true,
+  "9:trunk loses 0.02% of bytes": true,
+  "9:box cable pulled": true,
+  "10:MS/TP device 4 off": true,
+  "10:trunk noise 5 bytes/s": true,
+  "10:trunk loses 0.02% of bytes": true,
+  "10:box cable pulled": true,
+  "11:MS/TP device 4 off": true,
+  "11:trunk noise 5 bytes/s": true,
+  "11:server500": true,
+  "11:trunk loses 0.02% of bytes": true,
+  "11:killdriver": true,
+  "11:box cable pulled": true,
+  "11:serverhang": true,
+  "11:killbox": true,
+  "12:MS/TP device 4 off": true,
+  "12:trunk noise 5 bytes/s": true,
+  "12:trunk loses 0.02% of bytes": true,
+  "12:box cable pulled": true,
+  "13:MS/TP device 4 off": true,
+  "13:trunk noise 5 bytes/s": true,
+  "13:server500": true,
+  "13:trunk loses 0.02% of bytes": true,
+  "13:box cable pulled": true,
+  "14:MS/TP device 4 off": true,
+  "14:trunk noise 5 bytes/s": true,
+  "14:trunk loses 0.02% of bytes": true,
+  "14:box cable pulled": true,
+  "14:serverhang": true,
+  "15:MS/TP device 4 off": true,
+  "15:trunk noise 5 bytes/s": true,
+  "15:clock": true,
+  "15:server500": true,
+  "15:trunk loses 0.02% of bytes": true,
+  "15:killdriver": true,
+  "15:box cable pulled": true,
+  "16:MS/TP device 4 off": true,
+  "16:trunk noise 5 bytes/s": true,
+  "16:trunk loses 0.02% of bytes": true,
+  "17:MS/TP device 4 off": true,
+  "17:trunk noise 5 bytes/s": true,
+  "17:server500": true,
+  "17:trunk loses 0.02% of bytes": true,
+  "17:box cable pulled": true,
+  "17:serverhang": true,
+  "17:killbox": true,
+  "18:MS/TP device 4 off": true,
+  "18:trunk noise 5 bytes/s": true,
+  "18:trunk loses 0.02% of bytes": true,
+  "18:box cable pulled": true,
+  "19:MS/TP device 4 off": true,
+  "19:trunk noise 5 bytes/s": true,
+  "19:server500": true,
+  "19:trunk loses 0.02% of bytes": true,
+  "19:killdriver": true,
+  "19:box cable pulled": true,
+  "20:MS/TP device 4 off": true,
+  "20:trunk noise 5 bytes/s": true,
+  "20:trunk loses 0.02% of bytes": true,
+  "20:box cable pulled": true,
+  "20:serverhang": true,
+  "21:MS/TP device 4 off": true,
+  "21:trunk noise 5 bytes/s": true,
+  "21:server500": true,
+  "21:trunk loses 0.02% of bytes": true,
+  "21:box cable pulled": true,
+  "22:MS/TP device 4 off": true,
+  "22:trunk loses 0.02% of bytes": true,
+  "22:box cable pulled": true,
+  "23:MS/TP device 4 off": true,
+  "23:trunk noise 5 bytes/s": true,
+  "23:clock": true,
+  "23:server500": true,
+  "23:trunk loses 0.02% of bytes": true,
+  "23:killdriver": true,
+  "23:box cable pulled": true,
+  "23:serverhang": true,
+  "23:killbox": true
+ },
+ "lastBeat": 1791112003529,
+ "restarts_expected": {
+  "box": 4,
+  "driver": 6
+ },
+ "final": {
+  "kind": "mstp",
+  "loss": {
+   "box": 343680,
+   "server": 343680,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "box_dup_rows": 0
+  },
+  "gaps": 0,
+  "gap_examples": [],
+  "max_rate": [
+   "n/a",
+   0
+  ],
+  "hours": 24,
+  "points": 240,
+  "samples": 343680,
+  "outages": [
+   {
+    "from": 1791045667641,
+    "to": 1791045797712
+   },
+   {
+    "from": 1791065652347,
+    "to": 1791065773966
+   },
+   {
+    "from": 1791085578916,
+    "to": 1791085697812
+   },
+   {
+    "from": 1791105503115,
+    "to": 1791105622442
+   }
+  ],
+  "unexpected_box_stops": 0
+ },
+ "pass": true,
+ "finished": true
+}
