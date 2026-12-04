@@ -1,0 +1,21 @@
+# HEAPY Edge Cloud on any Linux host. Put a reverse proxy with HTTPS and sign-in in front
+# (Caddy, nginx, Azure App Gateway...): it must pass /api/edge/v1/* and /mcp, /oauth/*,
+# /.well-known/* through WITHOUT sign-in (boxes and assistants bring their own keys) and
+# set X-Remote-User on everything else after the person signs in.
+services:
+  edge-cloud:
+    image: ghcr.io/heapy-bog/heapy-edge-cloud:latest
+    build: { context: .., dockerfile: cloud/Dockerfile }
+    restart: unless-stopped
+    ports: ["127.0.0.1:8780:8780"]
+    volumes: ["edge-cloud-data:/data"]
+    environment:
+      EDGE_CLOUD_PUBLIC_URL: https://edge.example.com
+      EDGE_CLOUD_TRUST_PROXY: "1"
+      EDGE_CLOUD_ADMINS: ""            # user names (as the proxy sends them) with the admin role
+      EDGE_CLOUD_EDITORS: ""
+      EDGE_CLOUD_ASSIST: edit          # edit | read | off
+      EDGE_CLOUD_ASSIST_PASSWORD: ""   # the password typed on the Allow page
+      EDGE_CLOUD_KEEP_DAYS: "3650"
+volumes:
+  edge-cloud-data: {}

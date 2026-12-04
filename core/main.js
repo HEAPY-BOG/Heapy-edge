@@ -36,6 +36,7 @@ function unmaskSecrets(neu, old) {
 
 class EdgeApp {
   constructor({ dataDir, overrides = {} }) {
+    this.timers = [];
     this.version = VERSION;
     this.dataDir = dataDir;
     this.config = new Config(dataDir, overrides);
@@ -53,7 +54,8 @@ class EdgeApp {
     });
     this.scanner = new Scanner({ store: this.store, drivers: this.drivers, settings, log, onChange: () => this.scheduler.invalidate() });
     this.uploader = new Uploader({ store: this.store, settings, secret: () => this.config.secret(), log, boxInfo: () => this.boxInfo() });
-    this.link = new Link({ config: this.config, store: this.store, log, health: () => this.health(), boxInfo: () => this.boxInfo(), onConfig: c => this.applyServerConfig(c) });
+    this.link = new Link({ config: this.config, store: this.store, log, health: () => this.health(), boxInfo: () => this.boxInfo(), onConfig: c => this.applyServerConfig(c),
+      onCommand: (cmd, args) => this.runCommand(cmd, args), logTail: () => this.logs.slice(-200) });
     this.assist = new Assist(this);
     this.web = new Web(this);
   }
@@ -170,7 +172,7 @@ class EdgeApp {
       }
       this.scanner.state.last_error = null;
       // connections changed: find their devices now rather than at the next scheduled scan
-      setTimeout(() => this.scanner.run('settings changed').then(() => this.scheduler.invalidate()).catch(() => {}), 2000);
+      this.timers.push(setTimeout(() => { if (!this.stopped) this.scanner.run('settings changed').then(() => this.scheduler.invalidate()).catch(() => {}); }, 2000));
     }
     this.log('info', `settings changed: ${Object.keys(clean).join(', ')}`);
     this.store.audit(who, 'settings changed', { keys: Object.keys(clean), assist: clean.assist });
@@ -183,6 +185,18 @@ class EdgeApp {
     for (const k of ['scan', 'poll', 'upload', 'buffer', 'name']) if (c[k] !== undefined) patch[k] = c[k];
     if (Object.keys(patch).length) await this.applySettings(patch, 'HEAPY Atlas');
     if (c.scan_now) this.scanner.run('server').then(() => this.scheduler.invalidate()).catch(() => {});
+  }
+
+  // Commands from HEAPY Edge Cloud (check-in). Read-only toward the BAS, like everything else here.
+  async runCommand(cmd, args = {}) {
+    switch (cmd) {
+      case 'scan': if (this.scanner.state.running) return { started: false, note: 'a scan is already running' }; this.scanner.run('server', { browseAll: !!args.browse_all }).then(() => this.scheduler.invalidate()).catch(() => {}); return { started: true };
+      case 'restart_driver': if (!this.config.get().drivers[args.name]) throw new Error(`no driver ${args.name}`); await this.restartDriver(args.name); return { restarted: args.name };
+      case 'log': this.link.sendLog = true; return { lines: this.logs.length };
+      case 'upload_now': await this.uploader.tick(true); return { ok: true };
+      case 'status': return this.status();
+      default: throw new Error(`unknown command ${cmd}`);
+    }
   }
 
   async startDriver(name, cfg) {
@@ -210,13 +224,15 @@ class EdgeApp {
       setInterval(() => this.uploader.tick().catch(e => this.log('error', `upload: ${e.message}`)), 1000),
       setInterval(() => this.link.tick().catch(() => {}), 5000),
       setInterval(() => this.scheduler.covTick().catch(() => {}), 15000),
+      setTimeout(() => { if (!this.stopped) this.scanner.tick(); }, 1000),
     ];
-    setTimeout(() => this.scanner.tick(), 1000);
     return this;
   }
 
   async stop() {
-    for (const t of this.timers || []) clearInterval(t);
+    this.stopped = true;
+    for (const t of this.timers || []) clearTimeout(t);
+    this.timers = [];
     await this.scheduler.stop();
     for (const h of Object.values(this.drivers)) await h.stop();
     await this.web.stop();

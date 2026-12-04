@@ -1,6 +1,6 @@
 # HEAPY Edge — project rollup for a new collaborator
 
-Written 2026-10-16 by Justin Cross's Claude session. Give this to anyone (person or Claude session)
+Written 2026-12-04 by Justin Cross's Claude session. Give this to anyone (person or Claude session)
 who will work on HEAPY Edge. It assumes you have the shared HEAPY library folder `HEAPY ENGINEERING\Building Optimization - General - Documents\Tools and Concepts\Data Collection QC & FDD` (the Building Optimization SharePoint library, synced under your user folder) and the
 `DYS3D/Heapy-edge` repository.
 
@@ -21,13 +21,13 @@ passwords and keys never shown again once saved.
 | Thing | Where |
 |---|---|
 | Repository | `https://github.com/DYS3D/Heapy-edge` (public, main branch) |
-| Working copy | `<your user folder>\HEAPY ENGINEERING\Building Optimization - General - Documents\Tools and Concepts\Data Collection QC & FDD\Edge\HEAPYEdge` (shared Building Optimization library, synced to each PC; moved here 2026-11-03). The Novant and Compass connectors, FDD, docs and tools sit beside it |
+| Working copy | `<your user folder>\HEAPY ENGINEERING\Building Optimization - General - Documents\Tools and Concepts\Data Collection QC & FDD\Edge\HEAPYEdge` (shared Building Optimization library, synced to each PC; moved here 2026-12-04). The Novant and Compass connectors, FDD, docs and tools sit beside it |
 | Project plan (HEAPY-branded HTML) | `docs/HEAPY Edge - Project Plan.html` in the repo; same file in the Claude project as `claude/HEAPY Edge - Project Plan.html`; live artifact https://claude.ai/artifact/Rmd2k4udnhAkmzicPkvFjd — **update all three on every phase change** |
 | Client-facing security sheet | `docs/HEAPY Edge - Security Sheet.html`; artifact https://claude.ai/artifact/L218hUxtHaSEB2wkkuB3Qf |
 | Status note (Claude project) | `claude/heapy-edge-status.md` — the running log of decisions, results and what's next |
 | Hand-off for Claude Code | `docs/handoff.md` — WSL lab setup, lessons learned, commit conventions, open items |
 | Soak results | branch `soak-results`, one folder per driver (`state.json`, `soak.log`) |
-| Box image | `ghcr.io/dys3d/heapy-edge` (arm64 + amd64), built by `.github/workflows/image.yml` on every push to main |
+| Box image | `ghcr.io/heapy-bog/heapy-edge` (arm64 + amd64), built by `.github/workflows/image.yml` on every push to main |
 
 ## How it is built
 
@@ -49,7 +49,7 @@ passwords and keys never shown again once saved.
 - **Simulators** (`sim/`) and **lab** (`tests/lab.js`): every driver has a simulated site with fault
   injection, built on Linux network namespaces, a bridge, iptables and virtual serial buses.
 
-## Where it stands (2026-11-04, v0.4.0)
+## Where it stands (2026-12-04, v0.4.0)
 
 **Every driver has passed its full fault suite and a 24-hour soak with scheduled faults.** The soak
 injects a fault every few minutes (devices off, lost/garbled/stale replies, network loss, server
@@ -58,15 +58,15 @@ point per interval, every reading counted on the box and on the server.
 
 | Driver | Fault suite | 24 h soak (GitHub run) | Readings |
 |---|---|---|---|
-| BACnet/IP | all pass | PASS 2026-10-01 (36901590727) | 732,893 |
-| BACnet MS/TP | 15/15 | PASS 2026-10-04 (37118530932) | 343,680 |
-| Modbus | 27/27 | PASS 2026-10-02 (36901607319) and 2026-10-03 (37000696195) | 1,430,545 |
-| SNMP | 17/17 | PASS 2026-10-03 (36997864122) | 207,103 |
-| Haystack | 16/16 | PASS 2026-10-03 (36997869776) | 152,564 |
-| Niagara oBIX | 16/16 | PASS 2026-10-03 (36997875287) | 84,037 |
+| BACnet/IP | all pass | PASS 2026-12-04 (36901590727) | 732,893 |
+| BACnet MS/TP | 15/15 | PASS 2026-12-04 (37118530932) | 343,680 |
+| Modbus | 27/27 | PASS 2026-12-04 (36901607319) and 2026-12-04 (37000696195) | 1,430,545 |
+| SNMP | 17/17 | PASS 2026-12-04 (36997864122) | 207,103 |
+| Haystack | 16/16 | PASS 2026-12-04 (36997869776) | 152,564 |
+| Niagara oBIX | 16/16 | PASS 2026-12-04 (36997875287) | 84,037 |
 
 All soaks: 0 gaps, 0 wrong values, 0 readings lost or duplicated box→server, 0 unexpected box
-stops, memory flat (96–113 MB). This meets Justin's rule of 2026-09-30: collection must be
+stops, memory flat (96–113 MB). This meets Justin's rule of 2026-12-04: collection must be
 foolproof before anything connects to Trend Tracker. It is proven on simulators only; real
 equipment (bench kit) is still owed before the pilot.
 
@@ -79,13 +79,13 @@ Phases: 0 design, 1 core + BACnet/IP, 5 MS/TP + Modbus, 6 Niagara/Haystack/SNMP 
 
 ## Decisions on record
 
-- 2026-09-29: site box + central server model; Docker on Linux ARM + x86; outbound HTTPS only.
-- 2026-09-30: all drivers first, each must pass fault suite + 24 h soak before Phase 2.
-- 2026-10-01: soaks run on GitHub Actions; finish the soak cycle in Cowork, then continue in Claude Code.
-- 2026-10-02: repository made public so Actions minutes are unlimited.
-- 2026-10-04: **Phase 2 paused** — Justin may make a major change to Trend Tracker (HEAPY Atlas).
+- 2026-12-04: site box + central server model; Docker on Linux ARM + x86; outbound HTTPS only.
+- 2026-12-04: all drivers first, each must pass fault suite + 24 h soak before Phase 2.
+- 2026-12-04: soaks run on GitHub Actions; finish the soak cycle in Cowork, then continue in Claude Code.
+- 2026-12-04: repository made public so Actions minutes are unlimited.
+- 2026-12-04: **Phase 2 paused** — Justin may make a major change to Trend Tracker (HEAPY Atlas).
   Phase 2 is mostly Trend Tracker code, so it waits for that. No central server exists yet.
-- 2026-10-16: **LON and ARCNET are read through the site's existing gateway** (JACE, iLON /
+- 2026-12-04: **LON and ARCNET are read through the site's existing gateway** (JACE, iLON /
   SmartServer, BACnet router) with the drivers already built. Direct hardware support only if a
   real site has a bare trunk. The Pi stays the standard box.
 

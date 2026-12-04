@@ -1,7 +1,7 @@
 # HEAPY Edge on a Raspberry Pi, mini-PC or Linux VM: docker compose up -d
 services:
   heapy-edge:
-    image: ghcr.io/dys3d/heapy-edge:latest
+    image: ghcr.io/heapy-bog/heapy-edge:latest
     build: .
     container_name: heapy-edge
     network_mode: host        # BACnet/IP needs the BAS network's broadcasts

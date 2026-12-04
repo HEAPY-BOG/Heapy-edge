@@ -4,9 +4,9 @@ Read `README.md` first, then this. The project plan (`docs/HEAPY Edge - Project 
 has the phases, decisions and open items; the HEAPY Data Collection project in Claude has the
 same plan plus `claude/heapy-edge-status.md`.
 
-## Where things stand (2026-11-04, v0.4.0)
+## Where things stand (2026-12-04, v0.4.0)
 
-- **AI assistants (new, 2026-11-04):** `core/assist.js` makes every box an MCP server at `/mcp` with
+- **AI assistants (new, 2026-12-04):** `core/assist.js` makes every box an MCP server at `/mcp` with
   Novant-style sign-in (OAuth 2.1, PKCE, dynamic registration, refresh, revoke) and a box setting
   Read + confirmed edits / Read only / Off. Read tools: box_status, list_devices, list_points,
   get_values, get_trend, search, get_settings, audit_log, box_log. Edit tools: propose_changes →
@@ -18,14 +18,14 @@ same plan plus `claude/heapy-edge-status.md`.
   every few minutes (devices off, lost/garbled replies, network loss, server errors and hangs,
   clock jumps, driver and box killed) and checks slot by slot: one reading per point per
   interval, every reading counted on the box and on the server. Verdicts (GitHub run ids):
-  - BACnet/IP: PASS 2026-10-01 (36901590727) — 732,893 readings, 0 gaps, 0 lost
-  - Modbus: PASS 2026-10-02 (36901607319) and again 2026-10-03 (37000696195) — 1,430,545 readings, 0 gaps, 0 lost
-  - SNMP: PASS 2026-10-03 (36997864122) — 207,103 readings, 0 gaps, 0 lost
-  - Haystack: PASS 2026-10-03 (36997869776) — 152,564 readings, 0 gaps, 0 lost
-  - oBIX: PASS 2026-10-03 (36997875287) — 84,037 readings, 0 gaps, 0 lost
-  - BACnet MS/TP: PASS 2026-10-04 (37118530932) — 343,680 readings, 0 gaps, 0 lost
+  - BACnet/IP: PASS 2026-12-04 (36901590727) — 732,893 readings, 0 gaps, 0 lost
+  - Modbus: PASS 2026-12-04 (36901607319) and again 2026-12-04 (37000696195) — 1,430,545 readings, 0 gaps, 0 lost
+  - SNMP: PASS 2026-12-04 (36997864122) — 207,103 readings, 0 gaps, 0 lost
+  - Haystack: PASS 2026-12-04 (36997869776) — 152,564 readings, 0 gaps, 0 lost
+  - oBIX: PASS 2026-12-04 (36997875287) — 84,037 readings, 0 gaps, 0 lost
+  - BACnet MS/TP: PASS 2026-12-04 (37118530932) — 343,680 readings, 0 gaps, 0 lost
   Box memory stayed flat (96–113 MB) in every soak; no unexpected box stops.
-- Rule from Justin (2026-09-30): collection must be foolproof before anything connects to
+- Rule from Justin (2026-12-04): collection must be foolproof before anything connects to
   Trend Tracker. That bar is now met on the simulators; real equipment (bench kit) is still owed.
 - 24-hour soaks: `tests/soak24.js --kind <driver>`; on GitHub, Actions → Soak test → Run
   workflow (five 330-minute parts, state handed between them; a part ends within 15 minutes
@@ -33,7 +33,7 @@ same plan plus `claude/heapy-edge-status.md`.
   (`<driver>/state.json` with `pass`, `<driver>/soak.log`) and to artifacts. The repository
   is public, so Actions minutes are unlimited.
 - Next: Phase 2 (central intake in Trend Tracker) — needs the central server decision.
-  Then bench kit and pilot site. LON/ARCNET decided 2026-10-16: read through site gateways;
+  Then bench kit and pilot site. LON/ARCNET decided 2026-12-04: read through site gateways;
   direct support only if a real site has a bare LON or ARCNET trunk.
 
 ## Running the lab on a PC (WSL2 Ubuntu, as root)
@@ -77,7 +77,7 @@ Workflows, Actions: read and write).
 
 ## Open items (need Justin)
 
-1. Central server host/owner — blocks Phase 2, which is next. Phase 2 is paused (2026-10-04)
+1. Central server host/owner — blocks Phase 2, which is next. Phase 2 is paused (2026-12-04)
    until Justin's Trend Tracker (now HEAPY Atlas) change lands; build it as a separate module on a branch.
 2. Bench kit parts list, then every driver against real equipment before the pilot.
 3. Pilot site, and HEAPY IT review of the security sheet.

@@ -3,8 +3,9 @@
 // (contracts/upload-api.json). Everything is outbound HTTPS from the box.
 
 class Link {
-  constructor({ config, store, log, health, boxInfo, onConfig }) {
-    Object.assign(this, { config, store, log, health, boxInfo, onConfig });
+  constructor({ config, store, log, health, boxInfo, onConfig, onCommand, logTail }) {
+    Object.assign(this, { config, store, log, health, boxInfo, onConfig, onCommand, logTail });
+    this.results = [];
     this.state = { last_checkin: null, last_error: null, config_version: store.getMeta('config_version', 0) };
     this.lastRun = 0;
   }
@@ -18,7 +19,7 @@ class Link {
       throw new Error('Use https:// for the server address');
     }
     const res = await fetch(new URL('/api/edge/v1/pair', url), {
-      method: 'POST', headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-heapy-atlas': '1' },
       body: JSON.stringify({ code: String(code || '').trim(), box: this.boxInfo() }), signal: AbortSignal.timeout(30000),
     });
     const txt = await res.text();
@@ -43,27 +44,46 @@ class Link {
     const srv = this.server();
     const sec = this.config.secret();
     if (!srv || !srv.enabled || !srv.url || !sec.key) return;
-    if (!force && Date.now() - this.lastRun < (s.upload.checkin_every_s || 300) * 1000) return;
+    if (!force && Date.now() - this.lastRun < (this.state.every_s || s.upload.checkin_every_s || 300) * 1000) return;
     this.lastRun = Date.now();
     try {
+      const body = { box: this.boxInfo(), health: this.health(), config_version: this.state.config_version, command_results: this.results || [] };
+      if (this.sendLog) { body.log_tail = this.logTail ? this.logTail() : []; this.sendLog = false; }
       const res = await fetch(new URL('/api/edge/v1/checkin', srv.url), {
-        method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${sec.key}` },
-        body: JSON.stringify({ box: this.boxInfo(), health: this.health(), config_version: this.state.config_version }),
-        signal: AbortSignal.timeout(30000),
+        method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${sec.key}`, 'x-heapy-atlas': '1' },
+        body: JSON.stringify(body), signal: AbortSignal.timeout(30000),
       });
       if (!res.ok) throw new Error(`server said ${res.status}`);
       const j = await res.json();
+      this.results = [];
       this.state.last_checkin = Date.now(); this.state.last_error = null;
+      if (Number(j.checkin_every_s) >= 1) this.state.every_s = Number(j.checkin_every_s);
       if (j.config && j.config_version > this.state.config_version) {
         await this.onConfig(j.config);
         this.state.config_version = j.config_version;
         this.store.setMeta('config_version', j.config_version);
         this.log('info', `settings version ${j.config_version} from the server applied`);
       }
-      if (j.update) this.state.update_offered = j.update; // installed by the updater (Phase 3)
+      if (j.update) this.state.update_offered = j.update; // installed by the updater on the box
+      if (Array.isArray(j.commands) && j.commands.length) {
+        for (const c of j.commands) this.results.push(await this.runCommand(c));
+        this.lastRun = 0; // answer straight away
+        setTimeout(() => this.tick(true).catch(() => {}), 500);
+      }
     } catch (e) {
       this.state.last_error = e.message;
     }
+  }
+
+  // Commands from the cloud. None of them touches a BAS device.
+  async runCommand(c) {
+    const r = { id: c.id, cmd: c.cmd, ok: true };
+    try {
+      if (!this.onCommand) throw new Error('commands not wired');
+      r.result = await this.onCommand(c.cmd, c.args || {});
+      this.log('info', `command ${c.cmd} from the server done`);
+    } catch (e) { r.ok = false; r.error = e.message; this.log('warn', `command ${c.cmd} from the server failed: ${e.message}`); }
+    return r;
   }
 }
 

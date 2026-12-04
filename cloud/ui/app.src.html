@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEAPY | Building Optimization — HEAPY Edge Cloud</title>
+<!-- HEAPY:HEAD -->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="hp-band">
+  <div class="hp-logo"><a href="#/" data-heapy-home><img src="{{HEAPY_LOGO_SRC}}" alt="HEAPY"></a></div>
+  <div class="hp-band__title">
+    <h1 class="hp-title hp-title--flip"><span>Building Optimization</span><span>HEAPY Edge Cloud</span></h1>
+  </div>
+  <div class="hp-band__meta" id="meta"></div>
+</header>
+
+<div class="hp-app">
+  <aside class="hp-rail" id="rail">
+    <h3>Fleet</h3>
+    <a class="hp-rail__item" href="#/">Sites and boxes</a>
+    <h3>Sites</h3>
+    <div id="rail-sites"></div>
+    <h3>More</h3>
+    <a class="hp-rail__item" href="#/admin">Admin</a>
+    <div class="hp-slashes" style="margin:22px 16px 0"></div>
+  </aside>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <main class="hp-main" id="main">
+      <p class="hp-empty">Loading…</p>
+    </main>
+    <footer class="hp-footer"><div class="hp-slashes"></div><span>HEAPY · Building Optimization</span><span class="r hp-num" id="foot"></span></footer>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

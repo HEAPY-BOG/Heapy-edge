@@ -1,13 +1,13 @@
 <p align="center"><img src="docs/assets/readme-banner.png" alt="HEAPY Building Optimization: HEAPY Edge" width="100%"></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-0.4.0-015de4?style=flat-square" alt="version 0.4.0">
+<img src="https://img.shields.io/badge/version-0.5.0-015de4?style=flat-square" alt="version 0.5.0">
 <img src="https://img.shields.io/badge/Node.js-22.13%2B-015de4?style=flat-square" alt="Node.js 22.13+">
 <img src="https://img.shields.io/badge/BAS-read--only-015de4?style=flat-square" alt="read-only to the BAS">
 <img src="https://img.shields.io/badge/protocols-BACnet%20%C2%B7%20Modbus%20%C2%B7%20SNMP%20%C2%B7%20Haystack%20%C2%B7%20oBIX-4d4d4d?style=flat-square" alt="protocols: BACnet, Modbus, SNMP, Haystack, oBIX">
 </p>
 
-HEAPY Edge is the site box. It finds BAS devices on a client network, reads their points on a schedule, keeps the readings in a local buffer and sends them to HEAPY Trend Tracker over outbound HTTPS. Read-only to the BAS: it never writes to a device.
+HEAPY Edge is HEAPY's own site data collector: a **site box** on the client's BAS network finds the devices, reads their points on a schedule, keeps the readings in a local buffer and sends them over outbound HTTPS only to **HEAPY Edge Cloud**, the central service where every box is watched and managed and where HEAPY Atlas, programs and AI assistants read the data. Read-only to the BAS: it never writes to a device.
 
 Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
@@ -15,8 +15,9 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.4.0 |
-| Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (4 October 2026; see Test) |
+| The site box program | Version 0.5.0 |
+| HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
+| Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (4 December 2026; see Test) |
 | Local setup page in the HEAPY brand | Done |
 | Read only to the BAS | Built in: it never writes to a device |
 
@@ -34,6 +35,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 | `drivers/common/` | Shared pieces for Python drivers: JSON-lines protocol, rate limiter, HTTPS client with certificate pinning |
 | `contracts/` | The fixed contracts: `driver-protocol.json` (core ↔ driver) and `upload-api.json` (box ↔ Trend Tracker) |
 | `web/` | Setup page (HEAPY brand) served on port 8770 |
+| `cloud/` | HEAPY Edge Cloud: `server.js` (box API, fleet API, pages), `store.js` (SQLite), `assist.js` (fleet-wide MCP), `ui/app.src.html` (page source; built into `static/app.html` with the brand script), `Dockerfile`, `docker-compose.yml`, `Caddyfile.example` |
 | `sim/` | Simulated sites with fault injection: BACnet/IP (`bacnet_sim.py`), MS/TP trunk on a virtual RS-485 bus (`mstp_site.py`, `rs485_bus.py`), Modbus (`modbus_sim.py`), SNMP (`snmp_sim.py`), Haystack (`haystack_sim.py`), oBIX (`obix_sim.py`) |
 | `tests/` | `selftest.js` (unit + every driver against its simulator), `faults*.js` (fault suite per driver), `soak24.js` (24-hour soak with scheduled faults, any driver), `mock-intake.js` (stand-in for the Trend Tracker intake API) |
 | `tools/` | `build-bacnet-stack.sh`: builds the MS/TP router from a pinned bacnet-stack release |
@@ -47,17 +49,28 @@ node core/main.js --data ./data          # or HEAPY_EDGE_DATA=/data
 ```
 Open `http://<box>:8770`, set the page password, set the BAS port address under Settings, turn on any other connections (MS/TP, Modbus, SNMP, Haystack, oBIX) under Settings → Other connections, then Connect to HEAPY with a pairing code.
 
-Docker (Pi 5, mini-PC or Linux VM): `docker compose up -d`. GitHub Actions builds the image for arm64 and amd64 on every push to main and publishes it to GitHub Container Registry under the repository's owner (`.github/workflows/image.yml`): `ghcr.io/heapy-bog/heapy-edge` now that the repository is in HEAPY-BOG. `docker-compose.yml` still names the earlier image, `ghcr.io/dys3d/heapy-edge`, and boxes pull from the image it names. Host networking is required so BACnet broadcasts reach the BAS network.
+Docker (Pi 5, mini-PC or Linux VM): `docker compose up -d`. GitHub Actions builds the image for arm64 and amd64 on every push to main and publishes it as `ghcr.io/heapy-bog/heapy-edge` (`.github/workflows/image.yml`). Host networking is required so BACnet broadcasts reach the BAS network.
+
+## HEAPY Edge Cloud
+
+The central service (`cloud/`): boxes pair to it with a one-time code and send readings and check-ins to it (`contracts/upload-api.json`, outbound HTTPS from the box, nothing inbound). People see every site and box, what each box found, live values and trends, and change what a box trends, its settings and run commands (scan, fetch log, restart a driver, upload now); the box picks changes up at its next check-in (about a minute) and confirms them. Every change is in the audit log with who made it.
+
+```
+EDGE_CLOUD_DATA=./data-cloud EDGE_CLOUD_DEV_USER=justin npm run start:cloud     # development: http://127.0.0.1:8780
+docker compose -f cloud/docker-compose.yml up -d                                # a server: put HTTPS and sign-in in front
+```
+Settings are environment variables with the prefix `EDGE_CLOUD_` (listed at the top of `cloud/server.js`). Sign-in for people belongs to the reverse proxy in front (it sets `X-Remote-User`; the cloud trusts it only with `EDGE_CLOUD_TRUST_PROXY=1`); roles come from `EDGE_CLOUD_ADMINS` and `EDGE_CLOUD_EDITORS`, everyone else is a viewer. The proxy passes `/api/edge/v1/*` (boxes), `/mcp`, `/oauth/*` and `/.well-known/*` (assistants) through without sign-in; `cloud/Caddyfile.example` shows it. Programs such as HEAPY Atlas use an API key from the Admin page (`Authorization: Bearer <key>`) against `/api/edge/*`; `GET /api/edge/health` needs nothing. AI assistants connect to `<cloud>/mcp` exactly as to a box (below) and see every site; the Allow-page password is `EDGE_CLOUD_ASSIST_PASSWORD`.
 
 ## AI assistants
 
-Each box is an MCP server at `http://<box>:8770/mcp`, so Claude Code, Codex, Claude or ChatGPT can answer questions about its devices, points, live values, trends and health (`core/assist.js`). Sign-in is like Novant's: add the box as a custom connector or MCP server (`claude mcp add --transport http edge http://<box>:8770/mcp`, then `/mcp` to sign in), the assistant opens the box's Allow page, you type the setup page password and click Allow, and the box issues it a revocable token (OAuth 2.1 with PKCE and dynamic client registration). Under Settings → AI assistants the box owner picks Read + confirmed edits, Read only, or Off, and can disconnect any assistant. With edits on, an assistant can propose trend on/off, intervals, labels and notes (or a scan); it must show the proposal and call `apply_changes` with `confirm: true`, an invalid batch is never partly applied, and every change is in the audit log. Nothing an assistant does can write to a BAS device. The box is reachable from the site network (or a VPN into it); reaching every site from claude.ai is what the central Atlas server adds in Phase 2 by re-exposing the same tools behind one public address.
+Each box is an MCP server at `http://<box>:8770/mcp`, so Claude Code, Codex, Claude or ChatGPT can answer questions about its devices, points, live values, trends and health (`core/assist.js`). Sign-in is like Novant's: add the box as a custom connector or MCP server (`claude mcp add --transport http edge http://<box>:8770/mcp`, then `/mcp` to sign in), the assistant opens the box's Allow page, you type the setup page password and click Allow, and the box issues it a revocable token (OAuth 2.1 with PKCE and dynamic client registration). Under Settings → AI assistants the box owner picks Read + confirmed edits, Read only, or Off, and can disconnect any assistant. With edits on, an assistant can propose trend on/off, intervals, labels and notes (or a scan); it must show the proposal and call `apply_changes` with `confirm: true`, an invalid batch is never partly applied, and every change is in the audit log. Nothing an assistant does can write to a BAS device. A box is reachable from the site network (or a VPN into it); HEAPY Edge Cloud exposes the same tools for every site behind one public address, which is what claude.ai and ChatGPT connectors can reach.
 
 ## Test
 
 ```
 node tests/selftest.js          # needs Linux root for the simulated networks; --unit for unit checks only
 node tests/assist_check.js      # AI assistants: sign-in, MCP tools, confirmed edits (any OS)
+node tests/cloud_check.js       # HEAPY Edge Cloud against a real box: pairing, intake, fleet API, settings, commands, assistants (any OS)
 node tests/faults.js            # BACnet/IP fault suite (also faults-mstp.js, faults-modbus.js, faults-snmp.js, faults-haystack.js, faults-obix.js)
 node tests/soak24.js --kind modbus --hours 24 --dir /tmp/soak-modbus
 ```
@@ -65,7 +78,7 @@ The 24-hour soaks also run on GitHub Actions: Actions → Soak test → Run work
 
 Pass bar for every driver before it is used on a site: the full fault suite passes (device off and back, reboots, lost and garbled replies, slow devices, network loss, driver and box killed) and a 24-hour soak with scheduled faults ends with no unexplained gap, no wrong value and nothing lost between box and server.
 
-Status 2026-10-04: every driver (BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX) has passed its fault suite and its 24-hour soak on GitHub Actions; verdicts and run ids are in `docs/handoff.md`, results on the `soak-results` branch.
+Status 2026-12-04: every driver (BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX) has passed its fault suite and its 24-hour soak on GitHub Actions; verdicts and run ids are in `docs/handoff.md`, results on the `soak-results` branch.
 
 ## Adding a protocol
 

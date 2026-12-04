@@ -17,7 +17,7 @@ const DEST_TYPES = {
       const body = zlib.gzipSync(Buffer.from(JSON.stringify(batch)));
       const res = await fetch(new URL('/api/edge/v1/ingest', dest.url), {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'content-encoding': 'gzip', authorization: `Bearer ${secret.key}` },
+        headers: { 'content-type': 'application/json', 'content-encoding': 'gzip', authorization: `Bearer ${secret.key}`, 'x-heapy-atlas': '1' },
         body, signal: AbortSignal.timeout(60000),
       });
       const txt = await res.text();
