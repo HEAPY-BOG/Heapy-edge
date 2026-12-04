@@ -61,7 +61,7 @@ jobs:
           path: dist/*
           retention-days: 14
   image:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: plan
     strategy:
       fail-fast: false
@@ -69,11 +69,14 @@ jobs:
         board: ${{ fromJson(needs.plan.outputs.boards) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
       - name: Host tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-user-static binfmt-support xz-utils jq parted e2fsprogs >/dev/null
-          sudo update-binfmts --enable qemu-aarch64 || true
+          sudo apt-get install -y -qq xz-utils jq parted e2fsprogs >/dev/null
+          ls /proc/sys/fs/binfmt_misc/ | grep -q aarch64 && echo "arm64 binfmt ready"
       - name: Build ${{ matrix.board }}
         run: sudo -E image/build.sh ${{ matrix.board }} "$PWD/dist"
       - uses: actions/upload-artifact@v4

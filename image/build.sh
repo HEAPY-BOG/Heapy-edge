@@ -61,7 +61,7 @@ IMG="$WORK/heapy-edge-$VERSION-$BOARD.img"
 cp --reflink=auto "$BASE" "$IMG"
 truncate -s "+${GROW_MB}M" "$IMG"
 LAST=$(parted -ms "$IMG" unit s print | tail -1 | cut -d: -f1)
-parted -s "$IMG" resizepart "$LAST" 100%
+parted -s --fix "$IMG" resizepart "$LAST" 100%
 LOOP=$(losetup --show -fP "$IMG")
 cleanup() {
   set +e
@@ -80,6 +80,10 @@ if [ "$LAST" != 1 ]; then
   mkdir -p "$MNT$BOOTDIR"; mount "${LOOP}p1" "$MNT$BOOTDIR" || true
 fi
 for d in dev proc sys run; do mount --bind "/$d" "$MNT/$d"; done
+# arm64 on an x86 host: binfmt_misc runs the image's programs through qemu. With a
+# fixed-binary registration (docker/setup-qemu-action) nothing more is needed; otherwise
+# the interpreter must be inside the image.
+if [ "$(uname -m)" != aarch64 ] && [ -x /usr/bin/qemu-aarch64-static ]; then cp /usr/bin/qemu-aarch64-static "$MNT/usr/bin/"; fi
 mount --bind /dev/pts "$MNT/dev/pts"
 
 # ---- 3. put HEAPY Edge in ---------------------------------------------------------------
@@ -103,6 +107,7 @@ rm -f "$MNT/tmp/customise.sh"
 [ -e "$MNT/etc/resolv.conf.orig" ] && mv -f "$MNT/etc/resolv.conf.orig" "$MNT/etc/resolv.conf"
 
 # ---- 5. close and pack --------------------------------------------------------------------
+rm -f "$MNT/usr/bin/qemu-aarch64-static"
 sync
 cleanup; trap - EXIT
 log "compressing"
