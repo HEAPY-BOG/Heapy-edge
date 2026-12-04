@@ -89,6 +89,7 @@ mount --bind /dev/pts "$MNT/dev/pts"
 # ---- 3. put HEAPY Edge in ---------------------------------------------------------------
 log "copying overlay and application $VERSION"
 cp -a "$HERE/overlay/." "$MNT/"
+mkdir -p "$MNT/etc/heapy-edge" "$MNT/var/lib/heapy-edge"
 APP="$MNT/opt/heapy-edge/releases/$VERSION"
 mkdir -p "$APP" "$MNT/opt/heapy-edge/bin" "$MNT/var/lib/heapy-edge"
 for p in package.json core drivers web contracts tools/build-bacnet-stack.sh; do
