@@ -49,7 +49,17 @@ passwords and keys never shown again once saved.
 - **Simulators** (`sim/`) and **lab** (`tests/lab.js`): every driver has a simulated site with fault
   injection, built on Linux network namespaces, a bridge, iptables and virtual serial buses.
 
-## Where it stands (2026-12-04, v0.4.0)
+## Where it stands (2026-12-04, v0.6.0)
+
+**The platform is complete on simulators: box, cloud and flashable image.**
+- v0.5.0 **HEAPY Edge Cloud** (`cloud/`): the central service boxes pair with and upload to. Fleet
+  pages in the brand, pairing codes, settings and commands back to the box at check-in, trends and
+  CSV, API keys, audit, fleet-wide AI assistant. Proven with a real box (`tests/cloud_check.js`).
+- v0.6.0 **Ready-to-flash images** (`image/`): Raspberry Pi 4B/5/CM4/CM5 and Orange Pi / Radxa
+  boards from `boards.json`; first-boot naming and keys; service under systemd as its own user;
+  outbound-only firewall; `edge-net` / `edge-sys` / `edge-update` (signed releases, health check,
+  rollback) driven from the setup page's System tab and from the cloud. Proven without a board
+  (`tests/image_check.js`); the first CI build and the first real Pi are the next steps.
 
 **Every driver has passed its full fault suite and a 24-hour soak with scheduled faults.** The soak
 injects a fault every few minutes (devices off, lost/garbled/stale replies, network loss, server
@@ -91,14 +101,12 @@ Phases: 0 design, 1 core + BACnet/IP, 5 MS/TP + Modbus, 6 Niagara/Haystack/SNMP 
 
 ## What is next
 
-1. **Phase 2 — central intake** (when Justin unpauses, after his Trend Tracker change): a
-   "HEAPY Edge" data source beside Novant and Manual import; intake API (pairing with a one-time
-   code, upload endpoint, acknowledgements); Sites-and-boxes page (online / last seen, backlog,
-   errors, version) and Discovery page (devices and points found, pick what to trend and at what
-   interval). Build it as a **separate module on a branch** so nothing existing changes behaviour;
-   prove it with the simulated box feeding Trend Tracker and FDD running on its data
-   (`tests/mock-intake.js` is the current stand-in for the server side). Deployable to whichever
-   host is chosen later.
+1. **First real box:** tag a release so the Flash images workflow builds the `rpi` image, flash a
+   Pi 4B, walk the setting-up card, pair it with a HEAPY Edge Cloud running on a laptop, then every
+   driver against real equipment (bench kit). **Network scanner** (`core/netscan.js`: subnet sweep
+   and port probes for BACnet, Modbus, SNMP, HTTP/oBIX/Haystack) so a box lists every host it can
+   see, not only BACnet devices that answer Who-Is. HEAPY Atlas reads from the cloud when Justin's
+   Atlas change lands (the old "Phase 2 inside Atlas" is replaced by the standalone cloud).
 2. Open items that need Justin: central server host and owner; bench kit parts list (Pi 5 kit with
    SSD, x86 mini-PC, USB RS-485 adapters, one MS/TP controller, one Modbus meter, a UPS with SNMP
    card) then every driver against real equipment; a pilot site (a Novant site with BACnet/IP,

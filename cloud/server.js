@@ -179,7 +179,7 @@ class Cloud {
       if (seg[2] === 'settings' && req.method === 'POST') { if (!need('editor')) return; const patch = {}; for (const k of ['scan', 'poll', 'upload', 'buffer', 'name']) if (b[k] !== undefined) patch[k] = b[k]; if (b.scan_now) patch.scan_now = true; return this.json(res, 200, S.queueConfig(box.id, patch, who.name)); }
       if (seg[2] === 'commands' && req.method === 'POST') {
         if (!need('editor')) return;
-        if (!['scan', 'restart_driver', 'log', 'upload_now', 'status'].includes(b.cmd)) return this.json(res, 400, { error: 'unknown command' });
+        if (!['scan', 'restart_driver', 'log', 'upload_now', 'status', 'update', 'reboot', 'system'].includes(b.cmd)) return this.json(res, 400, { error: 'unknown command' });
         return this.json(res, 200, { id: S.addCommand(box.id, b.cmd, b.args || {}, who.name), note: 'The box runs it at its next check-in (within about a minute).' });
       }
       if (seg[2] === 'commands') return this.json(res, 200, S.commands(box.id, Number(q.get('limit')) || 30));

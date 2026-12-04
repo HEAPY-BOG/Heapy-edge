@@ -1,0 +1,107 @@
+#!/bin/bash
+# HEAPY Edge updater (run as root through sudo).
+#   edge-update check                -> JSON: current version and the newest release
+#   edge-update apply [version]      -> start the update in its own unit (so restarting the service does not kill it)
+#   edge-update apply-now [version]  -> install that release (default: newest), restart, health check, roll back on failure
+#   edge-update rollback             -> go back to the previous release
+#   edge-update status               -> JSON: the last update's state
+#
+# Releases come from GitHub Releases of HEAPY-BOG/Heapy-edge over HTTPS: heapy-edge-<ver>.tar.xz
+# with heapy-edge-<ver>.tar.xz.sha256 and, when the box carries /etc/heapy-edge/release.pub,
+# a minisign signature heapy-edge-<ver>.tar.xz.minisig that must verify. Each release is unpacked
+# to /opt/heapy-edge/releases/<ver>; /opt/heapy-edge/current points at the one in use, so a
+# rollback is one symlink change.
+set -u
+REPO=${EDGE_UPDATE_REPO:-HEAPY-BOG/Heapy-edge}
+BASE=/opt/heapy-edge
+REL=$BASE/releases
+STATE=/var/lib/heapy-edge/update.json
+PUB=/etc/heapy-edge/release.pub
+HEALTH=${EDGE_HEALTH_URL:-http://127.0.0.1:8770/api/session}
+API=${EDGE_UPDATE_API:-https://api.github.com/repos/$REPO/releases}
+DL=${EDGE_UPDATE_DL:-https://github.com/$REPO/releases/download}
+CMD=${1:-status}
+
+now() { date -u +%FT%TZ; }
+current() { basename "$(readlink -f "$BASE/current")"; }
+state() { # state <phase> <ok|fail|working> <message> [target]
+  python3 - "$1" "$2" "$3" "${4:-}" <<'PY'
+import json, sys, time
+p = "/var/lib/heapy-edge/update.json"
+try: d = json.load(open(p))
+except Exception: d = {}
+d.update({'phase': sys.argv[1], 'result': sys.argv[2], 'message': sys.argv[3], 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+if sys.argv[4]: d['target'] = sys.argv[4]
+json.dump(d, open(p, 'w'))
+PY
+  chown edge:edge "$STATE" 2>/dev/null || true
+}
+latest() { curl -fsSL --max-time 30 "$API/latest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"].lstrip("v"))'; }
+healthy() {
+  local i; for i in $(seq 1 "${1:-30}"); do curl -fsS --max-time 3 "$HEALTH" >/dev/null 2>&1 && return 0; sleep 2; done; return 1
+}
+switch_to() {   # switch_to <version>
+  ln -sfn "releases/$1" "$BASE/current.new" && mv -Tf "$BASE/current.new" "$BASE/current"
+  echo "$1" > /etc/heapy-edge/version
+  systemctl restart heapy-edge
+}
+
+case "$CMD" in
+  status) cat "$STATE" 2>/dev/null || echo '{}' ;;
+  check)
+    cur=$(current); new=$(latest 2>/dev/null || true)
+    python3 -c "import json; print(json.dumps({'current': '$cur', 'latest': '$new' or None, 'update_available': bool('$new') and '$new' != '$cur'}))" ;;
+  apply)
+    systemctl is-active --quiet heapy-edge-update.service && { echo '{"ok":false,"error":"an update is already running"}'; exit 1; }
+    state queued working "update to ${2:-latest} starting" "${2:-}"
+    systemd-run --quiet --no-block --unit=heapy-edge-update --collect /usr/local/sbin/edge-update apply-now "${2:-latest}" \
+      && echo '{"ok":true,"started":true}' || { state queued fail "could not start the update unit"; exit 1; } ;;
+  apply-now)
+    cur=$(current)
+    want=${2:-}; [ -n "$want" ] && [ "$want" != latest ] || want=$(latest) || { state download fail "could not read the release list"; exit 1; }
+    want=${want#v}
+    [[ "$want" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$ ]] || { state download fail "bad version $want"; exit 1; }
+    if [ "$want" = "$cur" ]; then state done ok "already on $want" "$want"; echo "{\"ok\":true,\"version\":\"$want\",\"note\":\"already installed\"}"; exit 0; fi
+    state download working "downloading $want" "$want"
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    f=heapy-edge-$want.tar.xz
+    if ! curl -fsSL --retry 3 --max-time 600 -o "$tmp/$f" "$DL/v$want/$f" || ! curl -fsSL --max-time 60 -o "$tmp/$f.sha256" "$DL/v$want/$f.sha256"; then
+      state download fail "download of $want failed"; echo '{"ok":false,"error":"download failed"}'; exit 1
+    fi
+    ( cd "$tmp" && sha256sum -c --quiet "$f.sha256" ) || { state verify fail "checksum of $want did not match"; echo '{"ok":false,"error":"checksum"}'; exit 1; }
+    if [ -s "$PUB" ]; then
+      curl -fsSL --max-time 60 -o "$tmp/$f.minisig" "$DL/v$want/$f.minisig" && minisign -Vq -p "$PUB" -m "$tmp/$f" \
+        || { state verify fail "signature of $want did not verify"; echo '{"ok":false,"error":"signature"}'; exit 1; }
+    fi
+    state install working "installing $want" "$want"
+    rm -rf "$REL/$want.partial"; mkdir -p "$REL/$want.partial"
+    tar -xJf "$tmp/$f" -C "$REL/$want.partial" --strip-components=1 || { state install fail "unpack of $want failed"; exit 1; }
+    [ -f "$REL/$want.partial/core/main.js" ] || { state install fail "release $want has no core/main.js"; rm -rf "$REL/$want.partial"; exit 1; }
+    rm -rf "$REL/$want"; mv "$REL/$want.partial" "$REL/$want"
+    # Python driver needs: install only when the requirement files changed
+    for r in drivers/bacnet-ip/requirements.txt drivers/snmp/requirements.txt; do
+      if ! cmp -s "$REL/$want/$r" "$REL/$cur/$r" 2>/dev/null; then
+        $BASE/venv/bin/pip install -q --no-cache-dir -r "$REL/$want/$r" || { state install fail "python packages for $want failed"; rm -rf "$REL/$want"; exit 1; }
+      fi
+    done
+    chown -R edge:edge "$REL/$want"
+    echo "$cur" > "$BASE/previous"
+    state restart working "restarting on $want" "$want"
+    switch_to "$want"
+    if healthy 30; then
+      state done ok "running $want" "$want"
+      # keep the previous release for rollback, drop anything older
+      ls -1 "$REL" | grep -vx -e "$want" -e "$cur" | while read -r old; do rm -rf "$REL/$old"; done
+      echo "{\"ok\":true,\"version\":\"$want\"}"
+    else
+      state rollback fail "$want did not come up; back on $cur" "$want"
+      switch_to "$cur"
+      echo "{\"ok\":false,\"error\":\"health check failed, rolled back to $cur\"}"; exit 1
+    fi ;;
+  rollback)
+    prev=$(cat "$BASE/previous" 2>/dev/null || true); cur=$(current)
+    [ -n "$prev" ] && [ -d "$REL/$prev" ] || { echo '{"ok":false,"error":"no previous release"}'; exit 1; }
+    echo "$cur" > "$BASE/previous"; switch_to "$prev"
+    if healthy 30; then state done ok "rolled back to $prev" "$prev"; echo "{\"ok\":true,\"version\":\"$prev\"}"; else state rollback fail "rollback to $prev failed" "$prev"; exit 1; fi ;;
+  *) echo '{"error":"usage: edge-update check|apply [version]|apply-now [version]|rollback|status"}' >&2; exit 2 ;;
+esac

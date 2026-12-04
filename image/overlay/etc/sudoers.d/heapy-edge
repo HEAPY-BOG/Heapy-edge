@@ -1,0 +1,3 @@
+# The HEAPY Edge service (user edge) may run only these programs as root, from the setup page.
+Defaults:edge !requiretty
+edge ALL=(root) NOPASSWD: /usr/local/sbin/edge-net, /usr/local/sbin/edge-sys, /usr/local/sbin/edge-update

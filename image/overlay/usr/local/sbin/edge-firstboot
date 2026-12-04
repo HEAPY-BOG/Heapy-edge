@@ -1,0 +1,42 @@
+#!/bin/bash
+# First boot of a HEAPY Edge image: give the box a name of its own, fresh host keys and a
+# fresh machine id. Runs once (see heapy-edge-firstboot.service), before the network comes up.
+set -u
+DATA=/var/lib/heapy-edge
+mkdir -p "$DATA"
+
+# Name: heapy-edge-<6 hex> from the board serial, else the first wired MAC, else random.
+suffix=$(awk -F': ' '/^Serial/ {print $2}' /proc/cpuinfo 2>/dev/null | tail -c 7 | tr -d '\n')
+if [ -z "$suffix" ]; then
+  for f in /sys/class/net/e*/address /sys/class/net/en*/address; do
+    [ -r "$f" ] && { suffix=$(tr -d ':\n' < "$f" | tail -c 6); break; }
+  done
+fi
+[ -n "$suffix" ] || suffix=$(head -c 3 /dev/urandom | od -An -tx1 | tr -d ' \n')
+name="heapy-edge-${suffix,,}"
+echo "$name" > /etc/hostname
+hostname "$name" 2>/dev/null || true
+sed -i "s/^127\.0\.1\.1.*/127.0.1.1\t$name/" /etc/hosts
+grep -q '^127.0.1.1' /etc/hosts || printf '127.0.1.1\t%s\n' "$name" >> /etc/hosts
+
+# Fresh identities: never ship an image with shared host keys or a shared machine id.
+rm -f /etc/ssh/ssh_host_*
+ssh-keygen -A >/dev/null 2>&1 || true
+if [ ! -s /etc/machine-id ]; then systemd-machine-id-setup >/dev/null 2>&1 || true; fi
+
+# Pi OS and Armbian grow the root filesystem themselves on first boot; if the stock
+# resize did not run (custom partitioning), do it here.
+root_dev=$(findmnt -n -o SOURCE / 2>/dev/null)
+case "$root_dev" in
+  /dev/mmcblk*p*|/dev/nvme*p*|/dev/sd*)
+    if command -v growpart >/dev/null; then
+      disk=${root_dev%p*}; part=${root_dev##*p}
+      [ "$disk" = "$root_dev" ] && { disk=${root_dev%[0-9]}; part=${root_dev##*[a-z]}; }
+      growpart "$disk" "$part" >/dev/null 2>&1 && resize2fs "$root_dev" >/dev/null 2>&1 || true
+    fi;;
+esac
+
+chown -R edge:edge "$DATA"
+date -u +%FT%TZ > "$DATA/.firstboot-done"
+logger -t heapy-edge "first boot done: $name"
+exit 0

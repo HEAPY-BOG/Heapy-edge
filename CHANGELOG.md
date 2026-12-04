@@ -2,6 +2,9 @@
 
 Release notes start here.
 
+## 0.6.0
+4 December 2026. Ready-to-flash images (`image/`): one per board family in `image/boards.json` (Raspberry Pi 4B/5/CM4/CM5 on Raspberry Pi OS Lite 64-bit; Orange Pi 5/5 Plus/3B/Zero 3 and Radxa ROCK 5B/5A/ZERO 3E on Armbian), built by `image/build.sh` locally or by the Flash images workflow, listed for Raspberry Pi Imager by `tools/make_os_list.js`. On the image: first boot names the box and makes fresh keys; the service runs as user `edge` under systemd; an outbound-only `nftables` firewall; `edge-net` (DHCP or fixed address, hostname), `edge-sys` (box facts, SSH on/off, reboot) and `edge-update` (signed releases from GitHub, health check, rollback). The setup page gains a System page and a setting-up card; the cloud can send `update` and `reboot`. `core/system.js` drives the helpers and reports "not available" anywhere else. `tests/image_check.js` (4 checks) joins the selftest.
+
 ## 0.5.0
 4 December 2026. HEAPY Edge Cloud: the central service boxes report to (`cloud/`). Pairing codes, readings intake with duplicate protection, check-in with settings and commands going back to the box, fleet pages in the HEAPY brand (sites, boxes, devices, points, trends, CSV), API keys for HEAPY Atlas, a fleet-wide AI assistant with the same sign-in as a box, audit log, Docker image and an example reverse proxy. The box sends `X-HEAPY-ATLAS: 1`, runs cloud commands (scan, restart a driver, send its log, upload now) and takes labels and notes from the cloud. `tests/cloud_check.js` proves it end to end with a real box.
 

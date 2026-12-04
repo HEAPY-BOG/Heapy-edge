@@ -133,6 +133,27 @@ class Web {
       }
       return this.json(res, 200, app.assist.summary());
     }
+    if (p === '/api/system') {
+      const sys = app.system;
+      if (!sys.available()) return this.json(res, 200, { available: false });
+      if (req.method === 'POST') {
+        const b = await this.body(req);
+        try {
+          let r;
+          if (b.action === 'network') r = await sys.applyNet(b.network || {});
+          else if (b.action === 'ssh') r = await sys.ssh(!!b.on, b.password);
+          else if (b.action === 'update') r = await sys.update(b.version || 'latest');
+          else if (b.action === 'rollback') r = await sys.rollback();
+          else if (b.action === 'reboot') r = await sys.reboot();
+          else if (b.action === 'restart') r = await sys.restart();
+          else if (b.action === 'check') r = await sys.updateCheck();
+          else return this.json(res, 400, { error: 'unknown action' });
+          return this.json(res, 200, r);
+        } catch (e) { return this.json(res, 400, { error: e.message }); }
+      }
+      const [info, net] = await Promise.all([sys.info().catch(e => ({ error: e.message })), sys.net().catch(e => ({ error: e.message }))]);
+      return this.json(res, 200, { available: true, info, net });
+    }
     if (p === '/api/settings') {
       if (req.method === 'POST') {
         const b = await this.body(req);

@@ -38,6 +38,7 @@
     <button class="hp-tab" data-tab="points">Points</button>
     <button class="hp-tab" data-tab="connect">Connect to HEAPY</button>
     <button class="hp-tab" data-tab="settings">Settings</button>
+    <button class="hp-tab" data-tab="system" id="tab-system" hidden>System</button>
     <button class="hp-tab" data-tab="log">Log</button>
     <span class="spacer"></span>
     <button class="hp-btn hp-btn--sm" id="logout">Sign out</button>
@@ -45,6 +46,7 @@
 
   <main class="page">
     <section data-page="status">
+      <div class="hp-card" id="steps-card" hidden><div class="hp-card__head">Setting up this box <span class="r"><button class="hp-btn hp-btn--sm" id="steps-hide">Hide</button></span></div><div class="hp-card__body"><ol class="steps" id="steps"></ol></div></div>
       <div class="hp-kpis" id="kpis"></div>
       <div class="hp-grid">
         <div class="hp-card"><div class="hp-card__head">Scan <span class="r"><button class="hp-btn hp-btn--sm hp-btn--primary" id="scan-now">Scan now</button></span></div><div class="hp-card__body" id="scan-box"></div></div>
@@ -142,6 +144,45 @@
         <h3>Recent changes on this box</h3>
         <div class="hp-table-wrap"><table class="hp-table"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody id="a-audit"></tbody></table></div>
       </div></div>
+    </section>
+
+    <section data-page="system" hidden>
+      <div class="hp-grid2">
+        <div class="hp-card"><div class="hp-card__head">Network</div><div class="hp-card__body">
+          <p class="hp-muted small">The box's own address on the BAS network. Leave DHCP unless the site's IT gives you a fixed address. After a change, reconnect to the new address (or the name below followed by <span class="mono">.local</span>).</p>
+          <form id="net-form" class="form grid2">
+            <label class="hp-label" for="n-host">Box name on the network</label><input class="hp-input" id="n-host" pattern="[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?">
+            <label class="hp-label" for="n-iface">Interface</label><select class="hp-select" id="n-iface"></select>
+            <label class="hp-label" for="n-method">Address</label><select class="hp-select" id="n-method"><option value="dhcp">Automatic (DHCP)</option><option value="static">Fixed (static)</option></select>
+            <label class="hp-label" for="n-addr">IP address with prefix</label><input class="hp-input" id="n-addr" placeholder="10.1.20.5/24">
+            <label class="hp-label" for="n-gw">Gateway</label><input class="hp-input" id="n-gw" placeholder="10.1.20.1">
+            <label class="hp-label" for="n-dns">DNS servers (comma separated)</label><input class="hp-input" id="n-dns" placeholder="10.1.20.1, 8.8.8.8">
+            <span></span><div><p class="err" id="n-err"></p><button class="hp-btn hp-btn--primary" type="submit">Apply</button> <span class="hp-muted" id="n-ok"></span></div>
+          </form>
+          <h3>Now</h3>
+          <dl class="kv" id="net-now"></dl>
+        </div></div>
+        <div>
+          <div class="hp-card"><div class="hp-card__head">This box</div><div class="hp-card__body"><dl class="kv" id="sys-info"></dl></div></div>
+          <div class="hp-card"><div class="hp-card__head">Software update <span class="r"><button class="hp-btn hp-btn--sm" id="upd-check">Check</button></span></div><div class="hp-card__body">
+            <p id="upd-state" class="small">—</p>
+            <p><button class="hp-btn hp-btn--primary hp-btn--sm" id="upd-apply">Update now</button> <button class="hp-btn hp-btn--sm" id="upd-back">Go back to the previous version</button></p>
+            <p class="hp-muted small">Updates come from HEAPY over HTTPS, are checked against their signature, and roll back by themselves if the box does not come up. Readings pause for about a minute.</p>
+            <p class="err" id="upd-err"></p>
+          </div></div>
+          <div class="hp-card"><div class="hp-card__head">Remote shell (SSH)</div><div class="hp-card__body">
+            <p class="small" id="ssh-state"></p>
+            <form id="ssh-form" class="form grid2">
+              <label class="hp-label" for="ssh-pw">Password for the <span class="mono">edgeadmin</span> account</label><input class="hp-input" id="ssh-pw" type="password" autocomplete="new-password" minlength="8">
+              <span></span><div><p class="err" id="ssh-err"></p><button class="hp-btn hp-btn--sm" type="submit" id="ssh-on">Turn SSH on</button> <button class="hp-btn hp-btn--sm" type="button" id="ssh-off">Turn SSH off</button></div>
+            </form>
+            <p class="hp-muted small">Reachable from the site's networks only. Leave it off unless HEAPY needs to look at the box.</p>
+          </div></div>
+          <div class="hp-card"><div class="hp-card__head">Power</div><div class="hp-card__body">
+            <button class="hp-btn hp-btn--sm" id="sys-restart">Restart HEAPY Edge</button> <button class="hp-btn hp-btn--sm" id="sys-reboot">Reboot the box</button>
+          </div></div>
+        </div>
+      </div>
     </section>
 
     <section data-page="log" hidden>

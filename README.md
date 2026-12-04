@@ -15,10 +15,11 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.5.0 |
+| The site box program | Version 0.6.0 |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
 | Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (4 December 2026; see Test) |
-| Local setup page in the HEAPY brand | Done |
+| Ready-to-flash images (`image/`): Raspberry Pi 4B/5/CM, Orange Pi, Radxa; first-boot setup, outbound-only firewall, signed updates with rollback | Built; `tests/image_check.js` proves the pieces without a board; the first real box is the next step |
+| Local setup page in the HEAPY brand (with a System page on the image) | Done |
 | Read only to the BAS | Built in: it never writes to a device |
 
 ## Layout
@@ -33,12 +34,13 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 | `drivers/haystack/` | Project Haystack servers (SkySpark, Niagara nHaystack, …): SCRAM-SHA-256 / basic / no login, JSON v3 and v4 |
 | `drivers/obix/` | Niagara stations and other oBIX servers: browses the station, reads points in batches |
 | `drivers/common/` | Shared pieces for Python drivers: JSON-lines protocol, rate limiter, HTTPS client with certificate pinning |
-| `contracts/` | The fixed contracts: `driver-protocol.json` (core ↔ driver) and `upload-api.json` (box ↔ Trend Tracker) |
+| `contracts/` | The fixed contracts: `driver-protocol.json` (core ↔ driver) and `upload-api.json` (box ↔ HEAPY Edge Cloud) |
 | `web/` | Setup page (HEAPY brand) served on port 8770 |
 | `cloud/` | HEAPY Edge Cloud: `server.js` (box API, fleet API, pages), `store.js` (SQLite), `assist.js` (fleet-wide MCP), `ui/app.src.html` (page source; built into `static/app.html` with the brand script), `Dockerfile`, `docker-compose.yml`, `Caddyfile.example` |
 | `sim/` | Simulated sites with fault injection: BACnet/IP (`bacnet_sim.py`), MS/TP trunk on a virtual RS-485 bus (`mstp_site.py`, `rs485_bus.py`), Modbus (`modbus_sim.py`), SNMP (`snmp_sim.py`), Haystack (`haystack_sim.py`), oBIX (`obix_sim.py`) |
-| `tests/` | `selftest.js` (unit + every driver against its simulator), `faults*.js` (fault suite per driver), `soak24.js` (24-hour soak with scheduled faults, any driver), `mock-intake.js` (stand-in for the Trend Tracker intake API) |
-| `tools/` | `build-bacnet-stack.sh`: builds the MS/TP router from a pinned bacnet-stack release |
+| `tests/` | `selftest.js` (unit + every driver against its simulator), `faults*.js` (fault suite per driver), `soak24.js` (24-hour soak with scheduled faults, any driver), `mock-intake.js` (stand-in for the cloud intake API) |
+| `image/` | Ready-to-flash images: `boards.json` (the catalogue), `build.sh` (host side), `customise.sh` (inside the image), `overlay/` (service units, `nftables.conf`, `edge-net`, `edge-sys`, `edge-update`, `edge-firstboot`) |
+| `tools/` | `build-bacnet-stack.sh`: builds the MS/TP router from a pinned bacnet-stack release; `make_os_list.js`: the Raspberry Pi Imager list for a release |
 
 ## Run
 
@@ -51,9 +53,21 @@ Open `http://<box>:8770`, set the page password, set the BAS port address under 
 
 Docker (Pi 5, mini-PC or Linux VM): `docker compose up -d`. GitHub Actions builds the image for arm64 and amd64 on every push to main and publishes it as `ghcr.io/heapy-bog/heapy-edge` (`.github/workflows/image.yml`). Host networking is required so BACnet broadcasts reach the BAS network.
 
+## Flash a box
+
+Any Raspberry Pi 4B (2 GB or more), Pi 5, CM4/CM5, or an Orange Pi / Radxa board from `image/boards.json` runs HEAPY Edge from a ready-to-flash image, no Docker and no typing on the board.
+
+1. **Pick the board.** In Raspberry Pi Imager: Choose OS → Use custom repository → `https://github.com/HEAPY-BOG/Heapy-edge/releases/latest/download/os_list.json`, then choose the board's entry. For Orange Pi and Radxa, download that board's `.img.xz` from the same release and write it with Imager, balenaEtcher or `dd`.
+2. **Plug it into the BAS network and power it.** First boot takes about two minutes: the box names itself `heapy-edge-xxxxxx` (from its serial), makes its own host keys, takes a DHCP address and starts.
+3. **Open the setup page** at `http://heapy-edge-xxxxxx.local:8770` (or the address from the site's DHCP list). The page walks through the steps: set the page password, give the box its network address (System page: keep DHCP or set a fixed address, hostname), connect to HEAPY Edge Cloud with a pairing code, scan.
+
+What the image does for you: the service runs as its own user under systemd and restarts itself; the firewall (`nftables`) drops everything inbound from outside the site's private networks and allows outbound only HTTPS 443, DNS and NTP to the internet, anything to private networks for the BAS protocols; SSH is off until turned on from the System page; updates come from GitHub Releases over HTTPS, are checked against their SHA-256 and (when `image/release.pub` is set) a minisign signature, and roll back by themselves if the box does not answer within a minute. HEAPY Edge Cloud can start an update or a reboot on any box (Update box / Reboot on the box page).
+
+Building the images: `sudo image/build.sh rpi` on any Linux machine (needs `qemu-user-static`), or run the **Flash images** workflow in GitHub Actions; a version tag `v*` builds every board and attaches the images, the application tarball and `os_list.json` to the release. Signing: make a key with `minisign -G`, commit the public key as `image/release.pub`, put the secret key and its password in the repository secrets `MINISIGN_SECRET` and `MINISIGN_PASSWORD`.
+
 ## HEAPY Edge Cloud
 
-The central service (`cloud/`): boxes pair to it with a one-time code and send readings and check-ins to it (`contracts/upload-api.json`, outbound HTTPS from the box, nothing inbound). People see every site and box, what each box found, live values and trends, and change what a box trends, its settings and run commands (scan, fetch log, restart a driver, upload now); the box picks changes up at its next check-in (about a minute) and confirms them. Every change is in the audit log with who made it.
+The central service (`cloud/`): boxes pair to it with a one-time code and send readings and check-ins to it (`contracts/upload-api.json`, outbound HTTPS from the box, nothing inbound). People see every site and box, what each box found, live values and trends, and change what a box trends, its settings and run commands (scan, fetch log, restart a driver, upload now, update, reboot); the box picks changes up at its next check-in (about a minute) and confirms them. Every change is in the audit log with who made it.
 
 ```
 EDGE_CLOUD_DATA=./data-cloud EDGE_CLOUD_DEV_USER=justin npm run start:cloud     # development: http://127.0.0.1:8780

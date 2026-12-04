@@ -4,7 +4,22 @@ Read `README.md` first, then this. The project plan (`docs/HEAPY Edge - Project 
 has the phases, decisions and open items; the HEAPY Data Collection project in Claude has the
 same plan plus `claude/heapy-edge-status.md`.
 
-## Where things stand (2026-12-04, v0.4.0)
+## Where things stand (2026-12-04, v0.6.0)
+
+- **Ready-to-flash images (0.6.0):** `image/` holds the board catalogue (`boards.json`), the
+  build (`build.sh` host side, `customise.sh` in the chroot) and the overlay (systemd units,
+  `nftables.conf`, `edge-firstboot`, `edge-net`, `edge-sys`, `edge-update`). The Flash images
+  workflow builds every board on a version tag and attaches images, the app tarball and
+  `os_list.json` (Raspberry Pi Imager custom repository) to the release. On the box,
+  `core/system.js` drives the three helpers through sudo; the setup page has a System tab
+  (network, box facts, update, SSH, power) and a setting-up card; the cloud sends `update`
+  and `reboot`. `tests/image_check.js` proves it all without a board. NOT yet done: a real
+  build run in CI (needs the token's `workflow` scope, now present) and a real board.
+  Signing is on only when `image/release.pub` exists (minisign).
+
+- **HEAPY Edge Cloud (0.5.0):** `cloud/` is the standalone central service (pairing, intake,
+  fleet pages, settings and commands back to the box, API keys, audit, fleet MCP). The Atlas
+  intake of the old Phase 2 is replaced by it; Atlas reads from the cloud later.
 
 - **AI assistants (new, 2026-12-04):** `core/assist.js` makes every box an MCP server at `/mcp` with
   Novant-style sign-in (OAuth 2.1, PKCE, dynamic registration, refresh, revoke) and a box setting
@@ -32,8 +47,8 @@ same plan plus `claude/heapy-edge-status.md`.
   of its budget even while faults are chained). Results go to the `soak-results` branch
   (`<driver>/state.json` with `pass`, `<driver>/soak.log`) and to artifacts. The repository
   is public, so Actions minutes are unlimited.
-- Next: Phase 2 (central intake in Trend Tracker) — needs the central server decision.
-  Then bench kit and pilot site. LON/ARCNET decided 2026-12-04: read through site gateways;
+- Next: build the rpi image in CI and boot it on a real Pi 4B (Phase D); the network scanner
+  (`core/netscan.js`, Phase C); pilot site; central host for the cloud. LON/ARCNET decided 2026-12-04: read through site gateways;
   direct support only if a real site has a bare LON or ARCNET trunk.
 
 ## Running the lab on a PC (WSL2 Ubuntu, as root)

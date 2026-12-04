@@ -79,12 +79,14 @@
       if (tab === 'points') await renderPoints();
       if (tab === 'connect') renderConnect(st);
       if (tab === 'settings' && !settingsShown) { settingsShown = true; await renderSettings(); await renderConn(); await renderAssist(); }
+      if (tab === 'system' && !settingsShown) { settingsShown = true; await renderSystem(); }
       if (tab === 'log') await renderLog();
     } catch (e) { if (e.message !== 'signed out') console.error(e); }
   }
 
   function renderMeta(st) {
     const l = st.link;
+    $('#tab-system').hidden = !(st.system && st.system.image);
     $('#meta').innerHTML = `
       <div class="hp-meta"><span class="hp-label">Box</span><span class="hp-num">${esc(st.name)}</span></div>
       <div class="hp-meta"><span class="hp-label">Connected to HEAPY</span><span class="hp-num">${l.paired ? esc(l.site || l.box_id) : 'Not yet'}</span></div>
@@ -92,7 +94,27 @@
     $('#foot').textContent = `${st.host} · up ${Math.round(st.health.uptime_s / 3600)} h`;
   }
 
+  // ---- setting-up steps (shown until the box is connected and has found devices) ----
+  let stepsHidden = false;
+  try { stepsHidden = localStorage.getItem('edge.steps') === 'hide'; } catch { /* no storage */ }
+  $('#steps-hide').addEventListener('click', () => { stepsHidden = true; try { localStorage.setItem('edge.steps', 'hide'); } catch { /* no storage */ } $('#steps-card').hidden = true; });
+  function renderSteps(st) {
+    const h = st.health, l = st.link;
+    const done = { password: true, network: !st.system.image || !!st.system.network_set, connect: l.paired, scan: h.devices > 0 };
+    const all = done.connect && done.scan;
+    $('#steps-card').hidden = stepsHidden || all;
+    if ($('#steps-card').hidden) return;
+    const li = (ok, text, tabName) => `<li class="${ok ? 'done' : ''}">${text}${ok ? ' <span class="hp-tag hp-tag--pass">done</span>' : tabName ? ` <a href="#" data-go="${tabName}">Open</a>` : ''}</li>`;
+    $('#steps').innerHTML =
+      li(done.password, 'Set the setup page password.') +
+      (st.system.image ? li(done.network, 'Give the box its network address (DHCP is fine for most sites).', 'system') : '') +
+      li(done.connect, 'Connect the box to HEAPY Edge Cloud with a pairing code.', 'connect') +
+      li(done.scan, 'Scan the BAS network. Devices and points appear within a few minutes.', 'status');
+    $('#steps').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setTab(a.dataset.go); }));
+  }
+
   function renderStatus(st) {
+    renderSteps(st);
     const h = st.health;
     const k = (v, label, sub, cls = '') => `<div class="hp-kpi ${cls}"><div class="hp-kpi__value">${esc(v)}</div><span class="hp-label">${label}</span><div class="hp-kpi__sub">${sub}</div></div>`;
     $('#kpis').innerHTML =
@@ -169,7 +191,7 @@
     $('#pair-state').innerHTML = l.paired
       ? `<p>Connected to <b>${esc(l.server)}</b> as <b>${esc(l.box_id)}</b>${l.site ? ` for ${esc(l.site)}` : ''}. Last check-in ${ago(l.last_checkin)}${l.last_error ? ` · problem: ${esc(l.last_error)}` : ''}.</p>
          <p><button class="hp-btn hp-btn--sm" id="unpair">Disconnect</button></p>`
-      : '<p>This box is not connected yet. Make a pairing code in Trend Tracker (Sites and boxes), then enter it here.</p>';
+      : '<p>This box is not connected yet. Make a pairing code in HEAPY Edge Cloud (open the site, then Pairing codes) and enter it here.</p>';
     $('#pair-form').hidden = l.paired;
     const u = $('#unpair');
     if (u) u.addEventListener('click', async () => { await api('unpair', {}); refresh(); });
@@ -289,6 +311,61 @@
       setTimeout(renderConn, 4000);
     } catch (err) { $('#conn-err').textContent = err.message; }
   });
+
+  // ---- System (HEAPY Edge image only): network, box, update, SSH, power ----
+  const gb = n => `${(n / 1e9).toFixed(1)} GB`;
+  async function renderSystem() {
+    const sys = await api('system');
+    if (!sys.available) return;
+    const i = sys.info || {}, n = sys.net || {};
+    const kv = pairs => pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('#sys-info').innerHTML = i.error ? `<dt>Problem</dt><dd>${esc(i.error)}</dd>` : kv([
+      ['Board', i.board || '—'], ['Software', i.version || '—'], ['Name', i.hostname || '—'],
+      ['Up', `${Math.round((i.uptime_s || 0) / 3600)} h`], ['Storage free', i.disk ? `${gb(i.disk.free)} of ${gb(i.disk.total)}` : '—'],
+      ['Memory free', i.memory ? `${gb(i.memory.available)} of ${gb(i.memory.total)}` : '—'], ['Temperature', i.temp_c != null ? `${i.temp_c} °C` : '—'],
+      ['Firewall', i.firewall ? 'on (outbound only)' : 'OFF'], ['Clock', i.time || '—']]);
+    if (n.error) { $('#net-now').innerHTML = `<dt>Problem</dt><dd>${esc(n.error)}</dd>`; } else {
+      const b = n.bas || {};
+      $('#n-host').value = n.hostname || '';
+      $('#n-iface').innerHTML = (n.ifaces || []).filter(x => x.type === 'ethernet').map(x => `<option value="${esc(x.iface)}" ${x.iface === b.iface ? 'selected' : ''}>${esc(x.iface)} (${esc(x.state)}${x.mac ? ', ' + x.mac : ''})</option>`).join('') || '<option value="">(none found)</option>';
+      $('#n-method').value = b.method || 'dhcp'; $('#n-addr').value = b.address || ''; $('#n-gw').value = b.gateway || ''; $('#n-dns').value = (b.dns || []).join(', ');
+      netMode();
+      $('#net-now').innerHTML = kv((n.ifaces || []).map(x => [x.iface, `${x.state}${x.addresses && x.addresses.length ? ' · ' + x.addresses.join(' ') : ''}${x.gateway ? ' · gw ' + x.gateway : ''}`]));
+    }
+    const u = i.update || {};
+    $('#upd-state').textContent = u.phase ? `${u.phase}: ${u.message} (${new Date(u.at).toLocaleString()})` : 'No update has run on this box.';
+    $('#ssh-state').textContent = i.ssh ? 'SSH is ON.' : 'SSH is off.';
+    $('#ssh-on').hidden = !!i.ssh; $('#ssh-pw').hidden = !!i.ssh; $('#ssh-off').hidden = !i.ssh;
+  }
+  function netMode() { const st = $('#n-method').value === 'static'; for (const id of ['#n-addr', '#n-gw', '#n-dns']) $(id).disabled = !st; }
+  $('#n-method').addEventListener('change', netMode);
+  $('#net-form').addEventListener('submit', async e => {
+    e.preventDefault(); $('#n-err').textContent = ''; $('#n-ok').textContent = '';
+    const network = { iface: $('#n-iface').value, method: $('#n-method').value, hostname: $('#n-host').value.trim(),
+      address: $('#n-addr').value.trim(), gateway: $('#n-gw').value.trim(), dns: $('#n-dns').value.split(',').map(x => x.trim()).filter(Boolean) };
+    if (network.method === 'static' && !confirm(`Set a fixed address ${network.address}? If it is wrong you will need the console to get back in.`)) return;
+    try { await api('system', { action: 'network', network }); $('#n-ok').textContent = 'Applied. If the address changed, open the setup page at the new address.'; settingsShown = false; setTimeout(refresh, 3000); } catch (err) { $('#n-err').textContent = err.message; }
+  });
+  $('#upd-check').addEventListener('click', async () => {
+    $('#upd-err').textContent = '';
+    try { const r = await api('system', { action: 'check' }); $('#upd-state').textContent = r.update_available ? `Version ${r.latest} is available (this box runs ${r.current}).` : `Up to date (${r.current}).`; } catch (err) { $('#upd-err').textContent = err.message; }
+  });
+  $('#upd-apply').addEventListener('click', async () => {
+    if (!confirm('Update this box to the newest HEAPY Edge release? Readings pause for about a minute.')) return;
+    $('#upd-err').textContent = '';
+    try { await api('system', { action: 'update' }); $('#upd-state').textContent = 'Update started. This page reconnects when the box is back.'; setTimeout(() => { settingsShown = false; refresh(); }, 90000); } catch (err) { $('#upd-err').textContent = err.message; }
+  });
+  $('#upd-back').addEventListener('click', async () => {
+    if (!confirm('Go back to the previous version?')) return;
+    try { await api('system', { action: 'rollback' }); $('#upd-state').textContent = 'Going back. Give it a minute.'; } catch (err) { $('#upd-err').textContent = err.message; }
+  });
+  $('#ssh-form').addEventListener('submit', async e => {
+    e.preventDefault(); $('#ssh-err').textContent = '';
+    try { await api('system', { action: 'ssh', on: true, password: $('#ssh-pw').value }); $('#ssh-pw').value = ''; settingsShown = false; refresh(); } catch (err) { $('#ssh-err').textContent = err.message; }
+  });
+  $('#ssh-off').addEventListener('click', async () => { try { await api('system', { action: 'ssh', on: false }); settingsShown = false; refresh(); } catch (err) { $('#ssh-err').textContent = err.message; } });
+  $('#sys-restart').addEventListener('click', async () => { if (confirm('Restart HEAPY Edge? Readings pause for a few seconds.')) { await api('system', { action: 'restart' }); } });
+  $('#sys-reboot').addEventListener('click', async () => { if (confirm('Reboot the box? It is back in about a minute.')) { await api('system', { action: 'reboot' }); } });
 
   async function renderLog() {
     const rows = await api('log');

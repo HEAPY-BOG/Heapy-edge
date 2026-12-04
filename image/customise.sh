@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Runs INSIDE the image (chroot) from image/build.sh: turns a stock Raspberry Pi OS Lite or
+# Armbian minimal image into a HEAPY Edge box. Arguments: <family> <version>.
+# Everything it installs is listed here so the image can be audited.
+set -euo pipefail
+FAMILY=${1:?family}; VERSION=${2:?version}
+NODE_VERSION=${NODE_VERSION:-22.23.5}
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
+log() { printf '[customise] %s\n' "$*"; }
+
+# ---- packages ---------------------------------------------------------------------------
+log "packages"
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends \
+  ca-certificates curl xz-utils jq sudo iproute2 nftables avahi-daemon network-manager \
+  python3 python3-venv python3-pip minisign build-essential git >/dev/null
+# Not wanted on a box: Wi-Fi supplicant and Bluetooth stay installed but off.
+systemctl disable wpa_supplicant.service bluetooth.service hciuart.service 2>/dev/null || true
+
+# ---- Node (official build, checksum verified) --------------------------------------------
+log "node $NODE_VERSION"
+ARCH=$(dpkg --print-architecture); case "$ARCH" in arm64) NARCH=arm64;; amd64) NARCH=x64;; *) echo "unsupported arch $ARCH"; exit 1;; esac
+cd /tmp
+curl -fsSLO "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$NARCH.tar.xz"
+curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt" | grep " node-v$NODE_VERSION-linux-$NARCH.tar.xz\$" | sha256sum -c - >/dev/null
+rm -rf /opt/node && mkdir -p /opt/node
+tar -xJf "node-v$NODE_VERSION-linux-$NARCH.tar.xz" -C /opt/node --strip-components=1
+rm -f "node-v$NODE_VERSION-linux-$NARCH.tar.xz"
+ln -sf /opt/node/bin/node /usr/local/bin/node
+
+# ---- Python drivers --------------------------------------------------------------------------
+log "python venv"
+APP=/opt/heapy-edge/current
+python3 -m venv /opt/heapy-edge/venv
+/opt/heapy-edge/venv/bin/pip install -q --no-cache-dir -r "$APP/drivers/bacnet-ip/requirements.txt" -r "$APP/drivers/snmp/requirements.txt"
+
+# ---- MS/TP router (bacnet-stack, built from the pinned tag) ------------------------------------
+log "router-mstp"
+( cd /tmp && BACNET_STACK_SRC=/tmp/bacnet-stack sh "$APP/tools/build-bacnet-stack.sh" >/dev/null && cp /tmp/bin/router-mstp /opt/heapy-edge/bin/router-mstp ) \
+  || ( cd "$APP" && sh tools/build-bacnet-stack.sh >/dev/null && cp bin/router-mstp /opt/heapy-edge/bin/router-mstp && rm -rf bin )
+rm -rf /tmp/bacnet-stack /tmp/bin
+apt-get purge -y -qq build-essential git >/dev/null; apt-get autoremove -y -qq >/dev/null
+
+# ---- users --------------------------------------------------------------------------------------
+log "users"
+# edge: runs the service, no shell. edgeadmin: the person's account for SSH, locked until the
+# setup page enables SSH and sets its password.
+getent group edge >/dev/null || groupadd --system edge
+id edge >/dev/null 2>&1 || useradd --system -g edge -G dialout -d /var/lib/heapy-edge -s /usr/sbin/nologin edge
+id edgeadmin >/dev/null 2>&1 || useradd -m -u 1000 -s /bin/bash -G sudo,dialout edgeadmin
+passwd -l edgeadmin >/dev/null
+passwd -l root >/dev/null || true
+chown -R edge:edge /var/lib/heapy-edge /opt/heapy-edge
+chmod 750 /var/lib/heapy-edge
+chmod 755 /usr/local/sbin/edge-*
+chmod 440 /etc/sudoers.d/heapy-edge
+# The stock first-run wizards are not wanted: the HEAPY setup page does that job.
+case "$FAMILY" in
+  raspberrypi) systemctl disable userconfig.service 2>/dev/null || true; rm -f /boot/firmware/userconf.txt /etc/xdg/autostart/piwiz.desktop ;;
+  armbian) rm -f /root/.not_logged_in_yet; systemctl disable armbian-firstrun-config.service 2>/dev/null || true ;;
+esac
+
+# ---- network ------------------------------------------------------------------------------------
+log "network"
+echo heapy-edge > /etc/hostname
+sed -i 's/^127\.0\.1\.1.*/127.0.1.1\theapy-edge/' /etc/hosts; grep -q '^127.0.1.1' /etc/hosts || echo -e '127.0.1.1\theapy-edge' >> /etc/hosts
+if [ -d /etc/netplan ]; then
+  rm -f /etc/netplan/*.yaml
+  printf 'network:\n  version: 2\n  renderer: NetworkManager\n' > /etc/netplan/10-heapy-edge.yaml
+  chmod 600 /etc/netplan/10-heapy-edge.yaml
+fi
+# Wired interfaces get DHCP by default; the setup page writes a static address through edge-net.
+mkdir -p /etc/NetworkManager/conf.d
+printf '[main]\nno-auto-default=\n' > /etc/NetworkManager/conf.d/10-heapy-edge.conf
+cat > /etc/NetworkManager/system-connections/bas.nmconnection <<'EOF'
+[connection]
+id=bas
+type=ethernet
+autoconnect=true
+autoconnect-priority=10
+
+[ethernet]
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=disabled
+EOF
+chmod 600 /etc/NetworkManager/system-connections/bas.nmconnection
+systemctl enable NetworkManager.service avahi-daemon.service nftables.service >/dev/null
+systemctl disable ssh.service 2>/dev/null || true; systemctl disable sshd.service 2>/dev/null || true
+systemctl disable systemd-networkd.service systemd-networkd-wait-online.service 2>/dev/null || true
+
+# ---- HEAPY Edge services ----------------------------------------------------------------------------
+log "services"
+echo "$VERSION" > /etc/heapy-edge/version
+systemctl enable heapy-edge.service heapy-edge-firstboot.service >/dev/null
+# Journal on disk so the log survives a reboot; keep it small on an SD card.
+mkdir -p /var/log/journal /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=64M\n' > /etc/systemd/journald.conf.d/heapy-edge.conf
+
+# ---- tidy -----------------------------------------------------------------------------------------
+apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /root/.cache
+rm -f /etc/machine-id /var/lib/dbus/machine-id; touch /etc/machine-id   # regenerated on first boot
+log "done: HEAPY Edge $VERSION ($FAMILY, node $NODE_VERSION)"

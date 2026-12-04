@@ -1,0 +1,60 @@
+#!/bin/bash
+# System control for the HEAPY Edge setup page (run as root through sudo).
+#   edge-sys info                  -> JSON: version, board, uptime, disk, memory, temperature, ssh state, update state
+#   edge-sys ssh on < password     -> enable SSH for the "edgeadmin" account with the password read from stdin
+#   edge-sys ssh off               -> disable SSH and lock the account again
+#   edge-sys reboot | shutdown
+#   edge-sys restart               -> restart the HEAPY Edge service
+set -u
+CMD=${1:-info}
+
+info() {
+  python3 - <<'PY'
+import json, os, shutil, subprocess, time
+def rd(p, d=''):
+    try: return open(p).read().strip()
+    except Exception: return d
+def sh(*a):
+    try: return subprocess.run(a, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception: return ''
+env = dict(l.split('=', 1) for l in rd('/etc/heapy-edge/board.env').splitlines() if '=' in l)
+du = shutil.disk_usage('/var/lib/heapy-edge')
+mem = {}
+for l in rd('/proc/meminfo').splitlines():
+    k, _, v = l.partition(':'); mem[k] = int(v.split()[0]) * 1024 if v.strip() else 0
+temp = rd('/sys/class/thermal/thermal_zone0/temp')
+ssh_on = sh('systemctl', 'is-enabled', 'ssh') == 'enabled' or sh('systemctl', 'is-enabled', 'sshd') == 'enabled'
+print(json.dumps({
+    'version': rd('/etc/heapy-edge/version'), 'current': os.path.basename(os.path.realpath('/opt/heapy-edge/current')),
+    'board': env.get('HEAPY_EDGE_BOARD', ''), 'family': env.get('HEAPY_EDGE_FAMILY', ''), 'hostname': sh('hostname'),
+    'uptime_s': int(float(rd('/proc/uptime', '0 0').split()[0])),
+    'disk': {'total': du.total, 'free': du.free}, 'memory': {'total': mem.get('MemTotal', 0), 'available': mem.get('MemAvailable', 0)},
+    'temp_c': round(int(temp) / 1000, 1) if temp.isdigit() else None,
+    'ssh': ssh_on, 'firewall': sh('systemctl', 'is-active', 'nftables') == 'active',
+    'update': json.loads(rd('/var/lib/heapy-edge/update.json', '{}') or '{}'),
+    'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+}))
+PY
+}
+
+case "$CMD" in
+  info) info ;;
+  ssh)
+    case "${2:-}" in
+      on)
+        pw=$(head -c 256); [ ${#pw} -ge 8 ] || { echo '{"error":"password must be at least 8 characters"}' >&2; exit 2; }
+        printf 'edgeadmin:%s\n' "$pw" | chpasswd
+        passwd -u edgeadmin >/dev/null 2>&1 || true
+        systemctl enable --now ssh 2>/dev/null || systemctl enable --now sshd
+        echo '{"ok":true,"ssh":true}' ;;
+      off)
+        systemctl disable --now ssh 2>/dev/null || systemctl disable --now sshd 2>/dev/null || true
+        passwd -l edgeadmin >/dev/null 2>&1 || true
+        echo '{"ok":true,"ssh":false}' ;;
+      *) echo '{"error":"ssh on|off"}' >&2; exit 2 ;;
+    esac ;;
+  reboot) echo '{"ok":true}'; (sleep 1; systemctl reboot) >/dev/null 2>&1 & ;;
+  shutdown) echo '{"ok":true}'; (sleep 1; systemctl poweroff) >/dev/null 2>&1 & ;;
+  restart) echo '{"ok":true}'; (sleep 1; systemctl restart heapy-edge) >/dev/null 2>&1 & ;;
+  *) echo '{"error":"usage: edge-sys info|ssh on|ssh off|reboot|shutdown|restart"}' >&2; exit 2 ;;
+esac

@@ -1,0 +1,14 @@
+[Unit]
+Description=HEAPY Edge first boot (hostname, keys, machine id)
+DefaultDependencies=no
+After=local-fs.target systemd-machine-id-commit.service
+Before=network-pre.target NetworkManager.service avahi-daemon.service heapy-edge.service
+ConditionPathExists=!/var/lib/heapy-edge/.firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/edge-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

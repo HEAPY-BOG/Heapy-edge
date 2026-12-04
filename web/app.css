@@ -31,3 +31,10 @@ textarea.mono{width:100%;font-family:var(--hp-mono);font-size:12px;margin:8px 0}
 #assist-page{margin-top:14px}
 #assist-page h3{font-family:var(--hp-display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-ink);margin:16px 0 6px}
 #assist-page .kv{margin:6px 0 14px}
+.hp-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.hp-grid2{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:22px;font-size:13.5px}
+.steps li{margin:6px 0}
+.steps li.done{color:var(--hp-dim)}
+.steps li.done::marker{color:var(--hp-pass)}
+.steps .hp-tag{margin-left:8px}

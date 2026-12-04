@@ -11,10 +11,11 @@ Check this repository against them with `python tools/check_module.py <this fold
 
 ## Quick reference
 - **Runtime:** Node (see `package.json`).
-- **Run:** `npm start` (box), `npm run start:cloud` (HEAPY Edge Cloud). **Tests:** `npm test` (`tests/selftest.js`, which includes `tests/assist_check.js` and `tests/cloud_check.js`). They must pass before you hand back work.
+- **Run:** `npm start` (box), `npm run start:cloud` (HEAPY Edge Cloud). **Tests:** `npm test` (`tests/selftest.js`, which includes `tests/assist_check.js`, `tests/cloud_check.js` and `tests/image_check.js`). They must pass before you hand back work.
 - **Page build:** never edit `cloud/static/app.html` by hand. Edit `cloud/ui/app.src.html`, run `apply_brand.py --no-js` from the heapybranding skill, then `brand_audit.py` (0 fail). The box page `web/index.html` links the brand stylesheet as a file (allowed for a page that works with no internet).
 - **Version:** `version` in `package.json`. Raise it and add a `CHANGELOG.md` entry with every release.
 - **Read only:** the box reads points. It writes nothing to a building system.
+- **Image:** `image/` builds the flashable images; the overlay helpers (`edge-net`, `edge-sys`, `edge-update`) are the only things the service may run as root (`image/overlay/etc/sudoers.d/heapy-edge`). Keep them small and keep `tests/image_check.js` covering them.
 
 ## Rules
 - No client, project or person names in code, tests, sample data, docs or commit messages. Use Demo Community Hospital,

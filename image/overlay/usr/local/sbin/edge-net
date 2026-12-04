@@ -1,0 +1,83 @@
+#!/bin/bash
+# Network control for the HEAPY Edge setup page (run as root through sudo).
+#   edge-net show                      -> JSON: interfaces, the "bas" connection, DNS, hostname
+#   edge-net apply < json              -> apply {"iface","method":"dhcp"|"static","address":"10.1.2.3/24","gateway","dns":[...],"hostname"}
+#   edge-net hostname <name>
+# Uses NetworkManager (nmcli); the wired profile is always called "bas".
+set -u
+CMD=${1:-show}
+json_escape() { python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().rstrip("\n")))'; }
+
+show() {
+  python3 - <<'PY'
+import json, subprocess, re, socket
+def sh(*a):
+    try: return subprocess.run(a, capture_output=True, text=True, timeout=15).stdout
+    except Exception: return ''
+ifaces = []
+for line in sh('nmcli', '-t', '-f', 'DEVICE,TYPE,STATE,CONNECTION', 'device').splitlines():
+    p = line.split(':')
+    if len(p) < 4 or p[1] not in ('ethernet', 'wifi'): continue
+    dev = {'iface': p[0], 'type': p[1], 'state': p[2], 'connection': p[3], 'addresses': [], 'mac': ''}
+    for l in sh('nmcli', '-t', '-f', 'IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,GENERAL.HWADDR', 'device', 'show', p[0]).splitlines():
+        k, _, v = l.partition(':')
+        if k.startswith('IP4.ADDRESS'): dev['addresses'].append(v)
+        elif k == 'IP4.GATEWAY': dev['gateway'] = v
+        elif k.startswith('IP4.DNS'): dev.setdefault('dns', []).append(v)
+        elif k == 'GENERAL.HWADDR': dev['mac'] = v.replace('\\', '')
+    ifaces.append(dev)
+bas = {}
+for l in sh('nmcli', '-t', '-f', 'ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns,connection.interface-name', 'connection', 'show', 'bas').splitlines():
+    k, _, v = l.partition(':')
+    bas[k.split('.')[-1]] = v
+out = {'hostname': socket.gethostname(), 'ifaces': ifaces,
+       'bas': {'iface': bas.get('interface-name') or '', 'method': 'static' if bas.get('method') == 'manual' else 'dhcp',
+               'address': bas.get('addresses', ''), 'gateway': bas.get('gateway', ''), 'dns': [d for d in bas.get('dns', '').split(',') if d]}}
+print(json.dumps(out))
+PY
+}
+
+apply() {
+  python3 - <<'PY'
+import json, subprocess, sys, re, ipaddress
+req = json.load(sys.stdin)
+def nm(*a):
+    r = subprocess.run(['nmcli', *a], capture_output=True, text=True, timeout=30)
+    if r.returncode: raise SystemExit(f"nmcli {' '.join(a)}: {r.stderr.strip() or r.stdout.strip()}")
+method = req.get('method', 'dhcp')
+iface = (req.get('iface') or '').strip()
+if iface and not re.fullmatch(r'[A-Za-z0-9_.-]{1,15}', iface): raise SystemExit('bad interface name')
+args = ['connection', 'modify', 'bas', 'ipv6.method', 'disabled']
+if iface: args += ['connection.interface-name', iface]
+if method == 'static':
+    addr = req.get('address', '')
+    ipaddress.ip_interface(addr)                     # raises on a bad address
+    gw = req.get('gateway', '')
+    if gw: ipaddress.ip_address(gw)
+    dns = [d for d in req.get('dns', []) if d]
+    for d in dns: ipaddress.ip_address(d)
+    args += ['ipv4.method', 'manual', 'ipv4.addresses', addr, 'ipv4.gateway', gw, 'ipv4.dns', ','.join(dns)]
+elif method == 'dhcp':
+    args += ['ipv4.method', 'auto', 'ipv4.addresses', '', 'ipv4.gateway', '', 'ipv4.dns', '']
+else:
+    raise SystemExit('method must be dhcp or static')
+nm(*args)
+host = (req.get('hostname') or '').strip()
+if host:
+    if not re.fullmatch(r'[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?', host): raise SystemExit('hostname: letters, digits and dashes only')
+    subprocess.run(['hostnamectl', 'set-hostname', host], check=False)
+    subprocess.run(['sed', '-i', f's/^127\\.0\\.1\\.1.*/127.0.1.1\\t{host}/', '/etc/hosts'], check=False)
+# Re-activate so the change takes effect now (the setup page tells the person where to reconnect).
+subprocess.run(['nmcli', 'connection', 'up', 'bas'], capture_output=True, text=True, timeout=60)
+print(json.dumps({'ok': True}))
+PY
+}
+
+case "$CMD" in
+  show) show ;;
+  apply) apply ;;
+  hostname)
+    [[ "${2:-}" =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]] || { echo '{"error":"hostname: letters, digits and dashes only"}' >&2; exit 2; }
+    hostnamectl set-hostname "$2"; sed -i "s/^127\.0\.1\.1.*/127.0.1.1\t$2/" /etc/hosts; echo '{"ok":true}' ;;
+  *) echo '{"error":"usage: edge-net show|apply|hostname"}' >&2; exit 2 ;;
+esac

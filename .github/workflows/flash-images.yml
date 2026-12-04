@@ -1,0 +1,99 @@
+# Builds the ready-to-flash HEAPY Edge images (one per board in image/boards.json) and the
+# application release tarball that boxes update from. On a version tag they are attached to a
+# GitHub Release with os_list.json for Raspberry Pi Imager; otherwise they are workflow artifacts.
+#   workflow_dispatch: pick boards (comma list, or "all") to build on demand.
+name: Flash images
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      boards:
+        description: 'board ids from image/boards.json, comma separated, or all'
+        default: rpi
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      boards: ${{ steps.pick.outputs.boards }}
+      version: ${{ steps.pick.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        run: |
+          want='${{ github.event.inputs.boards }}'
+          if [ -z "$want" ] || [ "$want" = all ]; then
+            boards=$(jq -c '[.boards[].id]' image/boards.json)
+          else
+            boards=$(printf '%s' "$want" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length>0))')
+          fi
+          echo "boards=$boards" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+  app:
+    runs-on: ubuntu-latest
+    needs: plan
+    steps:
+      - uses: actions/checkout@v4
+      - name: Application tarball (what edge-update installs)
+        run: |
+          v=${{ needs.plan.outputs.version }}
+          mkdir -p dist stage/heapy-edge-$v
+          cp -a package.json core drivers web contracts tools stage/heapy-edge-$v/
+          tar -C stage -cJf dist/heapy-edge-$v.tar.xz heapy-edge-$v
+          ( cd dist && sha256sum heapy-edge-$v.tar.xz > heapy-edge-$v.tar.xz.sha256 )
+      - name: Sign (when the release key is set)
+        if: ${{ secrets.MINISIGN_SECRET != '' }}
+        env:
+          MINISIGN_SECRET: ${{ secrets.MINISIGN_SECRET }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq minisign >/dev/null
+          printf '%s\n' "$MINISIGN_SECRET" > "$RUNNER_TEMP/minisign.key"
+          printf '%s\n' "$MINISIGN_PASSWORD" | minisign -S -s "$RUNNER_TEMP/minisign.key" -m dist/heapy-edge-${{ needs.plan.outputs.version }}.tar.xz
+          rm -f "$RUNNER_TEMP/minisign.key"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: dist/*
+          retention-days: 14
+  image:
+    runs-on: ubuntu-latest
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJson(needs.plan.outputs.boards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-user-static binfmt-support xz-utils jq parted e2fsprogs >/dev/null
+          sudo update-binfmts --enable qemu-aarch64 || true
+      - name: Build ${{ matrix.board }}
+        run: sudo -E image/build.sh ${{ matrix.board }} "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.board }}
+          path: dist/*
+          retention-days: 14
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: [plan, app, image]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: node tools/make_os_list.js ${{ needs.plan.outputs.version }} dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            HEAPY Edge ${{ needs.plan.outputs.version }}.
+            Flash: Raspberry Pi Imager → Choose OS → Use custom repository → `https://github.com/${{ github.repository }}/releases/latest/download/os_list.json`, or download the `.img.xz` for your board and write it with any imaging tool.
+            Update a running box: Setup page → System → Update, or `sudo edge-update apply`.

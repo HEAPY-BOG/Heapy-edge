@@ -187,11 +187,15 @@
     if (tab === 'commands') {
       const cmds = await api(`boxes/${id}/commands`);
       el.innerHTML = `<section class="hp-card"><header class="hp-card__head">Commands</header>
-        ${canEdit() ? `<div class="toolbar"><button class="hp-btn hp-btn--sm" data-cmd="scan">Scan now</button><button class="hp-btn hp-btn--sm" data-cmd="log">Fetch log</button><button class="hp-btn hp-btn--sm" data-cmd="upload_now">Upload now</button>${b.drivers.map(d => `<button class="hp-btn hp-btn--sm" data-cmd="restart_driver" data-name="${esc(d.split('@')[0])}">Restart ${esc(d.split('@')[0])}</button>`).join('')}<span class="hp-muted small">Run at the box's next check-in (about a minute).</span></div>` : ''}
+        ${canEdit() ? `<div class="toolbar"><button class="hp-btn hp-btn--sm" data-cmd="scan">Scan now</button><button class="hp-btn hp-btn--sm" data-cmd="log">Fetch log</button><button class="hp-btn hp-btn--sm" data-cmd="upload_now">Upload now</button><button class="hp-btn hp-btn--sm" data-cmd="update" data-version="latest">Update box</button><button class="hp-btn hp-btn--sm" data-cmd="reboot" data-confirm="Reboot this box now? Readings pause for about a minute.">Reboot</button>${b.drivers.map(d => `<button class="hp-btn hp-btn--sm" data-cmd="restart_driver" data-name="${esc(d.split('@')[0])}">Restart ${esc(d.split('@')[0])}</button>`).join('')}<span class="hp-muted small">Run at the box's next check-in (about a minute).</span></div>` : ''}
         <div class="hp-card__body--flush hp-table-wrap"><table class="hp-table"><thead><tr><th>Sent</th><th>By</th><th>Command</th><th>State</th><th>Result</th></tr></thead><tbody>
         ${cmds.map(c => `<tr><td>${ago(c.created)}</td><td>${esc(c.made_by || '')}</td><td class="mono">${esc(c.cmd)} ${esc(Object.keys(c.args || {}).length ? JSON.stringify(c.args) : '')}</td><td>${c.done_at ? (c.ok ? 'done' : 'failed') : (c.sent_at ? 'running' : 'waiting')}</td><td class="mono small">${esc(c.result === null ? '' : JSON.stringify(c.result).slice(0, 200))}</td></tr>`).join('') || '<tr><td colspan="5" class="hp-empty">No commands yet.</td></tr>'}
         </tbody></table></div></section>`;
-      el.querySelectorAll('[data-cmd]').forEach(btn => btn.addEventListener('click', async () => { await api(`boxes/${id}/commands`, { cmd: btn.dataset.cmd, args: btn.dataset.name ? { name: btn.dataset.name } : {} }); box(id, 'commands'); }));
+      el.querySelectorAll('[data-cmd]').forEach(btn => btn.addEventListener('click', async () => {
+        if (btn.dataset.confirm && !confirm(btn.dataset.confirm)) return;
+        const args = btn.dataset.name ? { name: btn.dataset.name } : btn.dataset.version ? { version: btn.dataset.version } : {};
+        await api(`boxes/${id}/commands`, { cmd: btn.dataset.cmd, args }); box(id, 'commands');
+      }));
     }
     if (tab === 'log') {
       el.innerHTML = `<section class="hp-card"><header class="hp-card__head">Box log <span class="r">${canEdit() ? '<button class="hp-btn hp-btn--sm" id="fetch-log">Fetch the latest</button>' : ''}</span></header>
