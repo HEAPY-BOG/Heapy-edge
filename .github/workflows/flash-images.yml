@@ -34,6 +34,8 @@ jobs:
   app:
     runs-on: ubuntu-latest
     needs: plan
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.MINISIGN_SECRET != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Application tarball (what edge-update installs)
@@ -44,7 +46,7 @@ jobs:
           tar -C stage -cJf dist/heapy-edge-$v.tar.xz heapy-edge-$v
           ( cd dist && sha256sum heapy-edge-$v.tar.xz > heapy-edge-$v.tar.xz.sha256 )
       - name: Sign (when the release key is set)
-        if: ${{ secrets.MINISIGN_SECRET != '' }}
+        if: env.HAS_RELEASE_KEY == 'true'
         env:
           MINISIGN_SECRET: ${{ secrets.MINISIGN_SECRET }}
           MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
