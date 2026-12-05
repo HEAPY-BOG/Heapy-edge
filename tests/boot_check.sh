@@ -47,7 +47,7 @@ else
   [ -x /usr/bin/qemu-aarch64-static ] && cp /usr/bin/qemu-aarch64-static "$WORK/root/usr/bin/" || true
   # the board's first-boot service needs the serial; give the container one so the name comes out right
   log "nspawn arm64, web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
-  systemd-nspawn -D "$WORK/root" --boot --quiet --machine=heapy-edge-boot --network-veth \
+  systemd-nspawn -D "$WORK/root" --boot --machine=heapy-edge-boot --network-veth \
     --port="$PORT_WEB:8770" --port="$PORT_SSH:22" --capability=CAP_NET_ADMIN,CAP_NET_RAW --console=pipe \
     > "$WORK/nspawn.log" 2>&1 &
   PIDS+=($!)

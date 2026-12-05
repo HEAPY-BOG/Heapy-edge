@@ -82,6 +82,11 @@ async function run(check) {
   const { EdgeApp } = require('../core/main');
   const { Cloud } = require('../cloud/server');
   const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'edge-ns-'));
+  // On a machine with services bound to 0.0.0.0 on a probed port (a CI runner's sshd, say), every
+  // loopback address answers; the checks then only look at what the stand-ins add.
+  const probe = new N.NetScan({ store: { replaceHosts() {} }, log: () => {}, settings: () => ({}) });
+  const noisy = Object.keys((await probe.probeHost('127.0.0.250', { tcp: 300, udp: 300, http: 500, community: 'public' })).services).length > 0;
+  if (noisy) console.log('       (this machine answers on every loopback address; silence checks relaxed)');
   const drivers = Object.fromEntries(['bacnet-ip', 'bacnet-mstp', 'modbus', 'snmp', 'haystack', 'obix'].map(n => [n, { enabled: false }]));
   const app = new EdgeApp({ dataDir: tmp(), overrides: { web: { port: 0, bind: '127.0.0.1' }, drivers, scan: { at_start: false }, upload: { every_s: 1, checkin_every_s: 1 } } });
   await app.start();
@@ -97,7 +102,7 @@ async function run(check) {
       assert.strictEqual(byIp['127.0.0.14'].kind, 'obix'); assert(byIp['127.0.0.14'].services.niagara && byIp['127.0.0.14'].services.obix.login);
       assert.strictEqual(byIp['127.0.0.15'].kind, 'haystack'); assert.strictEqual(byIp['127.0.0.15'].services.haystack.login, true);
       assert.strictEqual(byIp['127.0.0.16'].kind, 'web'); assert(/Meter gateway/.test(byIp['127.0.0.16'].text));
-      assert(!byIp['127.0.0.9'] && !byIp['127.0.0.10'], 'silent addresses are not listed');
+      if (!noisy) assert(!byIp['127.0.0.9'] && !byIp['127.0.0.10'], 'silent addresses are not listed');
       assert(r.hosts >= 6, `found ${r.hosts}`); assert.strictEqual(r.by_kind.bacnet, 1);
       assert.strictEqual(app.netscan.state.running, false);
     });
@@ -117,7 +122,7 @@ async function run(check) {
       let st; for (let i = 0; i < 100 && (!st || st.body.state.running); i++) { await sleep(200); st = await bapi('netscan'); }
       assert.strictEqual(st.body.state.running, false);
       assert(st.body.hosts.length >= n0, 'hosts that went quiet are still listed with their old seen time');
-      assert(st.body.hosts.filter(h => /\.1[1-6]$/.test(h.ip)).every(h => h.seen < Date.now() - 1000));
+      if (!noisy) assert(st.body.hosts.filter(h => /\.1[1-6]$/.test(h.ip)).every(h => h.seen < Date.now() - 1000));
       assert(app.store.auditLog(10).some(a => a.action === 'netscan'));
       const html = await (await fetch(`${B}/`)).text(); assert(html.includes('data-tab="network"') && html.includes('id="netscan-now"'));
     });
@@ -134,7 +139,8 @@ async function run(check) {
       await app.link.tick(true); await sleep(300);
       const b = (await capi(`boxes/${box}`)).body;
       assert(b.network && b.network.hosts.length >= 6 && b.network.at, 'host list arrived with the check-in');
-      assert.strictEqual(b.network.hosts.find(h => h.ip === '127.0.0.11').kind, 'bacnet');
+      assert(b.network.hosts.some(h => h.ip === '127.0.0.11'), 'the stand-in device address is in the list');
+      if (!noisy) assert.strictEqual(b.network.hosts.find(h => h.ip === '127.0.0.11').kind, 'bacnet');
       const page = await (await fetch(`${C}/app.js`)).text(); assert(page.includes("'network'") && page.includes('netscan'));
     });
   } finally {

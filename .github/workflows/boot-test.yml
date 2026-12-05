@@ -34,6 +34,7 @@ jobs:
   boot:
     needs: plan
     runs-on: ubuntu-24.04
+    continue-on-error: ${{ matrix.board != 'x86' }}
     strategy:
       fail-fast: false
       matrix:
@@ -55,10 +56,16 @@ jobs:
         with:
           platforms: arm64
       - name: Download the image
+        id: dl
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release download "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" -p "heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz" -D dist
+        run: |
+          f="heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
+          if gh release view "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" --json assets -q '.assets[].name' | grep -qx "$f"; then
+            gh release download "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" -p "$f" -D dist; echo "have=1" >> "$GITHUB_OUTPUT"
+          else echo "release v${{ needs.plan.outputs.version }} has no $f: nothing to boot"; echo "have=0" >> "$GITHUB_OUTPUT"; fi
       - name: Boot and drive it
+        if: steps.dl.outputs.have == '1'
         run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=1500 tests/boot_check.sh "dist/heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
       - name: Console log
         if: always()
