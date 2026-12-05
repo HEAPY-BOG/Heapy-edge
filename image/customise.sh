@@ -13,7 +13,8 @@ log "packages"
 # no service may start inside the chroot
 printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/policy-rc.d
 apt-get update -q
-apt-get install -y -q --no-install-recommends \
+# the overlay already holds /etc/nftables.conf: keep it when the package wants to write its own
+apt-get install -y -q --no-install-recommends -o Dpkg::Options::=--force-confold \
   ca-certificates curl xz-utils jq sudo iproute2 nftables avahi-daemon network-manager \
   python3 python3-venv python3-pip minisign build-essential git
 # Not wanted on a box: Wi-Fi supplicant and Bluetooth stay installed but off.
