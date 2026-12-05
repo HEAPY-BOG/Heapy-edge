@@ -42,8 +42,9 @@ trap cleanup EXIT
 
 if [ "$ARCH" = amd64 ]; then
   command -v qemu-system-x86_64 >/dev/null || { echo "needs qemu-system-x86_64 and ovmf"; exit 1; }
-  CODE=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
-  VARS=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -1)
+  CODE=""; for f in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd; do [ -f "$f" ] && { CODE=$f; break; }; done
+  VARS=""; for f in /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd; do [ -f "$f" ] && { VARS=$f; break; }; done
+  [ -n "$CODE" ] && [ -n "$VARS" ] || { echo "no OVMF firmware found in /usr/share/OVMF"; exit 1; }
   cp "$VARS" "$WORK/vars.fd"
   ACCEL=tcg; [ -w /dev/kvm ] && ACCEL=kvm
   log "qemu x86-64 ($ACCEL), web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
@@ -58,7 +59,7 @@ else
   command -v systemd-nspawn >/dev/null || { echo "needs systemd-container"; exit 1; }
   ls /proc/sys/fs/binfmt_misc | grep -q aarch64 || { echo "needs arm64 binfmt (docker/setup-qemu-action or qemu-user-static)"; exit 1; }
   LOOP=$(losetup --show -fP "$RAW")
-  LAST=$(ls "${LOOP}p"* | sort -V | tail -1)
+  LAST=$(for p in "${LOOP}p"*; do echo "$p"; done | sort -V | tail -1)
   mkdir -p "$WORK/root"; mount "$LAST" "$WORK/root"
   [ -x /usr/bin/qemu-aarch64-static ] && cp /usr/bin/qemu-aarch64-static "$WORK/root/usr/bin/" || true
   # the board's first-boot service needs the serial; give the container one so the name comes out right
