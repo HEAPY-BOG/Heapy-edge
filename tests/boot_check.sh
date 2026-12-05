@@ -22,11 +22,12 @@ truncate -s 8G "$RAW"
 ARCH=amd64; case "$(basename "$IMG")" in *-x86*) ARCH=amd64;; *) ARCH=arm64;; esac
 PIDS=()
 # A stand-in release server for the update test: a good release built from this checkout
-# (version 9.9.9) and a broken one (9.9.8, core/main.js does not parse), served to the VM.
-REL="$WORK/rel"; rm -rf "$REL"; mkdir -p "$REL/api" "$REL/dl/v9.9.9" "$REL/dl/v9.9.8"
+# (version 9.9.9), a broken one (9.9.8, core/main.js does not parse) and a good one left
+# unsigned (9.9.7), served to the VM.
+REL="$WORK/rel"; rm -rf "$REL"; mkdir -p "$REL/api"
 ROOT=$(cd "$HERE/.." && pwd)
 for v in 9.9.9 9.9.8 9.9.7; do
-  st="$WORK/stage-$v"; rm -rf "$st"; mkdir -p "$st/heapy-edge-$v"
+  st="$WORK/stage-$v"; rm -rf "$st"; mkdir -p "$st/heapy-edge-$v" "$REL/dl/v$v"
   cp -a "$ROOT/package.json" "$ROOT/core" "$ROOT/drivers" "$ROOT/web" "$ROOT/contracts" "$ROOT/tools" "$st/heapy-edge-$v/"
   sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$v\"/" "$st/heapy-edge-$v/package.json"
   [ "$v" = 9.9.8 ] && echo "this is not javascript (" >> "$st/heapy-edge-$v/core/main.js"
