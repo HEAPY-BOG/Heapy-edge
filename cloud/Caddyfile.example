@@ -1,14 +1,16 @@
 # Example reverse proxy for HEAPY Edge Cloud with Caddy: HTTPS from Let's Encrypt,
 # boxes and assistants pass straight through, people sign in with basic auth here
 # (replace with your identity provider; the cloud only needs X-Remote-User).
+# Make a password hash with: caddy hash-password
+# Run the cloud with EDGE_CLOUD_TRUST_PROXY=1 and EDGE_CLOUD_ADMINS=<user names>.
 edge.example.com {
     @machines path /api/edge/v1/* /api/edge/health /mcp /oauth/* /.well-known/*
     handle @machines {
         reverse_proxy 127.0.0.1:8780
     }
     handle {
-        basicauth {
-            justin $2a$14$REPLACE_WITH_A_BCRYPT_HASH
+        basic_auth {
+            operator $2a$14$REPLACE_WITH_A_BCRYPT_HASH
         }
         reverse_proxy 127.0.0.1:8780 {
             header_up X-Remote-User {http.auth.user.id}

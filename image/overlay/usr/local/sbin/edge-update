@@ -16,7 +16,7 @@ REPO=${EDGE_UPDATE_REPO:-HEAPY-BOG/Heapy-edge}
 BASE=/opt/heapy-edge
 REL=$BASE/releases
 STATE=/var/lib/heapy-edge/update.json
-PUB=/etc/heapy-edge/release.pub
+PUB=${EDGE_UPDATE_PUB:-/etc/heapy-edge/release.pub}
 HEALTH=${EDGE_HEALTH_URL:-http://127.0.0.1:8770/api/session}
 API=${EDGE_UPDATE_API:-https://api.github.com/repos/$REPO/releases}
 DL=${EDGE_UPDATE_DL:-https://github.com/$REPO/releases/download}
@@ -85,6 +85,7 @@ case "$CMD" in
       fi
     done
     chown -R edge:edge "$REL/$want"
+    prev_before=$(cat "$BASE/previous" 2>/dev/null || true)
     echo "$cur" > "$BASE/previous"
     state restart working "restarting on $want" "$want"
     switch_to "$want"
@@ -96,6 +97,8 @@ case "$CMD" in
     else
       state rollback fail "$want did not come up; back on $cur" "$want"
       switch_to "$cur"
+      # the failed release is not kept, and the rollback target stays what it was before
+      rm -rf "$REL/$want"; [ -n "$prev_before" ] && echo "$prev_before" > "$BASE/previous" || rm -f "$BASE/previous"
       echo "{\"ok\":false,\"error\":\"health check failed, rolled back to $cur\"}"; exit 1
     fi ;;
   rollback)

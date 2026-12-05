@@ -24,6 +24,8 @@ jobs:
           "$HOME/venv/bin/pip" install -q -r drivers/bacnet-ip/requirements.txt -r drivers/snmp/requirements.txt -r tests/requirements-test.txt
           "$HOME/venv/bin/python" -c "import bacpypes3, pysnmp, cryptography, snmpsim; print('python deps ok', cryptography.__version__)"
       - run: sudo apt-get install -y iproute2
+      - name: Caddy (for the reverse proxy check)
+        run: curl -fsSL -o /usr/local/bin/caddy "https://caddyserver.com/api/download?os=linux&arch=amd64" && chmod +x /usr/local/bin/caddy && caddy version
       - run: sudo -E env "PATH=$HOME/venv/bin:$PATH" HEAPY_EDGE_PYTHON="$HOME/venv/bin/python" node --no-warnings tests/selftest.js
   image:
     needs: test

@@ -298,6 +298,8 @@ async function webSites() {
   await require('./image_check').run(check);
   console.log('Network scan (BACnet, SNMP, Modbus, web services on a subnet; setup page; cloud)');
   await require('./netscan_check').run(check);
+  console.log('Reverse proxy (HTTPS, sign-in at the proxy, machines pass through)');
+  await require('./proxy_check').run(check);
   if (!process.argv.includes('--unit')) {
     if (haveSiteNet()) { await site(); await modbusSite(); await webSites(); }
     else console.log('Site test skipped (needs Linux root and the ip command)');

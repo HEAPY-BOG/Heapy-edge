@@ -7,6 +7,7 @@ const { spawnSync } = require('node:child_process');
 const URL_ = process.env.BOOT_URL || 'http://127.0.0.1:18770';
 const SSH_PORT = process.env.BOOT_SSH_PORT || '12222';
 const MODE = process.env.BOOT_MODE || 'qemu';
+const REL = process.env.BOOT_REL || '';
 const PW = 'boot-check-password-1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let cookie = '';
@@ -87,6 +88,37 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
     const s = sudo('edge-update status'); JSON.parse(s.out.split('\n').pop());
     const rb = sudo('edge-update rollback'); assert(/no previous release/.test(rb.out), rb.out);
   });
+  if (REL) {
+    const envs = `EDGE_UPDATE_API=${REL}/api EDGE_UPDATE_DL=${REL}/dl EDGE_UPDATE_PUB=/nonexistent`;
+    let before;
+    await check('update: a new release installs, the box restarts on it and answers; the previous one is kept', async () => {
+      before = JSON.parse(sudo('edge-update check').out.split('\n').pop()).current;
+      const c = sudo(`env ${envs} edge-update check`); const j = JSON.parse(c.out.split('\n').pop());
+      assert.strictEqual(j.latest, '9.9.9'); assert.strictEqual(j.update_available, true);
+      const a = sudo(`env ${envs} edge-update apply-now 9.9.9`); const r = JSON.parse(a.out.split('\n').pop());
+      assert.strictEqual(r.ok, true, a.out); assert.strictEqual(r.version, '9.9.9');
+      const cur = sudo('readlink /opt/heapy-edge/current; cat /etc/heapy-edge/version; cat /opt/heapy-edge/previous').out.split('\n').slice(-3);
+      assert.strictEqual(cur[0], 'releases/9.9.9'); assert.strictEqual(cur[1], '9.9.9'); assert.strictEqual(cur[2], before);
+      cookie = ''; const l = await api('login', { password: PW }); assert.strictEqual(l.status, 200);
+      const st = await api('status'); assert.strictEqual(st.body.version, '9.9.9', 'the running program is the new release');
+      const s = JSON.parse(sudo('edge-update status').out.split('\n').pop()); assert.strictEqual(s.result, 'ok');
+    });
+    await check('update: a broken release fails its health check and the box rolls back by itself', async () => {
+      const a = sudo(`env ${envs} edge-update apply-now 9.9.8`); const r = JSON.parse(a.out.split('\n').pop());
+      assert.strictEqual(r.ok, false); assert(/rolled back to 9.9.9/.test(r.error), a.out);
+      const cur = sudo('readlink /opt/heapy-edge/current').out.split('\n').pop(); assert.strictEqual(cur, 'releases/9.9.9');
+      const s = JSON.parse(sudo('edge-update status').out.split('\n').pop()); assert.strictEqual(s.result, 'fail'); assert.strictEqual(s.phase, 'rollback');
+      await sleep(3000); cookie = ''; await api('login', { password: PW });
+      const st = await api('status'); assert.strictEqual(st.body.version, '9.9.9', 'still on the good release');
+    });
+    await check('update: rollback returns to the release shipped in the image', async () => {
+      const a = sudo('edge-update rollback'); const r = JSON.parse(a.out.split('\n').pop());
+      assert.strictEqual(r.ok, true, a.out); assert.strictEqual(r.version, before);
+      await sleep(2000); cookie = ''; await api('login', { password: PW });
+      const st = await api('status'); assert.strictEqual(st.body.version, before);
+      const left = sudo('ls /opt/heapy-edge/releases').out; assert(!/9\.9\.8/.test(left), 'the broken release was removed');
+    });
+  }
   await check('edge-net: a static address is validated before it is applied; hostname rule enforced', async () => {
     const bad = sudo(`bash -c "echo '{\\"method\\":\\"static\\",\\"address\\":\\"nonsense\\"}' | edge-net apply"`); assert.notStrictEqual(bad.code, 0, 'bad address refused');
     const badh = sudo('edge-net hostname Not_Valid'); assert(/letters, digits and dashes/.test(badh.out));

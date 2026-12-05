@@ -21,6 +21,22 @@ case "$IMG" in *.xz) log "decompressing"; xz -dc "$IMG" > "$RAW";; *) cp --refli
 truncate -s 8G "$RAW"
 ARCH=amd64; case "$(basename "$IMG")" in *-x86*) ARCH=amd64;; *) ARCH=arm64;; esac
 PIDS=()
+# A stand-in release server for the update test: a good release built from this checkout
+# (version 9.9.9) and a broken one (9.9.8, core/main.js does not parse), served to the VM.
+REL="$WORK/rel"; rm -rf "$REL"; mkdir -p "$REL/api" "$REL/dl/v9.9.9" "$REL/dl/v9.9.8"
+ROOT=$(cd "$HERE/.." && pwd)
+for v in 9.9.9 9.9.8; do
+  st="$WORK/stage-$v"; rm -rf "$st"; mkdir -p "$st/heapy-edge-$v"
+  cp -a "$ROOT/package.json" "$ROOT/core" "$ROOT/drivers" "$ROOT/web" "$ROOT/contracts" "$ROOT/tools" "$st/heapy-edge-$v/"
+  sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$v\"/" "$st/heapy-edge-$v/package.json"
+  [ "$v" = 9.9.8 ] && echo "this is not javascript (" >> "$st/heapy-edge-$v/core/main.js"
+  tar -C "$st" -cJf "$REL/dl/v$v/heapy-edge-$v.tar.xz" "heapy-edge-$v"
+  ( cd "$REL/dl/v$v" && sha256sum "heapy-edge-$v.tar.xz" > "heapy-edge-$v.tar.xz.sha256" )
+done
+printf '{"tag_name":"v9.9.9"}' > "$REL/api/latest"
+PORT_REL=${PORT_REL:-18999}
+( cd "$REL" && python3 -m http.server "$PORT_REL" --bind 0.0.0.0 >/dev/null 2>&1 ) &
+PIDS+=($!)
 cleanup() { set +e; for p in "${PIDS[@]:-}"; do kill "$p" 2>/dev/null; done; sleep 1; umount -l "$WORK/root" 2>/dev/null; losetup -D 2>/dev/null; }
 trap cleanup EXIT
 
@@ -61,5 +77,7 @@ until curl -fsS --max-time 3 "http://127.0.0.1:$PORT_WEB/api/session" >/dev/null
   sleep 5
 done
 log "setup page is up after $((SECONDS))s"
-BOOT_MODE=$MODE BOOT_URL="http://127.0.0.1:$PORT_WEB" BOOT_SSH_PORT=$PORT_SSH node --no-warnings "$HERE/boot_drive.js"
+# from inside the VM the host is 10.0.2.2 (QEMU user networking); a container reaches the host through its veth gateway
+REL_HOST=10.0.2.2; [ "$MODE" = nspawn ] && REL_HOST=$(ip -4 addr show dev "ve-heapy-edR0qI" 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)
+BOOT_MODE=$MODE BOOT_URL="http://127.0.0.1:$PORT_WEB" BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://${REL_HOST:-10.0.2.2}:$PORT_REL" node --no-warnings "$HERE/boot_drive.js"
 log "PASS"
