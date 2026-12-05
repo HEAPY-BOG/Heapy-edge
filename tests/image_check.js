@@ -62,6 +62,8 @@ async function run(check) {
     }
     const svc = fs.readFileSync(path.join(IMG, 'overlay/etc/systemd/system/heapy-edge.service'), 'utf8');
     assert(svc.includes('User=edge') && svc.includes('Restart=always') && svc.includes('CAP_NET_ADMIN'));
+    // found by the boot test: with a capability bounding set, NoNewPrivileges or a read-only /etc the sudo helpers cannot work
+    assert(!/^CapabilityBoundingSet=/m.test(svc) && !/^NoNewPrivileges=(true|yes)/m.test(svc) && !/^ProtectSystem=(strict|full)/m.test(svc), 'the unit lets the sudo helpers become root and write /etc');
     const sudoers = fs.readFileSync(path.join(IMG, 'overlay/etc/sudoers.d/heapy-edge'), 'utf8');
     assert(/edge ALL=\(root\) NOPASSWD: \/usr\/local\/sbin\/edge-net, \/usr\/local\/sbin\/edge-sys, \/usr\/local\/sbin\/edge-update\s*$/m.test(sudoers), 'sudo is limited to the three helpers');
     // the Imager list builder
