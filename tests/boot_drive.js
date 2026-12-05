@@ -46,6 +46,8 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
     // a container has a veth, not a wired port: the wired-port check is for a booted machine
     const eth = (net.ifaces || []).find(i => i.type === 'ethernet' && i.addresses && i.addresses.length);
     if (MODE === 'qemu') assert(eth, `an ethernet interface with an address: ${JSON.stringify(net.ifaces)}`);
+    // the test disk is 8 GB: first boot must have grown the file system to fill it
+    if (MODE === 'qemu') assert(info.disk.total > 6e9, `root file system grown to the disk (${Math.round(info.disk.total / 1e9)} GB)`);
     console.log(`       ${info.hostname} · ${eth ? `${eth.iface} ${eth.addresses.join(' ')}` : 'container network'} · disk free ${Math.round(info.disk.free / 1e9)} GB · temp ${info.temp_c}`);
   });
   await check('setting-up card: password done, network not yet, not paired, no devices', async () => {

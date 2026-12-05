@@ -28,7 +28,7 @@ if [ ! -s /etc/machine-id ]; then systemd-machine-id-setup >/dev/null 2>&1 || tr
 # resize did not run (custom partitioning), do it here.
 root_dev=$(findmnt -n -o SOURCE / 2>/dev/null)
 case "$root_dev" in
-  /dev/mmcblk*p*|/dev/nvme*p*|/dev/sd*)
+  /dev/mmcblk*p*|/dev/nvme*p*|/dev/sd*|/dev/vd*)
     if command -v growpart >/dev/null; then
       disk=${root_dev%p*}; part=${root_dev##*p}
       [ "$disk" = "$root_dev" ] && { disk=${root_dev%[0-9]}; part=${root_dev##*[a-z]}; }
