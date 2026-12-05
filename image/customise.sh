@@ -49,8 +49,10 @@ log "users"
 # setup page enables SSH and sets its password.
 getent group edge >/dev/null || groupadd --system edge
 id edge >/dev/null 2>&1 || useradd --system -g edge -G dialout -d /var/lib/heapy-edge -s /usr/sbin/nologin edge
-id edgeadmin >/dev/null 2>&1 || useradd -m -u 1000 -s /bin/bash -G sudo,dialout edgeadmin
+id edgeadmin >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,dialout edgeadmin
 passwd -l edgeadmin >/dev/null
+# any account the stock image shipped with is locked too
+for u in $(awk -F: '$3>=1000 && $3<65534 && $1!="edgeadmin" {print $1}' /etc/passwd); do passwd -l "$u" >/dev/null 2>&1 || true; done
 passwd -l root >/dev/null || true
 chown -R edge:edge /var/lib/heapy-edge /opt/heapy-edge
 chmod 750 /var/lib/heapy-edge
