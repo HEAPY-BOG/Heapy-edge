@@ -98,7 +98,7 @@
   async function box(id, tab, arg) {
     const b = await api(`boxes/${id}`);
     const h = b.health || {};
-    const tabs = ['devices', 'points', 'settings', 'commands', 'log'];
+    const tabs = ['devices', 'points', 'network', 'settings', 'commands', 'log'];
     main.innerHTML = page('Box', b.name, b.id, `${b.hardware || ''} · v${b.version || '?'} · ${b.drivers.join(', ')}`, `
       <p class="crumbs"><a href="#/">Fleet</a> › <a href="#/site/${b.site_id}">Site</a> › ${esc(b.name)}</p>
       <div class="hp-kpis">
@@ -196,6 +196,15 @@
         const args = btn.dataset.name ? { name: btn.dataset.name } : btn.dataset.version ? { version: btn.dataset.version } : {};
         await api(`boxes/${id}/commands`, { cmd: btn.dataset.cmd, args }); box(id, 'commands');
       }));
+    }
+    if (tab === 'network') {
+      const n = b.network || { hosts: [] };
+      el.innerHTML = `<section class="hp-card"><header class="hp-card__head">What the box can see on its network <span class="r">${canEdit() ? '<button class="hp-btn hp-btn--sm" id="netscan-now">Scan the network</button>' : ''}</span></header>
+        <div class="toolbar"><span class="hp-muted small">${n.at ? `Last scan sent ${ago(n.at)}: ${n.hosts.length} hosts.` : 'No network scan yet.'} A scan asks every address on the box's subnets for BACnet, SNMP, Modbus and web services; it reads only.</span></div>
+        <div class="hp-table-wrap"><table class="hp-table"><thead><tr><th>Address</th><th>MAC</th><th>What it looks like</th><th>Answers</th><th>Seen</th></tr></thead><tbody>
+        ${n.hosts.map(h => `<tr><td class="mono">${esc(h.ip)}</td><td class="mono">${esc(h.mac || '')}</td><td>${esc(h.text)}</td><td class="mono">${esc(Object.keys(h.services || {}).join(' '))}</td><td>${ago(h.seen)}</td></tr>`).join('') || '<tr><td colspan="5" class="hp-empty">Nothing yet.</td></tr>'}
+        </tbody></table></div></section>`;
+      $('#netscan-now')?.addEventListener('click', async () => { await api(`boxes/${id}/commands`, { cmd: 'netscan' }); alert('Requested. The box scans at its next check-in and sends the list a few minutes later.'); });
     }
     if (tab === 'log') {
       el.innerHTML = `<section class="hp-card"><header class="hp-card__head">Box log <span class="r">${canEdit() ? '<button class="hp-btn hp-btn--sm" id="fetch-log">Fetch the latest</button>' : ''}</span></header>

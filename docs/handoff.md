@@ -4,7 +4,14 @@ Read `README.md` first, then this. The project plan (`docs/HEAPY Edge - Project 
 has the phases, decisions and open items; the HEAPY Data Collection project in Claude has the
 same plan plus `claude/heapy-edge-status.md`.
 
-## Where things stand (2026-12-04, v0.6.0)
+## Where things stand (2026-12-04, v0.7.0)
+
+- **Network scan (0.7.0):** `core/netscan.js` sweeps subnets with TCP connects (502, 80, 443,
+  8080, 1911, 4911, 22, 102, 20000, 44818), a unicast BACnet Who-Is, an SNMP v2c sysDescr
+  (community public) and HTTP peeks (`/`, `/obix/`, `/api/about`); presence from `/proc/net/arp`.
+  Results in the box `hosts` table; `/api/netscan`; cloud command `netscan` → host list in the
+  next check-in (`hosts`) → `box_hosts` table → Network tab. Tests: `tests/netscan_check.js`
+  (stand-ins on 127.0.0.11–16; needs root for ports below 1024, skipped otherwise).
 
 - **Ready-to-flash images (0.6.0):** `image/` holds the board catalogue (`boards.json`), the
   build (`build.sh` host side, `customise.sh` in the chroot) and the overlay (systemd units,

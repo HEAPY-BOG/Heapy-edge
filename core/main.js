@@ -14,6 +14,7 @@ const { Link } = require('./link');
 const { Web } = require('./web');
 const { Assist } = require('./assist');
 const { System } = require('./system');
+const { NetScan } = require('./netscan');
 
 const VERSION = require('../package.json').version;
 
@@ -59,6 +60,7 @@ class EdgeApp {
       onCommand: (cmd, args) => this.runCommand(cmd, args), logTail: () => this.logs.slice(-200) });
     this.assist = new Assist(this);
     this.system = new System(this);
+    this.netscan = new NetScan({ store: this.store, log: (l, m) => this.log(l, m), settings: () => this.config.get() });
     this.web = new Web(this);
   }
 
@@ -126,6 +128,7 @@ class EdgeApp {
       health: this.health(), scan: this.scanner.state, poll: this.scheduler.stats,
       drivers: Object.fromEntries(Object.entries(this.drivers).map(([n, h]) => [n, { ready: h.ready, version: h.info?.version, restarts: h.restarts, warnings: (h.configured && h.configured.warnings) || [] }])),
       destinations: this.uploader.health(),
+      netscan: this.netscan.state,
       system: { image: this.system.available(), board: process.env.HEAPY_EDGE_BOARD || null, network_set: !!this.store.getMeta('network_set', false) },
       link: { paired: !!sec.key, box_id: sec.box_id || null, site: sec.site || null, server: sec.server || null, ...this.link.state },
     };
@@ -198,6 +201,7 @@ class EdgeApp {
       case 'log': this.link.sendLog = true; return { lines: this.logs.length };
       case 'upload_now': await this.uploader.tick(true); return { ok: true };
       case 'status': return this.status();
+      case 'netscan': if (this.netscan.state.running) return { started: false, note: 'a network scan is already running' }; this.netscan.run(args).then(() => { this.link.sendHosts = true; }).catch(() => {}); return { started: true };
       case 'update': return this.system.update(args.version || 'latest', 'HEAPY Edge Cloud');
       case 'reboot': return this.system.reboot('HEAPY Edge Cloud');
       case 'system': return this.system.info();

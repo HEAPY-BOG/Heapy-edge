@@ -36,6 +36,7 @@
     <button class="hp-tab is-active" data-tab="status">Status</button>
     <button class="hp-tab" data-tab="devices">Devices</button>
     <button class="hp-tab" data-tab="points">Points</button>
+    <button class="hp-tab" data-tab="network">Network</button>
     <button class="hp-tab" data-tab="connect">Connect to HEAPY</button>
     <button class="hp-tab" data-tab="settings">Settings</button>
     <button class="hp-tab" data-tab="system" id="tab-system" hidden>System</button>
@@ -74,6 +75,17 @@
           <span class="hp-muted" id="pt-count"></span>
         </div>
         <div class="hp-card__body--flush hp-table-wrap"><table class="hp-table"><thead><tr><th>Trend</th><th>Name</th><th>Description</th><th>Object</th><th>Units</th><th class="num">Interval</th><th class="num">Last value</th><th>Last read</th></tr></thead><tbody id="pt-rows"></tbody></table></div></div>
+    </section>
+
+    <section data-page="network" hidden>
+      <div class="hp-card"><div class="hp-card__head">What is on the BAS network <span class="r"><button class="hp-btn hp-btn--sm hp-btn--primary" id="netscan-now">Scan the network</button></span></div>
+        <div class="hp-card__body">
+          <p class="hp-muted small">Asks every address on the box's subnets for BACnet (Who-Is), SNMP, Modbus and web services (Niagara, oBIX, Haystack). It reads only and takes a few minutes on a /24. BACnet devices found here are also found by the BACnet driver's own scan; the rest need a connection under Settings → Other connections, which the Add buttons start for you.</p>
+          <form id="netscan-form" class="form"><label class="hp-label" for="ns-subnets">Subnets (blank = the box's own)</label><input class="hp-input wide" id="ns-subnets" placeholder="10.1.20.0/24, 10.1.21.0/24"></form>
+          <p id="ns-state" class="small"></p>
+        </div>
+        <div class="hp-card__body--flush hp-table-wrap"><table class="hp-table"><thead><tr><th>Address</th><th>MAC</th><th>What it looks like</th><th>Answers</th><th>Seen</th><th></th></tr></thead><tbody id="ns-rows"></tbody></table></div>
+      </div>
     </section>
 
     <section data-page="connect" hidden>

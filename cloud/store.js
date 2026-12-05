@@ -14,6 +14,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS boxes (id TEXT PRIMARY KEY, site_id INTEGER NOT NULL, name TEXT, key_hash TEXT, hardware TEXT, version TEXT,
      drivers TEXT, paired_at INTEGER, last_checkin INTEGER, last_ingest INTEGER, health TEXT, config_version INTEGER DEFAULT 0,
      box_config_version INTEGER DEFAULT 0, log TEXT, retired INTEGER DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS box_hosts (box_id TEXT PRIMARY KEY, at INTEGER, hosts TEXT)`,
   `CREATE TABLE IF NOT EXISTS devices (id INTEGER PRIMARY KEY, box_id TEXT NOT NULL, key TEXT NOT NULL, driver TEXT, route TEXT, name TEXT, label TEXT,
      vendor TEXT, model TEXT, meta TEXT, status TEXT, updated INTEGER, UNIQUE(box_id, key))`,
   `CREATE TABLE IF NOT EXISTS points (id INTEGER PRIMARY KEY, box_id TEXT NOT NULL, key TEXT NOT NULL, device_key TEXT, name TEXT, label TEXT,
@@ -122,6 +123,8 @@ class CloudStore {
       .run(info?.name || null, info?.hardware || null, info?.version || null, info?.drivers ? j(info.drivers) : null, j(health || null), Date.now(), Number(info?.config_version || 0), boxId);
   }
   setBoxLog(boxId, lines) { this.prep('UPDATE boxes SET log=? WHERE id=?').run(j(lines), boxId); }
+  setBoxHosts(boxId, hosts) { this.prep('INSERT INTO box_hosts(box_id,at,hosts) VALUES(?,?,?) ON CONFLICT(box_id) DO UPDATE SET at=excluded.at, hosts=excluded.hosts').run(boxId, Date.now(), j(hosts)); }
+  boxHosts(boxId) { const r = this.prep('SELECT at,hosts FROM box_hosts WHERE box_id=?').get(boxId); return r ? { at: r.at, hosts: pj(r.hosts, []) } : { at: null, hosts: [] }; }
   boxLog(boxId) { const r = this.prep('SELECT log FROM boxes WHERE id=?').get(boxId); return pj(r && r.log, []); }
   renameBox(id, name, who) { this.prep('UPDATE boxes SET name=? WHERE id=?').run(String(name).trim(), id); this.audit(who, 'box renamed', { box: id, name }); }
   retireBox(id, who) { this.prep('UPDATE boxes SET retired=1,key_hash=NULL WHERE id=?').run(id); this.audit(who, 'box retired', { box: id }); }

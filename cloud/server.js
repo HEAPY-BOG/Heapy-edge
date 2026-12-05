@@ -129,6 +129,7 @@ class Cloud {
       this.store.checkin(box.id, { ...(b.box || {}), config_version: b.config_version }, b.health);
       for (const r of b.command_results || []) this.store.finishCommand(box.id, r);
       if (Array.isArray(b.log_tail)) this.store.setBoxLog(box.id, b.log_tail.slice(-300));
+      if (Array.isArray(b.hosts)) this.store.setBoxHosts(box.id, b.hosts.slice(0, 2000));
       const cfg = this.store.boxConfig(box.id);
       const out = { config_version: cfg.version, commands: this.store.pendingCommands(box.id), checkin_every_s: this.o.checkinS };
       if (cfg.version > Number(b.config_version || 0)) out.config = cfg.body;
@@ -169,7 +170,7 @@ class Cloud {
       const box = S.box(seg[1]); if (!box) return this.json(res, 404, { error: 'no such box' });
       if (!seg[2]) {
         if (req.method === 'POST') { if (!need('editor')) return; if (b.name) S.renameBox(box.id, b.name, who.name); if (b.retire) { if (!need('admin')) return; S.retireBox(box.id, who.name); } return this.json(res, 200, S.box(box.id)); }
-        return this.json(res, 200, { ...box, config: S.boxConfig(box.id), commands: S.commands(box.id, 20), log: S.boxLog(box.id) });
+        return this.json(res, 200, { ...box, config: S.boxConfig(box.id), commands: S.commands(box.id, 20), log: S.boxLog(box.id), network: S.boxHosts(box.id) });
       }
       if (seg[2] === 'devices') return this.json(res, 200, this.devicesWithCounts(box.id));
       if (seg[2] === 'points') {
@@ -179,7 +180,7 @@ class Cloud {
       if (seg[2] === 'settings' && req.method === 'POST') { if (!need('editor')) return; const patch = {}; for (const k of ['scan', 'poll', 'upload', 'buffer', 'name']) if (b[k] !== undefined) patch[k] = b[k]; if (b.scan_now) patch.scan_now = true; return this.json(res, 200, S.queueConfig(box.id, patch, who.name)); }
       if (seg[2] === 'commands' && req.method === 'POST') {
         if (!need('editor')) return;
-        if (!['scan', 'restart_driver', 'log', 'upload_now', 'status', 'update', 'reboot', 'system'].includes(b.cmd)) return this.json(res, 400, { error: 'unknown command' });
+        if (!['scan', 'netscan', 'restart_driver', 'log', 'upload_now', 'status', 'update', 'reboot', 'system'].includes(b.cmd)) return this.json(res, 400, { error: 'unknown command' });
         return this.json(res, 200, { id: S.addCommand(box.id, b.cmd, b.args || {}, who.name), note: 'The box runs it at its next check-in (within about a minute).' });
       }
       if (seg[2] === 'commands') return this.json(res, 200, S.commands(box.id, Number(q.get('limit')) || 30));

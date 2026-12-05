@@ -15,7 +15,8 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.6.0 |
+| The site box program | Version 0.7.0 |
+| Network scan: every host on the BAS subnets by protocol, with Add-as shortcuts | Done (`tests/netscan_check.js`) |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
 | Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (4 December 2026; see Test) |
 | Ready-to-flash images (`image/`): Raspberry Pi 4B/5/CM, Orange Pi, Radxa; first-boot setup, outbound-only firewall, signed updates with rollback | Built; `tests/image_check.js` proves the pieces without a board; the first real box is the next step |
@@ -26,7 +27,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Folder | What it is |
 |---|---|
-| `core/` | Node 22.13+ program, no npm packages: settings, driver host, scanner, poll scheduler, SQLite buffer, uploader, pairing/check-in, local setup page |
+| `core/` | Node 22.13+ program, no npm packages: settings, driver host, scanner, network scan (`netscan.js`), poll scheduler, SQLite buffer, uploader, pairing/check-in, local setup page, system control on the image (`system.js`) |
 | `drivers/bacnet-ip/` | BACnet/IP driver (Python 3, BACpypes3, BSD licence). Also reaches MS/TP and other trunks through BACnet routers |
 | `drivers/bacnet-mstp/` | BACnet MS/TP straight on an RS-485 trunk: listens first (baud, addresses in use), joins on a free MAC through bacnet-stack's `router-mstp` in a private network inside the box |
 | `drivers/modbus/` | Modbus TCP, TCP-to-RS-485 gateways, RTU on a serial port and RTU over TCP. Own framing (no library); register templates, all common types and word orders |
@@ -52,6 +53,10 @@ node core/main.js --data ./data          # or HEAPY_EDGE_DATA=/data
 Open `http://<box>:8770`, set the page password, set the BAS port address under Settings, turn on any other connections (MS/TP, Modbus, SNMP, Haystack, oBIX) under Settings → Other connections, then Connect to HEAPY with a pairing code.
 
 Docker (Pi 5, mini-PC or Linux VM): `docker compose up -d`. GitHub Actions builds the image for arm64 and amd64 on every push to main and publishes it as `ghcr.io/heapy-bog/heapy-edge` (`.github/workflows/image.yml`). Host networking is required so BACnet broadcasts reach the BAS network.
+
+## Find what is on the network
+
+Network tab on the setup page (or Network on the box's page in HEAPY Edge Cloud → Scan the network): the box sweeps its subnets and lists every host that answers, with what it looks like: a BACnet device (instance and vendor from its I-Am), an SNMP agent (its description), a Modbus TCP port, a Niagara station, an oBIX or Haystack server, a web page, or just present on the network. The Add-as buttons turn a host into a Modbus, SNMP, Haystack or oBIX connection with the address filled in. It reads only, needs no privileges, and takes a few minutes per /24; subnets larger than /20 are narrowed around the box. BACnet devices also come from the BACnet driver's own scan, which lists their points.
 
 ## Flash a box
 

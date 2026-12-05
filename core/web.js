@@ -133,6 +133,17 @@ class Web {
       }
       return this.json(res, 200, app.assist.summary());
     }
+    if (p === '/api/netscan') {
+      if (req.method === 'POST') {
+        const b = await this.body(req);
+        if (app.netscan.state.running) return this.json(res, 200, { started: false, note: 'a network scan is already running' });
+        const subnets = Array.isArray(b.subnets) ? b.subnets.map(String).filter(Boolean) : [];
+        app.store.audit('setup page', 'netscan', subnets.length ? subnets.join(', ') : 'own subnets');
+        app.netscan.run({ subnets }).then(() => { app.link.sendHosts = true; }).catch(() => {});
+        return this.json(res, 200, { started: true });
+      }
+      return this.json(res, 200, { state: app.netscan.state, subnets: require('./netscan').ownSubnets(), hosts: app.store.hosts() });
+    }
     if (p === '/api/system') {
       const sys = app.system;
       if (!sys.available()) return this.json(res, 200, { available: false });

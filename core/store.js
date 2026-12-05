@@ -30,6 +30,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS assist_tokens (hash TEXT PRIMARY KEY, client_id TEXT NOT NULL, kind TEXT NOT NULL,
      scope TEXT, created INTEGER, expires INTEGER, last_used INTEGER)`,
   `CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, t INTEGER NOT NULL, who TEXT, action TEXT, detail TEXT)`,
+  `CREATE TABLE IF NOT EXISTS hosts (ip TEXT PRIMARY KEY, mac TEXT, services TEXT, kind TEXT, text TEXT, first_seen INTEGER, seen INTEGER)`,
 ];
 
 class Store {
@@ -176,6 +177,15 @@ class Store {
       for (const r of rows) { ins.run(r.p, r.t, r.v); upd.run(r.t, r.v, r.p); }
     });
   }
+  // Network scan results: one row per host that answered; rows not seen this time are kept with their old 'seen'.
+  replaceHosts(rows, now) {
+    this.tx(() => {
+      const up = this.prep('INSERT INTO hosts(ip,mac,services,kind,text,first_seen,seen) VALUES(?,?,?,?,?,?,?) ON CONFLICT(ip) DO UPDATE SET mac=COALESCE(excluded.mac,mac), services=excluded.services, kind=excluded.kind, text=excluded.text, seen=excluded.seen');
+      for (const r of rows) up.run(r.ip, r.mac, JSON.stringify(r.services), r.kind, r.text, now, now);
+      this.prep('DELETE FROM hosts WHERE seen < ?').run(now - 30 * 86400000);
+    });
+  }
+  hosts() { return this.prep('SELECT * FROM hosts ORDER BY first_seen, ip').all().map(r => ({ ...r, services: JSON.parse(r.services || '{}') })).sort((a, b) => a.ip.split('.').map(Number).reduce((x, o) => x * 256 + o, 0) - b.ip.split('.').map(Number).reduce((x, o) => x * 256 + o, 0)); }
   recent(pointId, n = 20) { return this.prep('SELECT t,v FROM samples WHERE p=? ORDER BY id DESC LIMIT ?').all(pointId, n); }
   counts() {
     return {

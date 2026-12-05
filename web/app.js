@@ -67,7 +67,7 @@
     $('#login').hidden = true; $('#main').hidden = false;
     setTab(tab);
     clearInterval(timer);
-    timer = setInterval(() => { if (['status', 'devices', 'log'].includes(tab)) refresh(); }, 5000);
+    timer = setInterval(() => { if (['status', 'devices', 'log', 'network'].includes(tab)) refresh(); }, 5000);
   }
 
   async function refresh() {
@@ -78,6 +78,7 @@
       if (tab === 'devices') await renderDevices();
       if (tab === 'points') await renderPoints();
       if (tab === 'connect') renderConnect(st);
+      if (tab === 'network') await renderNetwork(st);
       if (tab === 'settings' && !settingsShown) { settingsShown = true; await renderSettings(); await renderConn(); await renderAssist(); }
       if (tab === 'system' && !settingsShown) { settingsShown = true; await renderSystem(); }
       if (tab === 'log') await renderLog();
@@ -262,6 +263,43 @@
     const b = e.target.closest('.a-off'); if (!b) return;
     await api('assist', { disconnect: b.dataset.id }); renderAssist();
   });
+
+  // ---- network scan ----
+  const ADD = { modbus: 'modbus', snmp: 'snmp', haystack: 'haystack', obix: 'obix' };
+  async function renderNetwork(st) {
+    const n = await api('netscan');
+    const s = n.state;
+    $('#ns-state').textContent = s.running ? `Scanning ${s.subnets.join(', ')}: ${s.progress ? `${s.progress.done} of ${s.progress.total} addresses` : 'starting'}…`
+      : s.last_end ? `Last scan ${ago(s.last_end)}${s.last_result ? `: ${s.last_result.hosts} hosts in ${s.last_result.subnets.join(', ')}${s.last_result.narrowed ? ' (a large subnet was narrowed to /20 around the box)' : ''}` : ''}${s.last_error ? ` · problem: ${s.last_error}` : ''}`
+      : `No scan yet. The box's subnets: ${n.subnets.map(x => `${x.cidr} (${x.iface})`).join(', ') || 'none'}.`;
+    $('#netscan-now').disabled = !!s.running;
+    $('#ns-rows').innerHTML = n.hosts.map(h => `<tr><td class="mono">${esc(h.ip)}</td><td class="mono">${esc(h.mac || '')}</td><td>${esc(h.text)}</td><td class="mono">${esc(Object.keys(h.services).join(' '))}</td><td>${ago(h.seen)}</td>
+      <td>${ADD[h.kind] ? `<button class="hp-btn hp-btn--sm" data-add="${ADD[h.kind]}" data-ip="${esc(h.ip)}" data-tls="${h.services[h.kind] && h.services[h.kind].tls ? 1 : 0}" data-port="${esc((h.services[h.kind] && h.services[h.kind].port) || '')}">Add as ${ADD[h.kind]}</button>` : ''}</td></tr>`).join('')
+      || '<tr><td colspan="6" class="hp-empty">Nothing found yet. Scan the network.</td></tr>';
+    $('#ns-rows').querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => addFromHost(b.dataset.add, b.dataset.ip, b.dataset.tls === '1', b.dataset.port)));
+  }
+  $('#netscan-now').addEventListener('click', async () => {
+    const subnets = $('#ns-subnets').value.split(',').map(x => x.trim()).filter(Boolean);
+    try { await api('netscan', { subnets }); } catch (err) { $('#ns-state').textContent = err.message; }
+    refresh();
+  });
+  // Pre-fill the matching connection with the host, then open the editor.
+  async function addFromHost(kind, ip, tls, port) {
+    await renderSettings(); await renderConn();
+    const cur = JSON.parse(JSON.stringify(settings.drivers[kind].settings || {}));
+    const tag = ip.replace(/\./g, '-');
+    if (kind === 'modbus') { cur.connections = cur.connections || []; cur.connections.push({ name: `tcp-${tag}`, type: 'tcp', host: ip, port: 502 }); cur.devices = cur.devices || []; cur.devices.push({ name: `device-${tag}`, connection: `tcp-${tag}`, unit: 1, points: [{ name: 'Example', table: 'holding', address: 0, type: 'u16' }] }); }
+    if (kind === 'snmp') { cur.devices = cur.devices || []; cur.devices.push({ name: `snmp-${tag}`, host: ip, version: '2c', community: 'public', template: 'ups-mib' }); }
+    if (kind === 'haystack') { cur.servers = cur.servers || []; cur.servers.push({ name: `haystack-${tag}`, url: `${tls ? 'https' : 'http'}://${ip}${port && port !== '80' && port !== '443' ? ':' + port : ''}/api/demo`, user: '', password: '', filter: 'point and cur' }); }
+    if (kind === 'obix') { cur.stations = cur.stations || []; cur.stations.push({ name: `station-${tag}`, url: `${tls ? 'https' : 'http'}://${ip}${port && port !== '80' && port !== '443' ? ':' + port : ''}/obix`, user: '', password: '', roots: ['config/Drivers/'] }); }
+    setTab('settings'); settingsShown = true;
+    await renderSettings(); await renderConn(); await renderAssist();
+    openConn(kind);
+    $('#conn-json').value = JSON.stringify(cur, null, 2);
+    $('#conn-on').checked = true;
+    $('#conn-ok').textContent = `Added ${ip}. Fill in the names, login and points, then Save.`;
+    $('#conn-edit').scrollIntoView({ behavior: 'smooth' });
+  }
 
   // ---- other connections (MS/TP, Modbus, SNMP, Haystack, oBIX) ----
   const CONN = {

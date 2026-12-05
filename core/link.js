@@ -49,6 +49,7 @@ class Link {
     try {
       const body = { box: this.boxInfo(), health: this.health(), config_version: this.state.config_version, command_results: this.results || [] };
       if (this.sendLog) { body.log_tail = this.logTail ? this.logTail() : []; this.sendLog = false; }
+      if (this.sendHosts) { body.hosts = this.store.hosts().slice(0, 2000); this.sendHosts = false; }
       const res = await fetch(new URL('/api/edge/v1/checkin', srv.url), {
         method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${sec.key}`, 'x-heapy-atlas': '1' },
         body: JSON.stringify(body), signal: AbortSignal.timeout(30000),
