@@ -37,7 +37,7 @@ printf '{"tag_name":"v9.9.9"}' > "$REL/api/latest"
 PORT_REL=${PORT_REL:-18999}
 ( cd "$REL" && python3 -m http.server "$PORT_REL" --bind 0.0.0.0 >/dev/null 2>&1 ) &
 PIDS+=($!)
-cleanup() { set +e; for p in "${PIDS[@]:-}"; do kill "$p" 2>/dev/null; done; sleep 1; umount -l "$WORK/root" 2>/dev/null; losetup -D 2>/dev/null; }
+cleanup() { set +e; for p in "${PIDS[@]:-}"; do kill "$p" 2>/dev/null; done; sleep 2; machinectl terminate edge 2>/dev/null; umount -l "$WORK/root" 2>/dev/null; losetup -D 2>/dev/null; iptables -t nat -D POSTROUTING -s 10.77.0.0/24 ! -d 10.77.0.0/24 -j MASQUERADE 2>/dev/null; }
 trap cleanup EXIT
 
 if [ "$ARCH" = amd64 ]; then
@@ -62,23 +62,36 @@ else
   LAST=$(for p in "${LOOP}p"*; do echo "$p"; done | sort -V | tail -1)
   mkdir -p "$WORK/root"; mount "$LAST" "$WORK/root"
   [ -x /usr/bin/qemu-aarch64-static ] && cp /usr/bin/qemu-aarch64-static "$WORK/root/usr/bin/" || true
-  # the board's first-boot service needs the serial; give the container one so the name comes out right
-  log "nspawn arm64, web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
-  systemd-nspawn -D "$WORK/root" --boot --machine=heapy-edge-boot --network-veth \
-    --port="$PORT_WEB:8770" --port="$PORT_SSH:22" --capability=CAP_NET_ADMIN,CAP_NET_RAW --console=pipe \
+  # The container gets its own network: a veth pair, the host side 10.77.0.1, a DHCP server on it
+  # (the image expects DHCP, as on a site), NAT to the internet. The checks talk to 10.77.0.2.
+  command -v dnsmasq >/dev/null || { echo "needs dnsmasq (apt-get install dnsmasq)"; exit 1; }
+  VE=ve-edge
+  log "nspawn arm64, container at 10.77.0.2 (web 8770, ssh 22)"
+  systemd-nspawn -D "$WORK/root" --boot --machine=edge --network-veth \
+    --capability=CAP_NET_ADMIN,CAP_NET_RAW --console=pipe \
     > "$WORK/nspawn.log" 2>&1 &
   PIDS+=($!)
+  for i in $(seq 1 60); do ip link show "$VE" >/dev/null 2>&1 && break; sleep 1; done
+  ip link show "$VE" >/dev/null 2>&1 || { log "no $VE interface appeared"; tail -20 "$WORK/nspawn.log"; exit 1; }
+  ip addr add 10.77.0.1/24 dev "$VE"; ip link set "$VE" up
+  sysctl -qw net.ipv4.ip_forward=1
+  iptables -t nat -A POSTROUTING -s 10.77.0.0/24 ! -d 10.77.0.0/24 -j MASQUERADE 2>/dev/null || nft add table ip edgenat 2>/dev/null || true
+  dnsmasq --interface="$VE" --bind-interfaces --except-interface=lo --port=0 --dhcp-range=10.77.0.2,10.77.0.2,12h \
+    --dhcp-option=3,10.77.0.1 --dhcp-option=6,8.8.8.8 --no-daemon --log-dhcp > "$WORK/dnsmasq.log" 2>&1 &
+  PIDS+=($!)
+  PORT_WEB=8770; PORT_SSH=22; BOOT_HOST=10.77.0.2
   MODE=nspawn
 fi
 
 log "waiting up to ${TIMEOUT_S}s for the setup page"
 end=$((SECONDS + TIMEOUT_S))
-until curl -fsS --max-time 3 "http://127.0.0.1:$PORT_WEB/api/session" >/dev/null 2>&1; do
+BOOT_HOST=${BOOT_HOST:-127.0.0.1}
+until curl -fsS --max-time 3 "http://$BOOT_HOST:$PORT_WEB/api/session" >/dev/null 2>&1; do
   [ $SECONDS -lt $end ] || { log "no setup page after ${TIMEOUT_S}s"; tail -40 "$WORK"/*.log; exit 1; }
   sleep 5
 done
 log "setup page is up after $((SECONDS))s"
-# from inside the VM the host is 10.0.2.2 (QEMU user networking); a container reaches the host through its veth gateway
-REL_HOST=10.0.2.2; [ "$MODE" = nspawn ] && REL_HOST=$(ip -4 addr show dev "ve-heapy-edR0qI" 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)
-BOOT_MODE=$MODE BOOT_URL="http://127.0.0.1:$PORT_WEB" BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://${REL_HOST:-10.0.2.2}:$PORT_REL" node --no-warnings "$HERE/boot_drive.js"
+# from inside the VM the host is 10.0.2.2 (QEMU user networking); the container's host is 10.77.0.1
+REL_HOST=10.0.2.2; [ "$MODE" = nspawn ] && REL_HOST=10.77.0.1
+BOOT_MODE=$MODE BOOT_URL="http://$BOOT_HOST:$PORT_WEB" BOOT_SSH_HOST=$BOOT_HOST BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://$REL_HOST:$PORT_REL" node --no-warnings "$HERE/boot_drive.js"
 log "PASS"

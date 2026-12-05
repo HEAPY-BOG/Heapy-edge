@@ -6,6 +6,7 @@ const { spawnSync } = require('node:child_process');
 
 const URL_ = process.env.BOOT_URL || 'http://127.0.0.1:18770';
 const SSH_PORT = process.env.BOOT_SSH_PORT || '12222';
+const SSH_HOST = process.env.BOOT_SSH_HOST || '127.0.0.1';
 const MODE = process.env.BOOT_MODE || 'qemu';
 const REL = process.env.BOOT_REL || '';
 const PW = 'boot-check-password-1';
@@ -17,7 +18,7 @@ async function api(p, body) {
   return { status: r.status, body: await r.json().catch(() => ({})) };
 }
 function ssh(cmd) {
-  const r = spawnSync('sshpass', ['-p', PW, 'ssh', '-p', SSH_PORT, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', '-o', 'LogLevel=ERROR', 'edgeadmin@127.0.0.1', cmd], { encoding: 'utf8', timeout: 120000 });
+  const r = spawnSync('sshpass', ['-p', PW, 'ssh', '-p', SSH_PORT, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', '-o', 'LogLevel=ERROR', `edgeadmin@${SSH_HOST}`, cmd], { encoding: 'utf8', timeout: 120000 });
   return { code: r.status, out: (r.stdout || '').trim(), err: (r.stderr || '').trim() };
 }
 const sudo = cmd => ssh(`echo '${PW}' | sudo -S -p '' ${cmd} 2>&1`);
