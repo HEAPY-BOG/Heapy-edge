@@ -51,6 +51,9 @@ async function run(check) {
   const auth = 'Basic ' + Buffer.from('operator:operator-password').toString('base64');
   const get = (p, headers = {}) => fetch(`${P}${p}`, { headers });
   const post = (p, body, headers = {}) => fetch(`${P}${p}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-heapy-atlas': '1', ...headers }, body: JSON.stringify(body) });
+  // the certificate authority appears before the listener does: wait for the proxy to answer
+  let up = false;
+  for (let i = 0; i < 100 && !up; i++) { try { await get('/api/edge/health'); up = true; } catch { await sleep(200); } }
   let failed = 0;
   const c = async (name, fn) => { try { await fn(); console.log(`  ok   ${name}`); } catch (e) { failed++; console.log(`  FAIL ${name}: ${e.message}`); } };
   try {
