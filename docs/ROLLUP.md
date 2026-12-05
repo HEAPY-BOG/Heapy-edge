@@ -1,6 +1,6 @@
 # HEAPY Edge — project rollup for a new collaborator
 
-Written 2026-12-04 by Justin Cross's Claude session. Give this to anyone (person or Claude session)
+Written 2026-12-03, updated 2026-12-05, by Justin Cross's Claude session. Give this to anyone (person or Claude session)
 who will work on HEAPY Edge. It assumes you have the shared HEAPY library folder `HEAPY ENGINEERING\Building Optimization - General - Documents\Tools and Concepts\Data Collection QC & FDD` (the Building Optimization SharePoint library, synced under your user folder) and the
 `DYS3D/Heapy-edge` repository.
 
@@ -49,13 +49,13 @@ passwords and keys never shown again once saved.
 - **Simulators** (`sim/`) and **lab** (`tests/lab.js`): every driver has a simulated site with fault
   injection, built on Linux network namespaces, a bridge, iptables and virtual serial buses.
 
-## Where it stands (2026-12-04, v0.6.0)
+## Where it stands (2026-12-05, v0.7.0)
 
 **The platform is complete on simulators: box, cloud and flashable image.**
-- v0.5.0 **HEAPY Edge Cloud** (`cloud/`): the central service boxes pair with and upload to. Fleet
+- v0.5.0 (2026-12-04) **HEAPY Edge Cloud** (`cloud/`): the central service boxes pair with and upload to. Fleet
   pages in the brand, pairing codes, settings and commands back to the box at check-in, trends and
   CSV, API keys, audit, fleet-wide AI assistant. Proven with a real box (`tests/cloud_check.js`).
-- v0.6.0 **Ready-to-flash images** (`image/`): Raspberry Pi 4B/5/CM4/CM5 and Orange Pi / Radxa
+- v0.6.0 (2026-12-04) **Ready-to-flash images** (`image/`): Raspberry Pi 4B/5/CM4/CM5 and Orange Pi / Radxa
   boards from `boards.json`; first-boot naming and keys; service under systemd as its own user;
   outbound-only firewall; `edge-net` / `edge-sys` / `edge-update` (signed releases, health check,
   rollback) driven from the setup page's System tab and from the cloud. Proven without a board
@@ -68,15 +68,15 @@ point per interval, every reading counted on the box and on the server.
 
 | Driver | Fault suite | 24 h soak (GitHub run) | Readings |
 |---|---|---|---|
-| BACnet/IP | all pass | PASS 2026-12-04 (36901590727) | 732,893 |
-| BACnet MS/TP | 15/15 | PASS 2026-12-04 (37118530932) | 343,680 |
-| Modbus | 27/27 | PASS 2026-12-04 (36901607319) and 2026-12-04 (37000696195) | 1,430,545 |
-| SNMP | 17/17 | PASS 2026-12-04 (36997864122) | 207,103 |
-| Haystack | 16/16 | PASS 2026-12-04 (36997869776) | 152,564 |
-| Niagara oBIX | 16/16 | PASS 2026-12-04 (36997875287) | 84,037 |
+| BACnet/IP | all pass | PASS 2026-12-03 (36901590727) | 732,893 |
+| BACnet MS/TP | 15/15 | PASS 2026-12-03 (37118530932) | 343,680 |
+| Modbus | 27/27 | PASS 2026-12-03 (36901607319) and 2026-12-04 (37000696195) | 1,430,545 |
+| SNMP | 17/17 | PASS 2026-12-03 (36997864122) | 207,103 |
+| Haystack | 16/16 | PASS 2026-12-03 (36997869776) | 152,564 |
+| Niagara oBIX | 16/16 | PASS 2026-12-03 (36997875287) | 84,037 |
 
 All soaks: 0 gaps, 0 wrong values, 0 readings lost or duplicated box→server, 0 unexpected box
-stops, memory flat (96–113 MB). This meets Justin's rule of 2026-12-04: collection must be
+stops, memory flat (96–113 MB). This meets Justin's rule of 2026-12-03: collection must be
 foolproof before anything connects to Trend Tracker. It is proven on simulators only; real
 equipment (bench kit) is still owed before the pilot.
 
@@ -89,13 +89,13 @@ Phases: 0 design, 1 core + BACnet/IP, 5 MS/TP + Modbus, 6 Niagara/Haystack/SNMP 
 
 ## Decisions on record
 
-- 2026-12-04: site box + central server model; Docker on Linux ARM + x86; outbound HTTPS only.
-- 2026-12-04: all drivers first, each must pass fault suite + 24 h soak before Phase 2.
-- 2026-12-04: soaks run on GitHub Actions; finish the soak cycle in Cowork, then continue in Claude Code.
-- 2026-12-04: repository made public so Actions minutes are unlimited.
-- 2026-12-04: **Phase 2 paused** — Justin may make a major change to Trend Tracker (HEAPY Atlas).
+- 2026-12-03: site box + central server model; Docker on Linux ARM + x86; outbound HTTPS only.
+- 2026-12-03: all drivers first, each must pass fault suite + 24 h soak before Phase 2.
+- 2026-12-03: soaks run on GitHub Actions; finish the soak cycle in Cowork, then continue in Claude Code.
+- 2026-12-03: repository made public so Actions minutes are unlimited.
+- 2026-12-03: **Phase 2 paused** — Justin may make a major change to Trend Tracker (HEAPY Atlas).
   Phase 2 is mostly Trend Tracker code, so it waits for that. No central server exists yet.
-- 2026-12-04: **LON and ARCNET are read through the site's existing gateway** (JACE, iLON /
+- 2026-12-03: **LON and ARCNET are read through the site's existing gateway** (JACE, iLON /
   SmartServer, BACnet router) with the drivers already built. Direct hardware support only if a
   real site has a bare trunk. The Pi stays the standard box.
 

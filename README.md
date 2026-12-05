@@ -18,7 +18,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 | The site box program | Version 0.7.0 |
 | Network scan: every host on the BAS subnets by protocol, with Add-as shortcuts | Done (`tests/netscan_check.js`) |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
-| Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (4 December 2026; see Test) |
+| Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (3 December 2026; see Test) |
 | Ready-to-flash images (`image/`): Raspberry Pi 4B/5/CM, Orange Pi, Radxa; first-boot setup, outbound-only firewall, signed updates with rollback | Built; `tests/image_check.js` proves the pieces without a board; the first real box is the next step |
 | Local setup page in the HEAPY brand (with a System page on the image) | Done |
 | Read only to the BAS | Built in: it never writes to a device |
@@ -97,7 +97,7 @@ The 24-hour soaks also run on GitHub Actions: Actions → Soak test → Run work
 
 Pass bar for every driver before it is used on a site: the full fault suite passes (device off and back, reboots, lost and garbled replies, slow devices, network loss, driver and box killed) and a 24-hour soak with scheduled faults ends with no unexplained gap, no wrong value and nothing lost between box and server.
 
-Status 2026-12-04: every driver (BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX) has passed its fault suite and its 24-hour soak on GitHub Actions; verdicts and run ids are in `docs/handoff.md`, results on the `soak-results` branch.
+Status 2026-12-03: every driver (BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX) has passed its fault suite and its 24-hour soak on GitHub Actions; verdicts and run ids are in `docs/handoff.md`, results on the `soak-results` branch.
 
 ## Adding a protocol
 
