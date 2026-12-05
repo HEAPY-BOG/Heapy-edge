@@ -35,8 +35,15 @@ resolve_url() {
       curl -fsSL https://downloads.raspberrypi.com/os_list_imagingutility_v4.json \
         | jq -r --arg m "$m" '[.. | objects | select(.name==$m and (.url|tostring|test("arm64")))] | .[0].url';;
     armbian)
+      # a redirector: the download itself follows it to whichever mirror is up
       local bd ch; bd=$(jq -r .base.board <<<"$B"); ch=$(jq -r .base.channel <<<"$B")
-      curl -fsSIL -o /dev/null -w '%{url_effective}' "https://dl.armbian.com/$bd/$ch";;
+      echo "https://dl.armbian.com/$bd/$ch";;
+    github-release)
+      # newest release of a repository whose assets include a file matching the pattern
+      local repo m auth; repo=$(jq -r .base.repo <<<"$B"); m=$(jq -r .base.match <<<"$B")
+      auth=(); [ -n "${GITHUB_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+      curl -fsSL "${auth[@]}" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/releases?per_page=15" \
+        | jq -r --arg m "$m" '[.[] | .assets[] | select(.name | test($m)) | .browser_download_url] | .[0]';;
     *) die "unknown base kind $KIND";;
   esac
 }
@@ -46,12 +53,14 @@ log "stock image: $URL"
 BASE="$WORK/base.img"
 if [ ! -f "$BASE" ]; then
   log "downloading"
-  curl -fL --retry 3 -o "$WORK/base.dl" "$URL"
-  case "$URL" in
-    *.xz) xz -dc "$WORK/base.dl" > "$BASE";;
-    *.zip) unzip -p "$WORK/base.dl" '*.img' > "$BASE";;
-    *.img) mv "$WORK/base.dl" "$BASE";;
-    *) die "unknown image format: $URL";;
+  FINAL=$(curl -fL --retry 3 -o "$WORK/base.dl" -w '%{url_effective}' "$URL")
+  log "got $FINAL"
+  MAGIC=$(head -c 6 "$WORK/base.dl" | od -An -tx1 | tr -d ' \n')
+  case "$FINAL:$MAGIC" in
+    *.xz:*|*:fd377a585a00) xz -dc "$WORK/base.dl" > "$BASE";;
+    *.zip:*|*:504b0304*) unzip -p "$WORK/base.dl" '*.img' > "$BASE";;
+    *.img:*) mv "$WORK/base.dl" "$BASE";;
+    *) die "unknown image format: $FINAL";;
   esac
   rm -f "$WORK/base.dl"
 fi

@@ -52,7 +52,7 @@ async function run(check) {
       assert(!ids.has(b.id), `duplicate board ${b.id}`); ids.add(b.id);
       assert(b.min_ram_gb >= 2, `${b.id}: every board has 2 GB or more`);
       assert(['raspberrypi', 'armbian'].includes(b.family));
-      assert(['rpi-os-list', 'armbian'].includes(b.base.kind));
+      assert(['rpi-os-list', 'armbian', 'github-release'].includes(b.base.kind));
     }
     for (const f of ['build.sh', 'customise.sh', 'overlay/usr/local/sbin/edge-firstboot', 'overlay/usr/local/sbin/edge-net', 'overlay/usr/local/sbin/edge-sys', 'overlay/usr/local/sbin/edge-update']) {
       execFileSync('bash', ['-n', path.join(IMG, f)]);

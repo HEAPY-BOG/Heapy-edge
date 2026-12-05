@@ -10,10 +10,12 @@ log() { printf '[customise] %s\n' "$*"; }
 
 # ---- packages ---------------------------------------------------------------------------
 log "packages"
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends \
+# no service may start inside the chroot
+printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/policy-rc.d
+apt-get update -q
+apt-get install -y -q --no-install-recommends \
   ca-certificates curl xz-utils jq sudo iproute2 nftables avahi-daemon network-manager \
-  python3 python3-venv python3-pip minisign build-essential git >/dev/null
+  python3 python3-venv python3-pip minisign build-essential git
 # Not wanted on a box: Wi-Fi supplicant and Bluetooth stay installed but off.
 systemctl disable wpa_supplicant.service bluetooth.service hciuart.service 2>/dev/null || true
 
@@ -39,7 +41,7 @@ log "router-mstp"
 ( cd /tmp && BACNET_STACK_SRC=/tmp/bacnet-stack sh "$APP/tools/build-bacnet-stack.sh" >/dev/null && cp /tmp/bin/router-mstp /opt/heapy-edge/bin/router-mstp ) \
   || ( cd "$APP" && sh tools/build-bacnet-stack.sh >/dev/null && cp bin/router-mstp /opt/heapy-edge/bin/router-mstp && rm -rf bin )
 rm -rf /tmp/bacnet-stack /tmp/bin
-apt-get purge -y -qq build-essential git >/dev/null; apt-get autoremove -y -qq >/dev/null
+apt-get purge -y -q build-essential git; apt-get autoremove -y -q
 
 # ---- users --------------------------------------------------------------------------------------
 log "users"
@@ -101,6 +103,7 @@ mkdir -p /var/log/journal /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=persistent\nSystemMaxUse=64M\n' > /etc/systemd/journald.conf.d/heapy-edge.conf
 
 # ---- tidy -----------------------------------------------------------------------------------------
+rm -f /usr/sbin/policy-rc.d
 apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /root/.cache
 rm -f /etc/machine-id /var/lib/dbus/machine-id; touch /etc/machine-id   # regenerated on first boot
 log "done: HEAPY Edge $VERSION ($FAMILY, node $NODE_VERSION)"

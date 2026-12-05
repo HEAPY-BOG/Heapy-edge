@@ -1,5 +1,5 @@
 {
-  "_": "HEAPY Edge board catalogue. One entry per image. 'base' is where image/build.sh fetches the stock OS image: a Raspberry Pi Imager os_list match, or an Armbian download redirector. Every board here has 2 GB or more of RAM and wired Ethernet.",
+  "_": "HEAPY Edge board catalogue. One entry per image. 'base' is where image/build.sh fetches the stock OS image: a Raspberry Pi Imager os_list match, an Armbian download redirector (standard-support boards), or the newest matching asset of a GitHub release (Armbian community builds). Every board here has 2 GB or more of RAM and wired Ethernet.",
   "boards": [
     {
       "id": "rpi",
@@ -8,9 +8,15 @@
       "arch": "arm64",
       "min_ram_gb": 2,
       "hardware": "raspberrypi",
-      "base": { "kind": "rpi-os-list", "match": "Raspberry Pi OS Lite (64-bit)" },
+      "base": {
+        "kind": "rpi-os-list",
+        "match": "Raspberry Pi OS Lite (64-bit)"
+      },
       "boot": "/boot/firmware",
-      "imager_devices": ["pi5-64bit", "pi4-64bit"],
+      "imager_devices": [
+        "pi5-64bit",
+        "pi4-64bit"
+      ],
       "notes": "Standard HEAPY box. Pi 4B 2 GB is the minimum; Pi 5 and CM4/CM5 carrier boards use the same image."
     },
     {
@@ -20,7 +26,11 @@
       "arch": "arm64",
       "min_ram_gb": 4,
       "hardware": "orangepi5",
-      "base": { "kind": "armbian", "board": "orangepi5", "channel": "Trixie_vendor_minimal" },
+      "base": {
+        "kind": "armbian",
+        "board": "orangepi5",
+        "channel": "Trixie_vendor_minimal"
+      },
       "notes": "RK3588S. Fast, 2.5 GbE on some revisions."
     },
     {
@@ -30,7 +40,11 @@
       "arch": "arm64",
       "min_ram_gb": 4,
       "hardware": "orangepi5plus",
-      "base": { "kind": "armbian", "board": "orangepi5plus", "channel": "Trixie_vendor_minimal" },
+      "base": {
+        "kind": "armbian",
+        "board": "orangepi5-plus",
+        "channel": "Trixie_vendor_minimal"
+      },
       "notes": "RK3588, two 2.5 GbE ports: one for the BAS network, one for the site's office network if IT wants them separate."
     },
     {
@@ -40,8 +54,12 @@
       "arch": "arm64",
       "min_ram_gb": 2,
       "hardware": "orangepi3b",
-      "base": { "kind": "armbian", "board": "orangepi3b", "channel": "Trixie_vendor_minimal" },
-      "notes": "RK3566, cheapest board in the list with 2 GB and Gigabit Ethernet."
+      "base": {
+        "kind": "github-release",
+        "repo": "armbian/community",
+        "match": "_Orangepi3b_trixie_vendor_.*_minimal\\.img\\.xz$"
+      },
+      "notes": "RK3566, cheapest board in the list with 2 GB and Gigabit Ethernet. Armbian community build (no standard-support image yet)."
     },
     {
       "id": "orangepizero3",
@@ -50,8 +68,12 @@
       "arch": "arm64",
       "min_ram_gb": 2,
       "hardware": "orangepizero3",
-      "base": { "kind": "armbian", "board": "orangepizero3", "channel": "Trixie_vendor_minimal" },
-      "notes": "Allwinner H618. Small and cheap; buy the 2 GB or 4 GB version, not 1 GB."
+      "base": {
+        "kind": "github-release",
+        "repo": "armbian/community",
+        "match": "_Orangepizero3_trixie_(vendor|current)_.*_minimal\\.img\\.xz$"
+      },
+      "notes": "Allwinner H618. Small and cheap; buy the 2 GB or 4 GB version, not 1 GB. Armbian community build (no standard-support image yet)."
     },
     {
       "id": "rock5b",
@@ -60,7 +82,11 @@
       "arch": "arm64",
       "min_ram_gb": 4,
       "hardware": "rock5b",
-      "base": { "kind": "armbian", "board": "rock-5b", "channel": "Trixie_vendor_minimal" },
+      "base": {
+        "kind": "armbian",
+        "board": "rock-5b",
+        "channel": "Trixie_vendor_minimal"
+      },
       "notes": "RK3588, 2.5 GbE, M.2 for an SSD."
     },
     {
@@ -70,7 +96,11 @@
       "arch": "arm64",
       "min_ram_gb": 4,
       "hardware": "rock5a",
-      "base": { "kind": "armbian", "board": "rock-5a", "channel": "Trixie_vendor_minimal" },
+      "base": {
+        "kind": "armbian",
+        "board": "rock-5a",
+        "channel": "Trixie_vendor_minimal"
+      },
       "notes": "RK3588S in the Raspberry Pi form factor."
     },
     {
@@ -80,7 +110,11 @@
       "arch": "arm64",
       "min_ram_gb": 2,
       "hardware": "radxazero3",
-      "base": { "kind": "armbian", "board": "radxa-zero3", "channel": "Trixie_vendor_minimal" },
+      "base": {
+        "kind": "armbian",
+        "board": "radxa-zero3",
+        "channel": "Trixie_vendor_minimal"
+      },
       "notes": "RK3566. The 3E has Ethernet; the 3W is Wi-Fi only and is not supported."
     }
   ]

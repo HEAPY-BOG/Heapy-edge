@@ -78,6 +78,8 @@ jobs:
           sudo apt-get install -y -qq xz-utils jq parted e2fsprogs >/dev/null
           ls /proc/sys/fs/binfmt_misc/ | grep -q aarch64 && echo "arm64 binfmt ready"
       - name: Build ${{ matrix.board }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: sudo -E image/build.sh ${{ matrix.board }} "$PWD/dist"
       - uses: actions/upload-artifact@v4
         with:
