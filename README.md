@@ -15,7 +15,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.8.0 |
+| The site box program | Version 0.8.1 |
 | Network scan: every host on the BAS subnets by protocol, with Add-as shortcuts | Done (`tests/netscan_check.js`) |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
 | Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (3 December 2026; see Test) |
@@ -71,7 +71,7 @@ What the image does for you: the service runs as its own user under systemd and 
 
 Proving an image without a board: `sudo tests/boot_check.sh dist/heapy-edge-<ver>-x86.img.xz` boots it in QEMU (the Raspberry Pi image boots in a systemd-nspawn container through qemu-user) and drives it through first boot, the System page, SSH, firewall, sudo limits, updater and a reboot; `node tests/containers_check.js <tag>` runs the published box and cloud containers together; `tests/proxy_check.js` (in the selftest when `caddy` is installed) puts the cloud behind `cloud/Caddyfile.example` over HTTPS and proves sign-in at the proxy, header spoofing blocked, machine paths passing through and a box pairing through it. The boot test also installs a release from a stand-in release server, rolls a broken one back automatically and returns to the shipped release. The Boot test workflow does both after every release build.
 
-Building the images: `sudo image/build.sh rpi` on any Linux machine (needs `qemu-user-static`), or run the **Flash images** workflow in GitHub Actions; a version tag `v*` builds every board and attaches the images, the application tarball and `os_list.json` to the release. Signing: make a key with `minisign -G`, commit the public key as `image/release.pub`, put the secret key and its password in the repository secrets `MINISIGN_SECRET` and `MINISIGN_PASSWORD`.
+Building the images: `sudo image/build.sh rpi` on any Linux machine (needs `qemu-user-static`), or run the **Flash images** workflow in GitHub Actions; a version tag `v*` builds every board and attaches the images, the application tarball and `os_list.json` to the release. Signing: the release public key is `image/release.pub`; a box installs a release only when the tarball's minisign signature verifies against it. The secret key stays off GitHub: after a release is published, run `GH_TOKEN=... tools/sign_release.sh <version>` on the machine that holds the key (it checks the tarball against the release's sha256, signs it and uploads the `.minisig`). If the repository secrets `MINISIGN_SECRET` and `MINISIGN_PASSWORD` are set instead, the workflow signs by itself. No release is published unless the x86 image boots in QEMU and passes `tests/boot_check.sh`.
 
 ## HEAPY Edge Cloud
 

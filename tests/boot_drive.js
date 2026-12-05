@@ -9,6 +9,7 @@ const SSH_PORT = process.env.BOOT_SSH_PORT || '12222';
 const SSH_HOST = process.env.BOOT_SSH_HOST || '127.0.0.1';
 const MODE = process.env.BOOT_MODE || 'qemu';
 const REL = process.env.BOOT_REL || '';
+const SIG = process.env.BOOT_SIG === '1';
 const PW = 'boot-check-password-1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let cookie = '';
@@ -92,12 +93,22 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
   });
   if (REL) {
     const envs = `EDGE_UPDATE_API=${REL}/api EDGE_UPDATE_DL=${REL}/dl EDGE_UPDATE_PUB=/nonexistent`;
+    const signed = `EDGE_UPDATE_API=${REL}/api EDGE_UPDATE_DL=${REL}/dl EDGE_UPDATE_PUB=/tmp/test.pub`;
     let before;
+    if (SIG) await check('update: with a release key on the box, an unsigned release is refused and nothing changes', async () => {
+      const cur0 = sudo('readlink /opt/heapy-edge/current').out.split('\n').pop();
+      assert.strictEqual(ssh(`curl -fsS -o /tmp/test.pub ${REL}/test.pub && echo got`).out, 'got');
+      const a = sudo(`env ${signed} edge-update apply-now 9.9.7`); const r = JSON.parse(a.out.split('\n').pop());
+      assert.strictEqual(r.ok, false); assert.strictEqual(r.error, 'signature', a.out);
+      assert.strictEqual(sudo('readlink /opt/heapy-edge/current').out.split('\n').pop(), cur0, 'still on the shipped release');
+      const s = JSON.parse(sudo('edge-update status').out.split('\n').pop()); assert.strictEqual(s.phase, 'verify');
+    });
     await check('update: a new release installs, the box restarts on it and answers; the previous one is kept', async () => {
       before = JSON.parse(sudo('edge-update check').out.split('\n').pop()).current;
       const c = sudo(`env ${envs} edge-update check`); const j = JSON.parse(c.out.split('\n').pop());
       assert.strictEqual(j.latest, '9.9.9'); assert.strictEqual(j.update_available, true);
-      const a = sudo(`env ${envs} edge-update apply-now 9.9.9`); const r = JSON.parse(a.out.split('\n').pop());
+      // signed with the release key when the test has one: the signature is checked before install
+      const a = sudo(`env ${SIG ? signed : envs} edge-update apply-now 9.9.9`); const r = JSON.parse(a.out.split('\n').pop());
       assert.strictEqual(r.ok, true, a.out); assert.strictEqual(r.version, '9.9.9');
       const cur = sudo('readlink /opt/heapy-edge/current; cat /etc/heapy-edge/version; cat /opt/heapy-edge/previous').out.split('\n').slice(-3);
       assert.strictEqual(cur[0], 'releases/9.9.9'); assert.strictEqual(cur[1], '9.9.9'); assert.strictEqual(cur[2], before);

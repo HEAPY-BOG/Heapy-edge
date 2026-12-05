@@ -1,7 +1,6 @@
-# Boots the images a release carries, without a board, and drives them like a person
-# would on day one (tests/boot_check.sh + tests/boot_drive.js): x86 in QEMU with UEFI,
-# the Raspberry Pi image's root file system in a systemd-nspawn container through qemu-user.
-# Runs after every successful Flash images build of a version tag, or by hand for a version.
+# After a release: the published box and cloud containers together (tests/containers_check.js).
+# The image boot tests (x86 in QEMU, Raspberry Pi as a container) run inside Flash images,
+# where the x86 one gates the release.
 name: Boot test
 on:
   workflow_run:
@@ -32,45 +31,6 @@ jobs:
           echo "version=${v#v}" >> "$GITHUB_OUTPUT"
           b='${{ github.event.inputs.boards }}'; [ -n "$b" ] || b='rpi'
           echo "boards=$(printf '%s' "$b" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length>0))')" >> "$GITHUB_OUTPUT"
-  boot:
-    needs: plan
-    runs-on: ubuntu-24.04
-    continue-on-error: ${{ matrix.board != 'x86' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        board: ${{ fromJson(needs.plan.outputs.boards) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-system-x86 ovmf systemd-container sshpass xz-utils jq >/dev/null
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
-          ls -l /dev/kvm || echo "no kvm: QEMU runs in software"
-      - uses: docker/setup-qemu-action@v3
-        if: matrix.board != 'x86'
-        with:
-          platforms: arm64
-      - name: Download the image
-        id: dl
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          f="heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
-          if gh release view "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" --json assets -q '.assets[].name' | grep -qx "$f"; then
-            gh release download "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" -p "$f" -D dist; echo "have=1" >> "$GITHUB_OUTPUT"
-          else echo "release v${{ needs.plan.outputs.version }} has no $f: nothing to boot"; echo "have=0" >> "$GITHUB_OUTPUT"; fi
-      - name: Boot and drive it
-        if: steps.dl.outputs.have == '1'
-        run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=1500 tests/boot_check.sh "dist/heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
-      - name: Console log
-        if: always()
-        run: sudo sh -c 'for f in /tmp/heapy-edge-boot/*.log; do echo "--- $f"; tail -n 150 "$f"; done 2>/dev/null || true'
   containers:
     needs: plan
     runs-on: ubuntu-latest

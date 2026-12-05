@@ -2,9 +2,9 @@
 # Boots a built HEAPY Edge image without a board and drives it like a person would.
 #   sudo tests/boot_check.sh <heapy-edge-<ver>-<board>.img.xz>
 # x86 images boot in QEMU (UEFI, virtio disk and network, user-mode NAT with port forwards);
-# arm64 images boot their root file system in a systemd-nspawn container through qemu-user
-# (binfmt), which runs the same systemd, services, helpers and firewall minus the board's
-# kernel and boot loader. Then tests/boot_drive.js sets the password, reads the System page,
+# arm64 images boot their root file system in a systemd-nspawn container on an arm64 host,
+# which runs the same systemd, services, helpers and firewall minus the board's kernel and
+# boot loader. Then tests/boot_drive.js sets the password, reads the System page,
 # turns SSH on and checks units, firewall, sudo and the updater from inside.
 set -euo pipefail
 IMG=${1:?image file (.img.xz or .img)}
@@ -25,7 +25,7 @@ PIDS=()
 # (version 9.9.9) and a broken one (9.9.8, core/main.js does not parse), served to the VM.
 REL="$WORK/rel"; rm -rf "$REL"; mkdir -p "$REL/api" "$REL/dl/v9.9.9" "$REL/dl/v9.9.8"
 ROOT=$(cd "$HERE/.." && pwd)
-for v in 9.9.9 9.9.8; do
+for v in 9.9.9 9.9.8 9.9.7; do
   st="$WORK/stage-$v"; rm -rf "$st"; mkdir -p "$st/heapy-edge-$v"
   cp -a "$ROOT/package.json" "$ROOT/core" "$ROOT/drivers" "$ROOT/web" "$ROOT/contracts" "$ROOT/tools" "$st/heapy-edge-$v/"
   sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$v\"/" "$st/heapy-edge-$v/package.json"
@@ -34,6 +34,12 @@ for v in 9.9.9 9.9.8; do
   ( cd "$REL/dl/v$v" && sha256sum "heapy-edge-$v.tar.xz" > "heapy-edge-$v.tar.xz.sha256" )
 done
 printf '{"tag_name":"v9.9.9"}' > "$REL/api/latest"
+# a throwaway release key: 9.9.9 is signed with it, 9.9.7 (a good release) is left unsigned
+BOOT_SIG=0
+if command -v minisign >/dev/null; then
+  rm -f "$WORK/test.key" "$REL/test.pub"
+  if minisign -G -W -p "$REL/test.pub" -s "$WORK/test.key" >/dev/null 2>&1 && minisign -S -s "$WORK/test.key" -m "$REL/dl/v9.9.9/heapy-edge-9.9.9.tar.xz" >/dev/null 2>&1; then BOOT_SIG=1; fi
+fi
 PORT_REL=${PORT_REL:-18999}
 ( cd "$REL" && python3 -m http.server "$PORT_REL" --bind 0.0.0.0 >/dev/null 2>&1 ) &
 PIDS+=($!)
@@ -57,7 +63,8 @@ if [ "$ARCH" = amd64 ]; then
   MODE=qemu
 else
   command -v systemd-nspawn >/dev/null || { echo "needs systemd-container"; exit 1; }
-  ls /proc/sys/fs/binfmt_misc | grep -q aarch64 || { echo "needs arm64 binfmt (docker/setup-qemu-action or qemu-user-static)"; exit 1; }
+  [ "$(uname -m)" = aarch64 ] || ls /proc/sys/fs/binfmt_misc | grep -q aarch64 || { echo "needs an arm64 host or arm64 binfmt"; exit 1; }
+  [ "$(uname -m)" = aarch64 ] || log "note: under qemu-user emulation systemd's sandboxed units do not start; use an arm64 host"
   LOOP=$(losetup --show -fP "$RAW")
   LAST=$(for p in "${LOOP}p"*; do echo "$p"; done | sort -V | tail -1)
   mkdir -p "$WORK/root"; mount "$LAST" "$WORK/root"
@@ -65,6 +72,8 @@ else
   # The container gets a veth pair: host side 10.77.0.1, container side 10.77.0.2 set from outside
   # (NetworkManager's wired profile does not take a container's veth), NAT to the internet.
   rm -f "$WORK/root/etc/resolv.conf"; echo "nameserver 8.8.8.8" > "$WORK/root/etc/resolv.conf"
+  # test only: the container's address is set from outside, so NetworkManager must leave DNS alone
+  mkdir -p "$WORK/root/etc/NetworkManager/conf.d"; printf '[main]\ndns=none\n' > "$WORK/root/etc/NetworkManager/conf.d/99-boot-test.conf"
   VE=ve-edge
   log "nspawn arm64, container at 10.77.0.2 (web 8770, ssh 22)"
   systemd-nspawn -D "$WORK/root" --boot --machine=edge --network-veth --resolv-conf=off \
@@ -100,5 +109,5 @@ done
 log "setup page is up after $((SECONDS))s"
 # from inside the VM the host is 10.0.2.2 (QEMU user networking); the container's host is 10.77.0.1
 REL_HOST=10.0.2.2; [ "$MODE" = nspawn ] && REL_HOST=10.77.0.1
-BOOT_MODE=$MODE BOOT_URL="http://$BOOT_HOST:$PORT_WEB" BOOT_SSH_HOST=$BOOT_HOST BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://$REL_HOST:$PORT_REL" node --no-warnings "$HERE/boot_drive.js"
+BOOT_MODE=$MODE BOOT_URL="http://$BOOT_HOST:$PORT_WEB" BOOT_SSH_HOST=$BOOT_HOST BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://$REL_HOST:$PORT_REL" BOOT_SIG=$BOOT_SIG node --no-warnings "$HERE/boot_drive.js"
 log "PASS"
