@@ -58,7 +58,13 @@ passwd -l root >/dev/null || true
 chown -R edge:edge /var/lib/heapy-edge /opt/heapy-edge
 chmod 750 /var/lib/heapy-edge
 chmod 755 /usr/local/sbin/edge-*
+chown 0:0 /etc/sudoers.d /etc/sudoers.d/heapy-edge /etc/nftables.conf /usr/local/sbin/edge-* /etc/heapy-edge
 chmod 440 /etc/sudoers.d/heapy-edge
+visudo -cf /etc/sudoers.d/heapy-edge >/dev/null
+# SSH (off until turned on from the setup page): password sign-in for the one admin account only
+mkdir -p /etc/ssh/sshd_config.d
+printf 'PasswordAuthentication yes\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers edgeadmin\n' > /etc/ssh/sshd_config.d/00-heapy-edge.conf
+grep -q '^Include /etc/ssh/sshd_config.d' /etc/ssh/sshd_config 2>/dev/null || sed -i '1i Include /etc/ssh/sshd_config.d/*.conf' /etc/ssh/sshd_config
 # The stock first-run wizards are not wanted: the HEAPY setup page does that job.
 case "$FAMILY" in
   raspberrypi) systemctl disable userconfig.service 2>/dev/null || true; rm -f /boot/firmware/userconf.txt /etc/xdg/autostart/piwiz.desktop ;;

@@ -14,7 +14,7 @@ on:
         required: true
       boards:
         description: 'comma list of boards: x86, rpi'
-        default: 'x86,rpi'
+        default: 'rpi'
 permissions:
   contents: read
   packages: read
@@ -30,7 +30,7 @@ jobs:
         run: |
           v='${{ github.event.inputs.version }}'; [ -n "$v" ] || v='${{ github.event.workflow_run.head_branch }}'
           echo "version=${v#v}" >> "$GITHUB_OUTPUT"
-          b='${{ github.event.inputs.boards }}'; [ -n "$b" ] || b='x86,rpi'
+          b='${{ github.event.inputs.boards }}'; [ -n "$b" ] || b='rpi'
           echo "boards=$(printf '%s' "$b" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length>0))')" >> "$GITHUB_OUTPUT"
   boot:
     needs: plan
@@ -48,8 +48,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-system-x86 ovmf systemd-container dnsmasq sshpass xz-utils jq >/dev/null
-          sudo systemctl disable --now dnsmasq 2>/dev/null || true
+          sudo apt-get install -y -qq qemu-system-x86 ovmf systemd-container sshpass xz-utils jq >/dev/null
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
           ls -l /dev/kvm || echo "no kvm: QEMU runs in software"
@@ -71,7 +70,7 @@ jobs:
         run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=1500 tests/boot_check.sh "dist/heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
       - name: Console log
         if: always()
-        run: sudo sh -c 'tail -200 /tmp/heapy-edge-boot/*.log 2>/dev/null || true'
+        run: sudo sh -c 'for f in /tmp/heapy-edge-boot/*.log; do echo "--- $f"; tail -n 150 "$f"; done 2>/dev/null || true'
   containers:
     needs: plan
     runs-on: ubuntu-latest

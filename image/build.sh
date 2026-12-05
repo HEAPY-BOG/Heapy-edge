@@ -103,12 +103,14 @@ mount --bind /dev/pts "$MNT/dev/pts"
 
 # ---- 3. put HEAPY Edge in ---------------------------------------------------------------
 log "copying overlay and application $VERSION"
-cp -a "$HERE/overlay/." "$MNT/"
+# the overlay comes from a git checkout owned by whoever ran it: in the image it belongs to root
+cp -a --no-preserve=ownership "$HERE/overlay/." "$MNT/"
+chown -R 0:0 "$MNT/etc/sudoers.d" "$MNT/etc/nftables.conf" "$MNT/etc/systemd/system/heapy-edge.service" "$MNT/etc/systemd/system/heapy-edge-firstboot.service" "$MNT"/usr/local/sbin/edge-*
 mkdir -p "$MNT/etc/heapy-edge" "$MNT/var/lib/heapy-edge"
 APP="$MNT/opt/heapy-edge/releases/$VERSION"
 mkdir -p "$APP" "$MNT/opt/heapy-edge/bin" "$MNT/var/lib/heapy-edge"
 for p in package.json core drivers web contracts tools/build-bacnet-stack.sh; do
-  mkdir -p "$APP/$(dirname "$p")"; cp -a "$ROOT/$p" "$APP/$p"
+  mkdir -p "$APP/$(dirname "$p")"; cp -a --no-preserve=ownership "$ROOT/$p" "$APP/$p"
 done
 ln -sfn "releases/$VERSION" "$MNT/opt/heapy-edge/current"
 printf 'HEAPY_EDGE_HARDWARE=%s\nHEAPY_EDGE_BOARD=%s\nHEAPY_EDGE_FAMILY=%s\n' "$HW" "$BOARD" "$FAMILY" > "$MNT/etc/heapy-edge/board.env"

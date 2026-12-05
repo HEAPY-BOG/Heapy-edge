@@ -66,6 +66,10 @@ async function run(check) {
     assert(!/^CapabilityBoundingSet=/m.test(svc) && !/^NoNewPrivileges=(true|yes)/m.test(svc) && !/^ProtectSystem=(strict|full)/m.test(svc), 'the unit lets the sudo helpers become root and write /etc');
     const sudoers = fs.readFileSync(path.join(IMG, 'overlay/etc/sudoers.d/heapy-edge'), 'utf8');
     assert(/edge ALL=\(root\) NOPASSWD: \/usr\/local\/sbin\/edge-net, \/usr\/local\/sbin\/edge-sys, \/usr\/local\/sbin\/edge-update\s*$/m.test(sudoers), 'sudo is limited to the three helpers');
+    // found by the boot test: files copied from a checkout must end up owned by root, or sudo refuses to run
+    const build = fs.readFileSync(path.join(IMG, 'build.sh'), 'utf8'), cust = fs.readFileSync(path.join(IMG, 'customise.sh'), 'utf8');
+    assert(/cp -a --no-preserve=ownership "\$HERE\/overlay\/\."/.test(build) && /chown 0:0 \/etc\/sudoers\.d/.test(cust) && /visudo -cf/.test(cust));
+    assert(/sshd_config\.d\/00-heapy-edge\.conf/.test(cust) && /AllowUsers edgeadmin/.test(cust));
     // the Imager list builder
     const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'edge-dist-'));
     fs.writeFileSync(path.join(dist, 'heapy-edge-9.9.9-rpi.img.xz'), 'x'); fs.writeFileSync(path.join(dist, 'heapy-edge-9.9.9-rpi.img.xz.sha256'), 'abc  heapy-edge-9.9.9-rpi.img.xz\n');

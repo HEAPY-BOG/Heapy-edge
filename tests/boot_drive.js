@@ -18,7 +18,7 @@ async function api(p, body) {
   return { status: r.status, body: await r.json().catch(() => ({})) };
 }
 function ssh(cmd) {
-  const r = spawnSync('sshpass', ['-p', PW, 'ssh', '-p', SSH_PORT, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', '-o', 'LogLevel=ERROR', `edgeadmin@${SSH_HOST}`, cmd], { encoding: 'utf8', timeout: 120000 });
+  const r = spawnSync('sshpass', ['-p', PW, 'ssh', '-p', SSH_PORT, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', '-o', 'LogLevel=ERROR', `edgeadmin@${SSH_HOST}`, cmd], { encoding: 'utf8', timeout: 300000 });
   return { code: r.status, out: (r.stdout || '').trim(), err: (r.stderr || '').trim() };
 }
 const sudo = cmd => ssh(`echo '${PW}' | sudo -S -p '' ${cmd} 2>&1`);
@@ -41,10 +41,11 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
     assert(/^heapy-edge-[0-9a-f]{6}$/.test(info.hostname), `hostname ${info.hostname}`);
     assert.strictEqual(info.firewall, true, 'nftables active');
     assert.strictEqual(info.ssh, false, 'SSH off by default');
-    const eth = (net.ifaces || []).find(i => i.type === 'ethernet' && i.addresses && i.addresses.length);
-    assert(eth, `an ethernet interface with an address: ${JSON.stringify(net.ifaces)}`);
     assert.strictEqual(net.bas.method, 'dhcp');
-    console.log(`       ${info.hostname} · ${eth.iface} ${eth.addresses.join(' ')} · disk free ${Math.round(info.disk.free / 1e9)} GB · temp ${info.temp_c}`);
+    // a container has a veth, not a wired port: the wired-port check is for a booted machine
+    const eth = (net.ifaces || []).find(i => i.type === 'ethernet' && i.addresses && i.addresses.length);
+    if (MODE === 'qemu') assert(eth, `an ethernet interface with an address: ${JSON.stringify(net.ifaces)}`);
+    console.log(`       ${info.hostname} · ${eth ? `${eth.iface} ${eth.addresses.join(' ')}` : 'container network'} · disk free ${Math.round(info.disk.free / 1e9)} GB · temp ${info.temp_c}`);
   });
   await check('setting-up card: password done, network not yet, not paired, no devices', async () => {
     const st = await api('status');

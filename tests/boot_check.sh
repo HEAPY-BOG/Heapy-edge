@@ -62,23 +62,23 @@ else
   LAST=$(for p in "${LOOP}p"*; do echo "$p"; done | sort -V | tail -1)
   mkdir -p "$WORK/root"; mount "$LAST" "$WORK/root"
   [ -x /usr/bin/qemu-aarch64-static ] && cp /usr/bin/qemu-aarch64-static "$WORK/root/usr/bin/" || true
-  # The container gets its own network: a veth pair, the host side 10.77.0.1, a DHCP server on it
-  # (the image expects DHCP, as on a site), NAT to the internet. The checks talk to 10.77.0.2.
-  command -v dnsmasq >/dev/null || { echo "needs dnsmasq (apt-get install dnsmasq)"; exit 1; }
+  # The container gets a veth pair: host side 10.77.0.1, container side 10.77.0.2 set from outside
+  # (NetworkManager's wired profile does not take a container's veth), NAT to the internet.
+  rm -f "$WORK/root/etc/resolv.conf"; echo "nameserver 8.8.8.8" > "$WORK/root/etc/resolv.conf"
   VE=ve-edge
   log "nspawn arm64, container at 10.77.0.2 (web 8770, ssh 22)"
-  systemd-nspawn -D "$WORK/root" --boot --machine=edge --network-veth \
+  systemd-nspawn -D "$WORK/root" --boot --machine=edge --network-veth --resolv-conf=off \
     --capability=CAP_NET_ADMIN,CAP_NET_RAW --console=pipe \
     > "$WORK/nspawn.log" 2>&1 &
   PIDS+=($!)
-  for i in $(seq 1 60); do ip link show "$VE" >/dev/null 2>&1 && break; sleep 1; done
-  ip link show "$VE" >/dev/null 2>&1 || { log "no $VE interface appeared"; tail -20 "$WORK/nspawn.log"; exit 1; }
-  ip addr add 10.77.0.1/24 dev "$VE"; ip link set "$VE" up
+  for i in $(seq 1 120); do ip link show "$VE" >/dev/null 2>&1 && machinectl show edge -p Leader --value >/dev/null 2>&1 && break; sleep 1; done
+  ip link show "$VE" >/dev/null 2>&1 || { log "no $VE interface appeared"; tail -n 20 "$WORK/nspawn.log"; exit 1; }
+  ip addr add 10.77.0.1/24 dev "$VE" 2>/dev/null || true; ip link set "$VE" up
+  LEADER=$(machinectl show edge -p Leader --value)
+  nsenter -t "$LEADER" -n sh -c 'ip link set host0 up; ip addr add 10.77.0.2/24 dev host0; ip route add default via 10.77.0.1' || log "could not set the container address"
   sysctl -qw net.ipv4.ip_forward=1
-  iptables -t nat -A POSTROUTING -s 10.77.0.0/24 ! -d 10.77.0.0/24 -j MASQUERADE 2>/dev/null || nft add table ip edgenat 2>/dev/null || true
-  dnsmasq --interface="$VE" --bind-interfaces --except-interface=lo --port=0 --dhcp-range=10.77.0.2,10.77.0.2,12h \
-    --dhcp-option=3,10.77.0.1 --dhcp-option=6,8.8.8.8 --no-daemon --log-dhcp > "$WORK/dnsmasq.log" 2>&1 &
-  PIDS+=($!)
+  iptables -t nat -A POSTROUTING -s 10.77.0.0/24 ! -d 10.77.0.0/24 -j MASQUERADE 2>/dev/null || true
+  iptables -I FORWARD -s 10.77.0.0/24 -j ACCEPT 2>/dev/null || true; iptables -I FORWARD -d 10.77.0.0/24 -j ACCEPT 2>/dev/null || true
   PORT_WEB=8770; PORT_SSH=22; BOOT_HOST=10.77.0.2
   MODE=nspawn
 fi
@@ -87,7 +87,14 @@ log "waiting up to ${TIMEOUT_S}s for the setup page"
 end=$((SECONDS + TIMEOUT_S))
 BOOT_HOST=${BOOT_HOST:-127.0.0.1}
 until curl -fsS --max-time 3 "http://$BOOT_HOST:$PORT_WEB/api/session" >/dev/null 2>&1; do
-  [ $SECONDS -lt $end ] || { log "no setup page after ${TIMEOUT_S}s"; tail -40 "$WORK"/*.log; exit 1; }
+  [ $SECONDS -lt $end ] || {
+    log "no setup page after ${TIMEOUT_S}s"
+    for f in "$WORK"/*.log; do echo "--- $f"; tail -n 60 "$f"; done
+    if [ "$MODE" = nspawn ]; then
+      echo "--- units in the container"; systemctl -M edge --no-pager --failed 2>&1 | head -20; systemctl -M edge --no-pager status heapy-edge heapy-edge-firstboot 2>&1 | tail -n 40
+      echo "--- journal"; journalctl -M edge --no-pager -n 60 2>&1 | cut -c1-220
+    fi
+    exit 1; }
   sleep 5
 done
 log "setup page is up after $((SECONDS))s"
