@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copies the running HEAPY Edge system from the drive it boots from onto another drive
+# (a USB stick onto a mini-PC's internal SSD). Started by "edge-sys install"; progress in
+# /var/lib/heapy-edge/install.json. Arguments: <boot disk> <target disk>.
+set -u
+BOOT=${1:?boot disk}; TARGET=${2:?target disk}
+STATE=/var/lib/heapy-edge/install.json
+state() { printf '{"phase":"%s","result":"%s","target":"%s","message":"%s","at":"%s"}\n' "$1" "$2" "$TARGET" "$3" "$(date -u +%FT%TZ)" > "$STATE"; chown edge:edge "$STATE" 2>/dev/null || true; }
+state copying working "copying to $TARGET"
+sync
+if ! dd if="$BOOT" of="$TARGET" bs=4M conv=fsync status=none; then state done fail "copy to $TARGET failed"; exit 1; fi
+partprobe "$TARGET" 2>/dev/null || true; sleep 2
+state growing working "growing the file system on $TARGET"
+sgdisk -e "$TARGET" >/dev/null 2>&1 || true
+growpart "$TARGET" 1 >/dev/null 2>&1 || true
+partprobe "$TARGET" 2>/dev/null || true; sleep 1
+root=$(lsblk -n -o PATH,PARTN "$TARGET" 2>/dev/null | awk '$2==1{print $1}' | head -1)
+[ -n "$root" ] || root=$(lsblk -n -o PATH "$TARGET" | tail -1)
+e2fsck -fy "$root" >/dev/null 2>&1 || true
+resize2fs "$root" >/dev/null 2>&1 || true
+# the copy must come up as its own box: fresh keys and name on its first boot
+m=$(mktemp -d)
+if mount "$root" "$m" 2>/dev/null; then
+  rm -f "$m/var/lib/heapy-edge/.firstboot-done" "$m/etc/ssh/ssh_host_"* "$m/var/lib/heapy-edge/install.json"
+  umount "$m"
+fi
+rmdir "$m" 2>/dev/null || true
+state done ok "installed on $TARGET; remove the USB stick and reboot"

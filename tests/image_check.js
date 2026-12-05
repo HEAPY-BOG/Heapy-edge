@@ -25,6 +25,8 @@ function fakeTools(dir) {
   info) echo '{"version":"0.5.0","current":"0.5.0","board":"rpi","family":"raspberrypi","hostname":"heapy-edge-abc123","uptime_s":4000,"disk":{"total":30000000000,"free":20000000000},"memory":{"total":2000000000,"available":1500000000},"temp_c":41.5,"ssh":false,"firewall":true,"update":{},"time":"2026-12-04T12:00:00+0000"}';;
   ssh) if [ "$2" = on ]; then pw=$(cat); [ \${#pw} -ge 8 ] || { echo '{"error":"password must be at least 8 characters"}' >&2; exit 2; }; echo '{"ok":true,"ssh":true}'; else echo '{"ok":true,"ssh":false}'; fi;;
   reboot|restart) echo '{"ok":true}';;
+  disks) echo '{"boot_disk":"/dev/sda","disks":[{"dev":"/dev/sda","size":31000000000,"model":"USB stick","tran":"usb","removable":true,"boot":true},{"dev":"/dev/nvme0n1","size":128000000000,"model":"NVMe SSD","tran":"nvme","removable":false,"boot":false}]}';;
+  install) case "$2" in /dev/nvme0n1) echo '{"ok":true,"started":true}';; /dev/sda) echo '{"error":"that is the drive the box is running from"}' >&2; exit 2;; *) echo '{"error":"target must be a whole drive"}' >&2; exit 2;; esac;;
   *) echo '{"error":"usage"}' >&2; exit 2;;
 esac`);
   w('edge-net', `case "$1" in
@@ -51,10 +53,10 @@ async function run(check) {
       for (const k of ['id', 'name', 'family', 'arch', 'min_ram_gb', 'hardware', 'base', 'notes']) assert(b[k] !== undefined, `${b.id || '?'} lacks ${k}`);
       assert(!ids.has(b.id), `duplicate board ${b.id}`); ids.add(b.id);
       assert(b.min_ram_gb >= 2, `${b.id}: every board has 2 GB or more`);
-      assert(['raspberrypi', 'armbian'].includes(b.family));
-      assert(['rpi-os-list', 'armbian', 'github-release'].includes(b.base.kind));
+      assert(['raspberrypi', 'armbian', 'debian'].includes(b.family));
+      assert(['rpi-os-list', 'armbian', 'github-release', 'url'].includes(b.base.kind));
     }
-    for (const f of ['build.sh', 'customise.sh', 'overlay/usr/local/sbin/edge-firstboot', 'overlay/usr/local/sbin/edge-net', 'overlay/usr/local/sbin/edge-sys', 'overlay/usr/local/sbin/edge-update']) {
+    for (const f of ['build.sh', 'customise.sh', 'overlay/usr/local/sbin/edge-firstboot', 'overlay/usr/local/sbin/edge-net', 'overlay/usr/local/sbin/edge-sys', 'overlay/usr/local/sbin/edge-update', 'overlay/usr/local/sbin/edge-install-now']) {
       execFileSync('bash', ['-n', path.join(IMG, f)]);
       assert(fs.statSync(path.join(IMG, f)).mode & 0o111, `${f} is executable`);
     }
@@ -86,6 +88,8 @@ async function run(check) {
     const r3 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-update'), 'nonsense']); assert.strictEqual(r3.status, 2);
     const r4 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-sys'), 'ssh', 'maybe']); assert.strictEqual(r4.status, 2);
     const r5 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-sys'), 'ssh', 'on'], { input: 'short' }); assert.strictEqual(r5.status, 2); assert(/8 characters/.test(String(r5.stderr)));
+    const r8 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-sys'), 'install', '/dev/sda1']); assert.strictEqual(r8.status, 2); assert(/whole drive/.test(String(r8.stderr)));
+    const r9 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-sys'), 'install', '/dev/sda; reboot']); assert.strictEqual(r9.status, 2);
     // edge-net apply validates addresses before touching NetworkManager
     const r6 = spawnSync('bash', [path.join(IMG, 'overlay/usr/local/sbin/edge-net'), 'apply'], { input: JSON.stringify({ method: 'static', address: 'not-an-address' }) });
     assert.notStrictEqual(r6.status, 0, 'bad static address refused');
@@ -136,13 +140,19 @@ async function run(check) {
       const ssh = await bapi('system', { action: 'ssh', on: true, password: 'a-long-enough-password' }); assert.strictEqual(ssh.body.ssh, true);
       assert(!calls.log().includes('a-long-enough-password') && !JSON.stringify(app.store.auditLog(50)).includes('a-long-enough-password'));
       await bapi('system', { action: 'ssh', on: false });
+      // install to the internal drive (x86 from a USB stick)
+      const disks = await bapi('system', { action: 'disks' }); assert.strictEqual(disks.body.disks.length, 2); assert(disks.body.disks[0].boot);
+      const badt = await bapi('system', { action: 'install', target: '/dev/sda1' }); assert.strictEqual(badt.status, 400); assert(/whole drive/.test(badt.body.error));
+      const self = await bapi('system', { action: 'install', target: '/dev/sda' }); assert.strictEqual(self.status, 400); assert(/running from/.test(self.body.error));
+      const inst = await bapi('system', { action: 'install', target: '/dev/nvme0n1' }); assert.strictEqual(inst.body.started, true);
+      assert(/^edge-sys install \/dev\/nvme0n1$/m.test(calls.log()));
       // update
       const chk = await bapi('system', { action: 'check' }); assert.strictEqual(chk.body.latest, '0.6.0');
       const up = await bapi('system', { action: 'update' }); assert.strictEqual(up.body.started, true);
       const badv = await bapi('system', { action: 'update', version: '1.0; rm -rf /' }); assert.strictEqual(badv.status, 400); assert(/bad version/.test(badv.body.error));
       assert(/^edge-update apply latest$/m.test(calls.log()));
       const audit = app.store.auditLog(50).map(a => a.action);
-      for (const a of ['network', 'ssh', 'update']) assert(audit.includes(a), `audit has ${a}`);
+      for (const a of ['network', 'ssh', 'update', 'install']) assert(audit.includes(a), `audit has ${a}`);
       // the cloud's update command reaches the box and reports back
       const C = cloud.url();
       const capi = async (p, body) => { const r = await fetch(`${C}/api/edge/${p}`, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json', 'x-heapy-atlas': '1' }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json().catch(() => ({})) }; };
@@ -162,7 +172,7 @@ async function run(check) {
       assert(sysr && sysr.ok && sysr.result.board === 'rpi', JSON.stringify(sysr));
       // the page carries the System tab and the setting-up card
       const html = await (await fetch(`${B}/`)).text();
-      assert(html.includes('data-tab="system"') && html.includes('id="steps-card"') && html.includes('id="net-form"'));
+      assert(html.includes('data-tab="system"') && html.includes('id="steps-card"') && html.includes('id="net-form"') && html.includes('id="install-card"'));
     } finally {
       await app.stop().catch(() => {});
       await cloud.stop().catch(() => {});

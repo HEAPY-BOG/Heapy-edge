@@ -16,7 +16,7 @@ apt-get update -q
 # the overlay already holds /etc/nftables.conf: keep it when the package wants to write its own
 apt-get install -y -q --no-install-recommends -o Dpkg::Options::=--force-confold \
   ca-certificates curl xz-utils jq sudo iproute2 nftables avahi-daemon network-manager \
-  python3 python3-venv python3-pip minisign build-essential git
+  python3 python3-venv python3-pip minisign build-essential git cloud-guest-utils openssh-server gdisk
 # Not wanted on a box: Wi-Fi supplicant and Bluetooth stay installed but off.
 systemctl disable wpa_supplicant.service bluetooth.service hciuart.service 2>/dev/null || true
 
@@ -63,6 +63,14 @@ chmod 440 /etc/sudoers.d/heapy-edge
 case "$FAMILY" in
   raspberrypi) systemctl disable userconfig.service 2>/dev/null || true; rm -f /boot/firmware/userconf.txt /etc/xdg/autostart/piwiz.desktop ;;
   armbian) rm -f /root/.not_logged_in_yet; systemctl disable armbian-firstrun-config.service 2>/dev/null || true ;;
+  debian)
+    # Debian cloud image: no root login without a password, ifupdown hands the wires to NetworkManager,
+    # the USB-stick case keeps the console quiet
+    passwd -l root >/dev/null || true
+    printf 'auto lo\niface lo inet loopback\n' > /etc/network/interfaces
+    systemctl disable networking.service 2>/dev/null || true
+    apt-get purge -y -q cloud-init cloud-initramfs-growroot 2>/dev/null || true
+    [ -d /etc/default ] && sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=1/' /etc/default/grub 2>/dev/null && update-grub >/dev/null 2>&1 || true ;;
 esac
 
 # ---- network ------------------------------------------------------------------------------------

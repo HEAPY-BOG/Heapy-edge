@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Boots a built HEAPY Edge image without a board and drives it like a person would.
+#   sudo tests/boot_check.sh <heapy-edge-<ver>-<board>.img.xz>
+# x86 images boot in QEMU (UEFI, virtio disk and network, user-mode NAT with port forwards);
+# arm64 images boot their root file system in a systemd-nspawn container through qemu-user
+# (binfmt), which runs the same systemd, services, helpers and firewall minus the board's
+# kernel and boot loader. Then tests/boot_drive.js sets the password, reads the System page,
+# turns SSH on and checks units, firewall, sudo and the updater from inside.
+set -euo pipefail
+IMG=${1:?image file (.img.xz or .img)}
+HERE=$(cd "$(dirname "$0")" && pwd)
+WORK=${BOOT_WORK:-/tmp/heapy-edge-boot}
+PORT_WEB=${PORT_WEB:-18770}; PORT_SSH=${PORT_SSH:-12222}
+TIMEOUT_S=${BOOT_TIMEOUT_S:-900}
+log() { printf '[boot] %s\n' "$*"; }
+[ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
+mkdir -p "$WORK"
+RAW="$WORK/disk.img"
+case "$IMG" in *.xz) log "decompressing"; xz -dc "$IMG" > "$RAW";; *) cp --reflink=auto "$IMG" "$RAW";; esac
+# a little room for the file system to grow on first boot
+truncate -s 8G "$RAW"
+ARCH=amd64; case "$(basename "$IMG")" in *-x86*) ARCH=amd64;; *) ARCH=arm64;; esac
+PIDS=()
+cleanup() { set +e; for p in "${PIDS[@]:-}"; do kill "$p" 2>/dev/null; done; sleep 1; umount -l "$WORK/root" 2>/dev/null; losetup -D 2>/dev/null; }
+trap cleanup EXIT
+
+if [ "$ARCH" = amd64 ]; then
+  command -v qemu-system-x86_64 >/dev/null || { echo "needs qemu-system-x86_64 and ovmf"; exit 1; }
+  CODE=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
+  VARS=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -1)
+  cp "$VARS" "$WORK/vars.fd"
+  ACCEL=tcg; [ -w /dev/kvm ] && ACCEL=kvm
+  log "qemu x86-64 ($ACCEL), web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
+  qemu-system-x86_64 -machine q35,accel=$ACCEL -cpu max -smp 2 -m 2048 \
+    -drive if=pflash,format=raw,readonly=on,file="$CODE" -drive if=pflash,format=raw,file="$WORK/vars.fd" \
+    -drive file="$RAW",format=raw,if=virtio \
+    -netdev user,id=n0,hostfwd=tcp:127.0.0.1:$PORT_WEB-:8770,hostfwd=tcp:127.0.0.1:$PORT_SSH-:22 -device virtio-net-pci,netdev=n0 \
+    -display none -serial file:"$WORK/serial.log" -monitor none > "$WORK/qemu.log" 2>&1 &
+  PIDS+=($!)
+  MODE=qemu
+else
+  command -v systemd-nspawn >/dev/null || { echo "needs systemd-container"; exit 1; }
+  ls /proc/sys/fs/binfmt_misc | grep -q aarch64 || { echo "needs arm64 binfmt (docker/setup-qemu-action or qemu-user-static)"; exit 1; }
+  LOOP=$(losetup --show -fP "$RAW")
+  LAST=$(ls "${LOOP}p"* | sort -V | tail -1)
+  mkdir -p "$WORK/root"; mount "$LAST" "$WORK/root"
+  [ -x /usr/bin/qemu-aarch64-static ] && cp /usr/bin/qemu-aarch64-static "$WORK/root/usr/bin/" || true
+  # the board's first-boot service needs the serial; give the container one so the name comes out right
+  log "nspawn arm64, web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
+  systemd-nspawn -D "$WORK/root" --boot --quiet --machine=heapy-edge-boot --network-veth \
+    --port="$PORT_WEB:8770" --port="$PORT_SSH:22" --capability=CAP_NET_ADMIN,CAP_NET_RAW --console=pipe \
+    > "$WORK/nspawn.log" 2>&1 &
+  PIDS+=($!)
+  MODE=nspawn
+fi
+
+log "waiting up to ${TIMEOUT_S}s for the setup page"
+end=$((SECONDS + TIMEOUT_S))
+until curl -fsS --max-time 3 "http://127.0.0.1:$PORT_WEB/api/session" >/dev/null 2>&1; do
+  [ $SECONDS -lt $end ] || { log "no setup page after ${TIMEOUT_S}s"; tail -40 "$WORK"/*.log; exit 1; }
+  sleep 5
+done
+log "setup page is up after $((SECONDS))s"
+BOOT_MODE=$MODE BOOT_URL="http://127.0.0.1:$PORT_WEB" BOOT_SSH_PORT=$PORT_SSH node --no-warnings "$HERE/boot_drive.js"
+log "PASS"

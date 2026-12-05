@@ -1,5 +1,5 @@
 {
-  "_": "HEAPY Edge board catalogue. One entry per image. 'base' is where image/build.sh fetches the stock OS image: a Raspberry Pi Imager os_list match, an Armbian download redirector (standard-support boards), or the newest matching asset of a GitHub release (Armbian community builds). Every board here has 2 GB or more of RAM and wired Ethernet.",
+  "_": "HEAPY Edge board catalogue. One entry per image. 'base' is where image/build.sh fetches the stock OS image: a Raspberry Pi Imager os_list match, an Armbian download redirector (standard-support boards), the newest matching asset of a GitHub release (Armbian community builds), or a direct URL (Debian cloud image for x86 mini-PCs). Every board here has 2 GB or more of RAM and wired Ethernet.",
   "boards": [
     {
       "id": "rpi",
@@ -116,6 +116,21 @@
         "channel": "Trixie_vendor_minimal"
       },
       "notes": "RK3566. The 3E has Ethernet; the 3W is Wi-Fi only and is not supported."
+    },
+    {
+      "id": "x86",
+      "name": "x86-64 mini-PC (Intel or AMD, UEFI)",
+      "family": "debian",
+      "arch": "amd64",
+      "min_ram_gb": 4,
+      "hardware": "x86",
+      "base": {
+        "kind": "url",
+        "url": "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-nocloud-amd64.tar.xz"
+      },
+      "root_part": 1,
+      "notes": "Any small x86-64 PC that boots UEFI, such as a GMKtec, Beelink or Intel NUC class box with an N-series or Core processor and an SSD. Write the image to a USB stick, boot from it, then use System \u2192 Install to this computer's drive; or write it straight to the internal drive.",
+      "imager": false
     }
   ]
 }

@@ -15,7 +15,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.7.0 |
+| The site box program | Version 0.8.0 |
 | Network scan: every host on the BAS subnets by protocol, with Add-as shortcuts | Done (`tests/netscan_check.js`) |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
 | Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (3 December 2026; see Test) |
@@ -60,13 +60,16 @@ Network tab on the setup page (or Network on the box's page in HEAPY Edge Cloud 
 
 ## Flash a box
 
-Any Raspberry Pi 4B (2 GB or more), Pi 5, CM4/CM5, or an Orange Pi / Radxa board from `image/boards.json` runs HEAPY Edge from a ready-to-flash image, no Docker and no typing on the board.
+Any Raspberry Pi 4B (2 GB or more), Pi 5, CM4/CM5, an Orange Pi / Radxa board from `image/boards.json`, or an x86-64 mini-PC (GMKtec, Beelink, NUC class, UEFI) runs HEAPY Edge from a ready-to-flash image, no Docker and no typing on the box.
 
 1. **Pick the board.** In Raspberry Pi Imager: Choose OS → Use custom repository → `https://github.com/HEAPY-BOG/Heapy-edge/releases/latest/download/os_list.json`, then choose the board's entry. For Orange Pi and Radxa, download that board's `.img.xz` from the same release and write it with Imager, balenaEtcher or `dd`.
+   For a **mini-PC**: write `heapy-edge-<ver>-x86.img.xz` to a USB stick, boot the PC from the stick (press the boot-menu key, F7/F11/F12 on most), open the setup page, and use System → Install to this computer's drive; then shut down, remove the stick and start again. Or write the image straight to the internal drive with a USB-to-NVMe/SATA adapter.
 2. **Plug it into the BAS network and power it.** First boot takes about two minutes: the box names itself `heapy-edge-xxxxxx` (from its serial), makes its own host keys, takes a DHCP address and starts.
 3. **Open the setup page** at `http://heapy-edge-xxxxxx.local:8770` (or the address from the site's DHCP list). The page walks through the steps: set the page password, give the box its network address (System page: keep DHCP or set a fixed address, hostname), connect to HEAPY Edge Cloud with a pairing code, scan.
 
 What the image does for you: the service runs as its own user under systemd and restarts itself; the firewall (`nftables`) drops everything inbound from outside the site's private networks and allows outbound only HTTPS 443, DNS and NTP to the internet, anything to private networks for the BAS protocols; SSH is off until turned on from the System page; updates come from GitHub Releases over HTTPS, are checked against their SHA-256 and (when `image/release.pub` is set) a minisign signature, and roll back by themselves if the box does not answer within a minute. HEAPY Edge Cloud can start an update or a reboot on any box (Update box / Reboot on the box page).
+
+Proving an image without a board: `sudo tests/boot_check.sh dist/heapy-edge-<ver>-x86.img.xz` boots it in QEMU (the Raspberry Pi image boots in a systemd-nspawn container through qemu-user) and drives it through first boot, the System page, SSH, firewall, sudo limits, updater and a reboot; `node tests/containers_check.js <tag>` runs the published box and cloud containers together. The Boot test workflow does both after every release build.
 
 Building the images: `sudo image/build.sh rpi` on any Linux machine (needs `qemu-user-static`), or run the **Flash images** workflow in GitHub Actions; a version tag `v*` builds every board and attaches the images, the application tarball and `os_list.json` to the release. Signing: make a key with `minisign -G`, commit the public key as `image/release.pub`, put the secret key and its password in the repository secrets `MINISIGN_SECRET` and `MINISIGN_PASSWORD`.
 

@@ -60,6 +60,14 @@ class System {
     this.app.log('warn', `update to ${v} started by ${who}`);
     return this.run('edge-update', ['apply', v]);
   }
+  disks() { return this.run('edge-sys', ['disks']); }
+  async install(target, who = 'setup page') {
+    const t = String(target || '');
+    if (!/^\/dev\/(sd[a-z]|nvme\d+n\d+|mmcblk\d+|vd[a-z])$/.test(t)) throw new Error('target must be a whole drive such as /dev/nvme0n1 or /dev/sda');
+    this.app.store.audit(who, 'install', t);
+    this.app.log('warn', `install to ${t} started by ${who}`);
+    return this.run('edge-sys', ['install', t], null, 120000);
+  }
   async rollback(who = 'setup page') { this.app.store.audit(who, 'rollback', ''); return this.run('edge-update', ['rollback']); }
 }
 

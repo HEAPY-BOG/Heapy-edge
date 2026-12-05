@@ -1,0 +1,75 @@
+# Boots the images a release carries, without a board, and drives them like a person
+# would on day one (tests/boot_check.sh + tests/boot_drive.js): x86 in QEMU with UEFI,
+# the Raspberry Pi image's root file system in a systemd-nspawn container through qemu-user.
+# Runs after every successful Flash images build of a version tag, or by hand for a version.
+name: Boot test
+on:
+  workflow_run:
+    workflows: ["Flash images"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'release version to test, e.g. 0.7.0'
+        required: true
+      boards:
+        description: 'comma list of boards: x86, rpi'
+        default: 'x86,rpi'
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'v')) }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      boards: ${{ steps.v.outputs.boards }}
+    steps:
+      - id: v
+        run: |
+          v='${{ github.event.inputs.version }}'; [ -n "$v" ] || v='${{ github.event.workflow_run.head_branch }}'
+          echo "version=${v#v}" >> "$GITHUB_OUTPUT"
+          b='${{ github.event.inputs.boards }}'; [ -n "$b" ] || b='x86,rpi'
+          echo "boards=$(printf '%s' "$b" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length>0))')" >> "$GITHUB_OUTPUT"
+  boot:
+    needs: plan
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJson(needs.plan.outputs.boards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 ovmf systemd-container sshpass xz-utils jq >/dev/null
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+          ls -l /dev/kvm || echo "no kvm: QEMU runs in software"
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.board != 'x86'
+        with:
+          platforms: arm64
+      - name: Download the image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download "v${{ needs.plan.outputs.version }}" -R "${{ github.repository }}" -p "heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz" -D dist
+      - name: Boot and drive it
+        run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=1500 tests/boot_check.sh "dist/heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz"
+      - name: Console log
+        if: always()
+        run: sudo sh -c 'tail -200 /tmp/heapy-edge-boot/*.log 2>/dev/null || true'
+  containers:
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The published box and cloud containers together
+        run: node --no-warnings tests/containers_check.js "${{ needs.plan.outputs.version }}"

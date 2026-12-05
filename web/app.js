@@ -370,6 +370,17 @@
       netMode();
       $('#net-now').innerHTML = kv((n.ifaces || []).map(x => [x.iface, `${x.state}${x.addresses && x.addresses.length ? ' · ' + x.addresses.join(' ') : ''}${x.gateway ? ' · gw ' + x.gateway : ''}`]));
     }
+    const inst = i.install || {};
+    $('#install-card').hidden = !i.boot_removable && !inst.phase;
+    if (!$('#install-card').hidden) {
+      $('#inst-state').textContent = inst.phase ? `${inst.phase}: ${inst.message || ''}` : '';
+      if (!inst.phase || inst.result) {
+        try {
+          const d = await api('system', { action: 'disks' });
+          $('#inst-disk').innerHTML = (d.disks || []).filter(x => !x.boot).map(x => `<option value="${esc(x.dev)}">${esc(x.dev)} · ${gb(x.size)} · ${esc(x.model || x.tran || 'drive')}${x.removable ? ' (removable)' : ''}</option>`).join('') || '<option value="">(no other drive found)</option>';
+        } catch (e) { $('#inst-err').textContent = e.message; }
+      }
+    }
     const u = i.update || {};
     $('#upd-state').textContent = u.phase ? `${u.phase}: ${u.message} (${new Date(u.at).toLocaleString()})` : 'No update has run on this box.';
     $('#ssh-state').textContent = i.ssh ? 'SSH is ON.' : 'SSH is off.';
@@ -402,6 +413,13 @@
     try { await api('system', { action: 'ssh', on: true, password: $('#ssh-pw').value }); $('#ssh-pw').value = ''; settingsShown = false; refresh(); } catch (err) { $('#ssh-err').textContent = err.message; }
   });
   $('#ssh-off').addEventListener('click', async () => { try { await api('system', { action: 'ssh', on: false }); settingsShown = false; refresh(); } catch (err) { $('#ssh-err').textContent = err.message; } });
+  $('#install-form').addEventListener('submit', async e => {
+    e.preventDefault(); $('#inst-err').textContent = '';
+    const target = $('#inst-disk').value;
+    if (!target) return;
+    if (!confirm(`Erase ${target} and install HEAPY Edge on it? This cannot be undone.`)) return;
+    try { await api('system', { action: 'install', target }); $('#inst-state').textContent = 'Copying… this takes a few minutes.'; setTimeout(() => { settingsShown = false; refresh(); }, 15000); } catch (err) { $('#inst-err').textContent = err.message; }
+  });
   $('#sys-restart').addEventListener('click', async () => { if (confirm('Restart HEAPY Edge? Readings pause for a few seconds.')) { await api('system', { action: 'restart' }); } });
   $('#sys-reboot').addEventListener('click', async () => { if (confirm('Reboot the box? It is back in about a minute.')) { await api('system', { action: 'reboot' }); } });
 

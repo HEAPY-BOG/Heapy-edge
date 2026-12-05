@@ -158,6 +158,8 @@ class Web {
           else if (b.action === 'reboot') r = await sys.reboot();
           else if (b.action === 'restart') r = await sys.restart();
           else if (b.action === 'check') r = await sys.updateCheck();
+          else if (b.action === 'disks') r = await sys.disks();
+          else if (b.action === 'install') r = await sys.install(b.target);
           else return this.json(res, 400, { error: 'unknown action' });
           return this.json(res, 200, r);
         } catch (e) { return this.json(res, 400, { error: e.message }); }

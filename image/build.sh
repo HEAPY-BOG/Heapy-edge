@@ -38,6 +38,8 @@ resolve_url() {
       # a redirector: the download itself follows it to whichever mirror is up
       local bd ch; bd=$(jq -r .base.board <<<"$B"); ch=$(jq -r .base.channel <<<"$B")
       echo "https://dl.armbian.com/$bd/$ch";;
+    url)
+      jq -r .base.url <<<"$B";;
     github-release)
       # newest release of a repository whose assets include a file matching the pattern
       local repo m auth; repo=$(jq -r .base.repo <<<"$B"); m=$(jq -r .base.match <<<"$B")
@@ -57,6 +59,7 @@ if [ ! -f "$BASE" ]; then
   log "got $FINAL"
   MAGIC=$(head -c 6 "$WORK/base.dl" | od -An -tx1 | tr -d ' \n')
   case "$FINAL:$MAGIC" in
+    *.tar.xz:*) tar -xJf "$WORK/base.dl" -C "$WORK" --wildcards '*.raw' && mv "$WORK"/*.raw "$BASE";;
     *.xz:*|*:fd377a585a00) xz -dc "$WORK/base.dl" > "$BASE";;
     *.zip:*|*:504b0304*) unzip -p "$WORK/base.dl" '*.img' > "$BASE";;
     *.img:*) mv "$WORK/base.dl" "$BASE";;
@@ -69,7 +72,8 @@ fi
 IMG="$WORK/heapy-edge-$VERSION-$BOARD.img"
 cp --reflink=auto "$BASE" "$IMG"
 truncate -s "+${GROW_MB}M" "$IMG"
-LAST=$(parted -ms "$IMG" unit s print | tail -1 | cut -d: -f1)
+# the root partition is the last one on the disk unless the board says otherwise (Debian cloud images number it 1)
+LAST=$(jq -r '.root_part // empty' <<<"$B"); [ -n "$LAST" ] || LAST=$(parted -ms "$IMG" unit s print | tail -1 | cut -d: -f1)
 parted -s --fix "$IMG" resizepart "$LAST" 100%
 LOOP=$(losetup --show -fP "$IMG")
 cleanup() {
@@ -84,15 +88,17 @@ e2fsck -fy "$ROOTP" >/dev/null || true
 resize2fs "$ROOTP" >/dev/null
 MNT="$WORK/mnt"; mkdir -p "$MNT"
 mount "$ROOTP" "$MNT"
-if [ "$LAST" != 1 ]; then
+BOOTPART=$(jq -r '.boot_part // empty' <<<"$B"); [ -n "$BOOTPART" ] || { [ "$LAST" != 1 ] && BOOTPART=1 || BOOTPART=""; }
+if [ -n "$BOOTPART" ]; then
   BOOTDIR=$(jq -r '.boot // "/boot"' <<<"$B")
-  mkdir -p "$MNT$BOOTDIR"; mount "${LOOP}p1" "$MNT$BOOTDIR" || true
+  mkdir -p "$MNT$BOOTDIR"; mount "${LOOP}p${BOOTPART}" "$MNT$BOOTDIR" || true
 fi
 for d in dev proc sys run; do mount --bind "/$d" "$MNT/$d"; done
 # arm64 on an x86 host: binfmt_misc runs the image's programs through qemu. With a
 # fixed-binary registration (docker/setup-qemu-action) nothing more is needed; otherwise
 # the interpreter must be inside the image.
-if [ "$(uname -m)" != aarch64 ] && [ -x /usr/bin/qemu-aarch64-static ]; then cp /usr/bin/qemu-aarch64-static "$MNT/usr/bin/"; fi
+ARCH=$(jq -r .arch <<<"$B")
+if [ "$ARCH" = arm64 ] && [ "$(uname -m)" != aarch64 ] && [ -x /usr/bin/qemu-aarch64-static ]; then cp /usr/bin/qemu-aarch64-static "$MNT/usr/bin/"; fi
 mount --bind /dev/pts "$MNT/dev/pts"
 
 # ---- 3. put HEAPY Edge in ---------------------------------------------------------------

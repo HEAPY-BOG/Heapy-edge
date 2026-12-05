@@ -190,6 +190,14 @@
             </form>
             <p class="hp-muted small">Reachable from the site's networks only. Leave it off unless HEAPY needs to look at the box.</p>
           </div></div>
+          <div class="hp-card" id="install-card" hidden><div class="hp-card__head">Install to this computer's drive</div><div class="hp-card__body">
+            <p class="small">The box is running from a removable drive (a USB stick). Copy it onto the computer's own drive so it boots without the stick. <b>Everything on the chosen drive is erased.</b></p>
+            <form id="install-form" class="form grid2">
+              <label class="hp-label" for="inst-disk">Drive</label><select class="hp-select" id="inst-disk"></select>
+              <span></span><div><p class="err" id="inst-err"></p><button class="hp-btn hp-btn--primary hp-btn--sm" type="submit">Install</button> <span class="small" id="inst-state"></span></div>
+            </form>
+            <p class="hp-muted small">After "installed" shows, shut down, remove the stick and start the computer again; it comes up as a new box with fresh keys. Wipe the stick before reusing it: it holds a copy of this box's settings.</p>
+          </div></div>
           <div class="hp-card"><div class="hp-card__head">Power</div><div class="hp-card__body">
             <button class="hp-btn hp-btn--sm" id="sys-restart">Restart HEAPY Edge</button> <button class="hp-btn hp-btn--sm" id="sys-reboot">Reboot the box</button>
           </div></div>

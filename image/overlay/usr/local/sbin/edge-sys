@@ -5,6 +5,8 @@
 #   edge-sys ssh off               -> disable SSH and lock the account again
 #   edge-sys reboot | shutdown
 #   edge-sys restart               -> restart the HEAPY Edge service
+#   edge-sys disks                 -> JSON: the drive the box runs from and the other drives (x86: USB stick -> internal SSD)
+#   edge-sys install <disk>        -> copy the running system onto that drive in its own unit; state in install.json
 set -u
 CMD=${1:-info}
 
@@ -24,6 +26,14 @@ for l in rd('/proc/meminfo').splitlines():
     k, _, v = l.partition(':'); mem[k] = int(v.split()[0]) * 1024 if v.strip() else 0
 temp = rd('/sys/class/thermal/thermal_zone0/temp')
 ssh_on = sh('systemctl', 'is-enabled', 'ssh') == 'enabled' or sh('systemctl', 'is-enabled', 'sshd') == 'enabled'
+def boot_disk():
+    src = sh('findmnt', '-n', '-o', 'SOURCE', '/')
+    pk = sh('lsblk', '-n', '-o', 'PKNAME', src) if src else ''
+    return '/dev/' + pk.split()[0] if pk else ''
+bd = boot_disk()
+removable = False
+try: removable = open(f'/sys/block/{bd.split("/")[-1]}/removable').read().strip() == '1' or sh('lsblk', '-n', '-d', '-o', 'TRAN', bd) == 'usb'
+except Exception: pass
 print(json.dumps({
     'version': rd('/etc/heapy-edge/version'), 'current': os.path.basename(os.path.realpath('/opt/heapy-edge/current')),
     'board': env.get('HEAPY_EDGE_BOARD', ''), 'family': env.get('HEAPY_EDGE_FAMILY', ''), 'hostname': sh('hostname'),
@@ -32,6 +42,8 @@ print(json.dumps({
     'temp_c': round(int(temp) / 1000, 1) if temp.isdigit() else None,
     'ssh': ssh_on, 'firewall': sh('systemctl', 'is-active', 'nftables') == 'active',
     'update': json.loads(rd('/var/lib/heapy-edge/update.json', '{}') or '{}'),
+    'boot_disk': bd, 'boot_removable': removable,
+    'install': json.loads(rd('/var/lib/heapy-edge/install.json', '{}') or '{}'),
     'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
 }))
 PY
@@ -56,5 +68,36 @@ case "$CMD" in
   reboot) echo '{"ok":true}'; (sleep 1; systemctl reboot) >/dev/null 2>&1 & ;;
   shutdown) echo '{"ok":true}'; (sleep 1; systemctl poweroff) >/dev/null 2>&1 & ;;
   restart) echo '{"ok":true}'; (sleep 1; systemctl restart heapy-edge) >/dev/null 2>&1 & ;;
-  *) echo '{"error":"usage: edge-sys info|ssh on|ssh off|reboot|shutdown|restart"}' >&2; exit 2 ;;
+  disks)
+    python3 - <<'PY'
+import json, subprocess
+def sh(*a):
+    try: return subprocess.run(a, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception: return ''
+src = sh('findmnt', '-n', '-o', 'SOURCE', '/'); boot = '/dev/' + (sh('lsblk', '-n', '-o', 'PKNAME', src).split() or [''])[0]
+out = {'boot_disk': boot, 'disks': []}
+try:
+    for d in json.loads(sh('lsblk', '-J', '-d', '-b', '-o', 'NAME,SIZE,MODEL,TRAN,RM,TYPE') or '{}').get('blockdevices', []):
+        if d.get('type') != 'disk': continue
+        dev = '/dev/' + d['name']
+        out['disks'].append({'dev': dev, 'size': int(d.get('size') or 0), 'model': (d.get('model') or '').strip(), 'tran': d.get('tran') or '', 'removable': bool(d.get('rm')), 'boot': dev == boot})
+except Exception as e:
+    out['error'] = str(e)
+print(json.dumps(out))
+PY
+    ;;
+  install)
+    target=${2:-}
+    [[ "$target" =~ ^/dev/(sd[a-z]|nvme[0-9]n[0-9]|mmcblk[0-9]|vd[a-z])$ ]] || { echo '{"error":"target must be a whole drive such as /dev/nvme0n1 or /dev/sda"}' >&2; exit 2; }
+    src=$(findmnt -n -o SOURCE /); boot=/dev/$(lsblk -n -o PKNAME "$src" | head -1)
+    [ "$target" != "$boot" ] || { echo '{"error":"that is the drive the box is running from"}' >&2; exit 2; }
+    [ -b "$target" ] || { echo '{"error":"no such drive"}' >&2; exit 2; }
+    bs=$(blockdev --getsize64 "$boot"); ts=$(blockdev --getsize64 "$target")
+    [ "$ts" -ge "$bs" ] || { echo '{"error":"the target drive is smaller than the one the box runs from"}' >&2; exit 2; }
+    systemctl is-active --quiet heapy-edge-install.service && { echo '{"ok":false,"error":"an install is already running"}'; exit 1; }
+    printf '{"phase":"copying","target":"%s","at":"%s"}' "$target" "$(date -u +%FT%TZ)" > /var/lib/heapy-edge/install.json
+    systemd-run --quiet --no-block --unit=heapy-edge-install --collect /usr/local/sbin/edge-install-now "$boot" "$target" \
+      && echo '{"ok":true,"started":true}' || { echo '{"ok":false,"error":"could not start the install"}'; exit 1; }
+    ;;
+  *) echo '{"error":"usage: edge-sys info|ssh on|ssh off|reboot|shutdown|restart|disks|install <disk>"}' >&2; exit 2 ;;
 esac
