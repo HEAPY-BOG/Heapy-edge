@@ -25,6 +25,7 @@ const crypto = require('node:crypto');
 const { CloudStore } = require('./store');
 const { CloudAssist } = require('./assist');
 const { hashPw, checkPw } = require('../core/web');
+const { StaticFiles, sendJson } = require('../core/httpfast');
 
 const VERSION = require('../package.json').version;
 const STATIC = path.join(__dirname, 'static');
@@ -70,7 +71,7 @@ class Cloud {
   url() { return `http://127.0.0.1:${this.port()}`; }
 
   // ---- plumbing ----
-  json(res, code, obj, extra = {}) { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-frame-options': 'SAMEORIGIN', ...extra }); res.end(JSON.stringify(obj)); }
+  json(res, code, obj, extra = {}) { sendJson(res.req, res, code, obj, { 'x-frame-options': 'SAMEORIGIN', ...extra }); }
   body(req, limit = 50e6) {
     return new Promise((resolve, reject) => {
       let n = 0; const chunks = [];
@@ -229,11 +230,9 @@ class Cloud {
   }
   static(p, res) {
     if (p === '/' || p === '') p = '/app.html';
-    const f = path.normalize(path.join(STATIC, p));
-    if (!f.startsWith(STATIC) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404, { 'x-frame-options': 'SAMEORIGIN' }); return res.end('not found'); }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'x-frame-options': 'SAMEORIGIN', 'cache-control': 'no-cache',
+    this.files = this.files || new StaticFiles(STATIC, { 'x-frame-options': 'SAMEORIGIN',
       'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com" });
-    fs.createReadStream(f).pipe(res);
+    if (!this.files.serve(res.req, res, p)) { res.writeHead(404, { 'x-frame-options': 'SAMEORIGIN' }); res.end('not found'); }
   }
 }
 

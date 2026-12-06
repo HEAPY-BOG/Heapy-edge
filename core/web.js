@@ -5,6 +5,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { StaticFiles, sendJson } = require('./httpfast');
 
 const WEB = path.join(__dirname, '..', 'web');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -37,10 +38,7 @@ class Web {
   stop() { return new Promise(r => this.server ? this.server.close(() => r()) : r()); }
   port() { return this.server.address().port; }
 
-  json(res, code, obj, extra = {}) {
-    res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store', ...extra });
-    res.end(JSON.stringify(obj));
-  }
+  json(res, code, obj, extra = {}) { sendJson(res.req, res, code, obj, extra); }
   body(req) {
     return new Promise((resolve, reject) => {
       let n = 0; const chunks = [];
@@ -178,15 +176,9 @@ class Web {
   }
 
   static(p, res) {
-    if (p === '/') p = '/index.html';
-    const f = path.normalize(path.join(WEB, p));
-    if (!f.startsWith(WEB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, {
-      'content-type': TYPES[path.extname(f)] || 'application/octet-stream',
-      'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'",
-      'x-frame-options': 'DENY', 'cache-control': 'no-cache',
-    });
-    fs.createReadStream(f).pipe(res);
+    this.files = this.files || new StaticFiles(WEB, {
+      'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'", 'x-frame-options': 'DENY' });
+    if (!this.files.serve(res.req, res, p)) { res.writeHead(404); res.end('not found'); }
   }
 }
 

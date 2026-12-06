@@ -173,36 +173,99 @@ class NetScan {
     return h;
   }
 
+  // One socket asks every address the same question and files the answers by who sent them:
+  // a whole /24 is asked in well under a second instead of one socket and one wait per host.
+  udpSweep(hosts, port, payload, parse, waitMs, perSecond = 1500) {
+    return new Promise(resolve => {
+      const got = new Map(); const want = new Set(hosts);
+      const s = dgram.createSocket('udp4');
+      let done = false;
+      const finish = () => { if (done) return; done = true; try { s.close(); } catch { /* closed */ } resolve(got); };
+      s.on('error', finish);
+      s.on('message', (m, r) => { if (want.has(r.address) && !got.has(r.address)) { const v = parse(m); if (v) got.set(r.address, v); } });
+      s.bind(0, () => {
+        let i = 0;
+        const step = Math.max(1, Math.round(perSecond / 50));
+        const t = setInterval(() => {
+          for (let k = 0; k < step && i < hosts.length; k++) s.send(payload, port, hosts[i++], () => {});
+          if (i >= hosts.length) { clearInterval(t); setTimeout(finish, waitMs); }
+        }, 20);
+      });
+    });
+  }
+
   async run(opts = {}) {
     if (this.state.running) return { already: true };
-    const t = { tcp: opts.tcp_ms || 700, udp: opts.udp_ms || 1200, http: opts.http_ms || 2500, community: opts.community || 'public' };
-    const subnets = (opts.subnets && opts.subnets.length ? opts.subnets.map(c => ({ cidr: c, iface: null })) : ownSubnets());
-    const hosts = [];
-    for (const s of subnets) for (const ip of cidrHosts(s.cidr)) { if (hosts.length >= MAX_HOSTS) break; hosts.push(ip); }
+    const t = { tcp: opts.tcp_ms || 500, udp: opts.udp_ms || 1200, http: opts.http_ms || 2500, community: opts.community || 'public' };
+    const own = ownSubnets();
+    const subnets = (opts.subnets && opts.subnets.length ? opts.subnets.map(c => ({ cidr: c, iface: null })) : own);
+    const hosts = []; const onLink = new Set();
+    for (const s of subnets) {
+      // addresses on the box's own wire answer ARP when alive, so the dead ones can be skipped after the first sweep
+      const local = own.some(o => o.cidr === s.cidr || (o.address && cidrHosts(s.cidr).length <= 4096 && cidrHosts(s.cidr).includes(o.address)));
+      for (const ip of cidrHosts(s.cidr)) { if (hosts.length >= MAX_HOSTS) break; hosts.push(ip); if (local) onLink.add(ip); }
+    }
     if (!hosts.length) throw new Error('no subnet to scan (the box has no IPv4 address)');
-    this.state = { ...this.state, running: true, progress: { done: 0, total: hosts.length }, last_start: Date.now(), last_error: null, subnets: subnets.map(s => s.cidr) };
+    const t0 = Date.now();
+    this.state = { ...this.state, running: true, progress: { done: 0, total: hosts.length }, last_start: t0, last_error: null, subnets: subnets.map(s => s.cidr) };
     this.log('info', `network scan: ${hosts.length} addresses in ${subnets.map(s => s.cidr).join(', ')}`);
-    const found = [];
-    const conc = opts.concurrency || 48;
-    let i = 0;
-    const worker = async () => {
-      while (i < hosts.length) {
-        const ip = hosts[i++];
-        try { const h = await this.probeHost(ip, t); if (Object.keys(h.services).length) found.push(h); } catch { /* host skipped */ }
-        this.state.progress.done++;
-      }
-    };
     try {
-      await Promise.all(Array.from({ length: Math.min(conc, hosts.length) }, worker));
-      const arp = arpTable();
+      // 1. BACnet and SNMP: every address asked at once over two sockets
+      const [bac, snmp] = await Promise.all([
+        this.udpSweep(hosts, 47808, bacnetWhoIs(), parseIAm, t.udp),
+        this.udpSweep(hosts, 161, snmpGet(t.community), parseSnmpDescr, t.udp),
+      ]);
+      // devices the BACnet driver already knows answer I-Am as a broadcast to port 47808, which this sweep's
+      // socket does not hear: take them from the device list so they are named here too
+      if (typeof this.store.devices === 'function') {
+        for (const d of this.store.devices()) {
+          const m = /^(\d+\.\d+\.\d+\.\d+)/.exec(String(d.route || '')); const inst = /^bacnet:\/\/(\d+)$/.exec(String(d.key || ''));
+          if (m && inst && !bac.has(m[1]) && hosts.includes(m[1])) bac.set(m[1], { instance: Number(inst[1]), vendor_id: null, known: true });
+        }
+      }
+      // 2. who is alive: on the box's own wire only addresses that answered ARP or a question go on
+      let arp = arpTable();
+      const alive = hosts.filter(ip => !onLink.has(ip) || arp.has(ip) || bac.has(ip) || snmp.has(ip));
+      this.state.progress = { done: hosts.length - alive.length, total: hosts.length };
+      // 3. TCP ports of the live addresses, many at once
+      const ports = Object.keys(TCP_PORTS).map(Number);
+      const open = new Map();
+      const jobs = []; for (const ip of alive) for (const p of ports) jobs.push([ip, p]);
+      let j = 0; const left = new Map(alive.map(ip => [ip, ports.length]));
+      const tcpWorker = async () => {
+        while (j < jobs.length) {
+          const [ip, p] = jobs[j++];
+          if (await tcpOpen(ip, p, t.tcp)) { if (!open.has(ip)) open.set(ip, []); open.get(ip).push(p); }
+          left.set(ip, left.get(ip) - 1); if (left.get(ip) === 0) this.state.progress.done++;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(opts.concurrency || 256, jobs.length || 1) }, tcpWorker));
+      // 4. what the web ports are (Niagara, oBIX, Haystack, a plain page)
+      const found = [];
+      const webQueue = [];
+      for (const ip of alive) {
+        const h = { ip, services: {} };
+        const o = (open.get(ip) || []).sort((a, b) => a - b);
+        if (o.length) h.services.tcp = o;
+        if (bac.has(ip)) h.services.bacnet = bac.get(ip);
+        if (snmp.has(ip)) h.services.snmp = { descr: snmp.get(ip) };
+        if (o.includes(502)) h.services.modbus = { port: 502 };
+        if (o.includes(1911) || o.includes(4911)) h.services.niagara = { fox: true };
+        if (o.some(p => p === 80 || p === 443 || p === 8080)) webQueue.push(h);
+        if (Object.keys(h.services).length) found.push(h);
+      }
+      let w = 0;
+      const webWorker = async () => { while (w < webQueue.length) { const h = webQueue[w++]; try { await this.peekWeb(h, t); } catch { /* left as an open port */ } } };
+      await Promise.all(Array.from({ length: Math.min(24, webQueue.length || 1) }, webWorker));
+      arp = arpTable();
       const seen = new Set(found.map(h => h.ip));
       for (const [ip, mac] of arp) if (hosts.includes(ip) && !seen.has(ip)) found.push({ ip, mac, services: {} });
       const now = Date.now();
       const rows = found.map(h => { const g = guess(h); return { ip: h.ip, mac: h.mac || arp.get(h.ip) || null, services: h.services, kind: g.kind, text: g.text, seen: now }; });
       rows.sort((a, b) => ipToInt(a.ip) - ipToInt(b.ip));
       this.store.replaceHosts(rows, now);
-      this.state.last_result = { hosts: rows.length, by_kind: rows.reduce((m, r) => { m[r.kind] = (m[r.kind] || 0) + 1; return m; }, {}), subnets: subnets.map(s => s.cidr), narrowed: subnets.some(s => s.narrowed) };
-      this.log('info', `network scan: ${rows.length} hosts (${Object.entries(this.state.last_result.by_kind).map(([k, n]) => `${n} ${k}`).join(', ')})`);
+      this.state.last_result = { hosts: rows.length, by_kind: rows.reduce((m, r) => { m[r.kind] = (m[r.kind] || 0) + 1; return m; }, {}), subnets: subnets.map(s => s.cidr), narrowed: subnets.some(s => s.narrowed), took_ms: now - t0 };
+      this.log('info', `network scan: ${rows.length} hosts in ${((now - t0) / 1000).toFixed(1)} s (${Object.entries(this.state.last_result.by_kind).map(([k, n]) => `${n} ${k}`).join(', ')})`);
       return this.state.last_result;
     } catch (e) {
       this.state.last_error = e.message;
@@ -210,6 +273,23 @@ class NetScan {
       throw e;
     } finally {
       this.state.running = false; this.state.last_end = Date.now(); this.state.progress = null;
+    }
+  }
+
+  // Looks at a host's web port: server header and title, then the oBIX and Haystack doors.
+  async peekWeb(h, t) {
+    const o = h.services.tcp || [];
+    for (const [port, tls] of [[80, false], [443, true], [8080, false]].filter(([p]) => o.includes(p))) {
+      const r = await httpPeek(h.ip, port, tls, '/', t.http);
+      if (!r) continue;
+      const server = String(r.headers.server || '');
+      const title = (/<title[^>]*>([^<]{0,120})/i.exec(r.body) || [])[1];
+      h.services.web = { port, tls, server, title: title ? title.trim() : '' };
+      if (/niagara/i.test(server) || /niagara/i.test(r.body) || o.includes(1911) || o.includes(4911)) h.services.niagara = { port, tls };
+      const [ob, hs] = await Promise.all([httpPeek(h.ip, port, tls, '/obix/', t.http), httpPeek(h.ip, port, tls, '/api/about', t.http)]);
+      if (ob && (ob.status === 200 && /obix/i.test(ob.body) || ob.status === 401 && /obix/i.test(String(ob.headers['www-authenticate'] || '') + ob.body))) h.services.obix = { port, tls, login: ob.status === 401 };
+      if (hs && (hs.status === 200 && /haystack|"vers"|ver:/i.test(hs.body) || hs.status === 401 && /scram|bearer|haystack/i.test(String(hs.headers['www-authenticate'] || '')))) h.services.haystack = { port, tls, login: hs.status === 401 };
+      break;
     }
   }
 }

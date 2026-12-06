@@ -5,7 +5,8 @@
 # arm64 images boot their root file system in a systemd-nspawn container on an arm64 host,
 # which runs the same systemd, services, helpers and firewall minus the board's kernel and
 # boot loader. Then tests/boot_drive.js sets the password, reads the System page,
-# turns SSH on and checks units, firewall, sudo and the updater from inside.
+# turns SSH on and checks units, firewall, sudo and the updater from inside. The x86 run ends
+# by installing the box onto a second, smaller drive and starting from that drive alone.
 set -euo pipefail
 IMG=${1:?image file (.img.xz or .img)}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -55,12 +56,14 @@ if [ "$ARCH" = amd64 ]; then
   cp "$VARS" "$WORK/vars.fd"
   ACCEL=tcg; [ -w /dev/kvm ] && ACCEL=kvm
   log "qemu x86-64 ($ACCEL), web on 127.0.0.1:$PORT_WEB, ssh on 127.0.0.1:$PORT_SSH"
+  # a second, empty drive, smaller than the "stick", for the install-to-drive test
+  rm -f "$WORK/disk2.img"; truncate -s 6G "$WORK/disk2.img"; export BOOT_INSTALL=/dev/vdb
   qemu-system-x86_64 -machine q35,accel=$ACCEL -cpu max -smp 2 -m 2048 \
     -drive if=pflash,format=raw,readonly=on,file="$CODE" -drive if=pflash,format=raw,file="$WORK/vars.fd" \
-    -drive file="$RAW",format=raw,if=virtio \
+    -drive file="$RAW",format=raw,if=virtio -drive file="$WORK/disk2.img",format=raw,if=virtio \
     -netdev user,id=n0,hostfwd=tcp:127.0.0.1:$PORT_WEB-:8770,hostfwd=tcp:127.0.0.1:$PORT_SSH-:22 -device virtio-net-pci,netdev=n0 \
     -display none -serial file:"$WORK/serial.log" -monitor none > "$WORK/qemu.log" 2>&1 &
-  PIDS+=($!)
+  QPID=$!; PIDS+=($QPID)
   MODE=qemu
 else
   command -v systemd-nspawn >/dev/null || { echo "needs systemd-container"; exit 1; }
@@ -111,4 +114,23 @@ log "setup page is up after $((SECONDS))s"
 # from inside the VM the host is 10.0.2.2 (QEMU user networking); the container's host is 10.77.0.1
 REL_HOST=10.0.2.2; [ "$MODE" = nspawn ] && REL_HOST=10.77.0.1
 BOOT_MODE=$MODE BOOT_URL="http://$BOOT_HOST:$PORT_WEB" BOOT_SSH_HOST=$BOOT_HOST BOOT_SSH_PORT=$PORT_SSH BOOT_REL="http://$REL_HOST:$PORT_REL" BOOT_SIG=$BOOT_SIG node --no-warnings "$HERE/boot_drive.js"
+if [ "$MODE" = qemu ]; then
+  # The box installed itself on the second drive. Take the "stick" away and start from that drive alone.
+  log "starting from the installed drive alone"
+  kill "$QPID" 2>/dev/null; for i in $(seq 1 20); do kill -0 "$QPID" 2>/dev/null || break; sleep 1; done
+  cp "$VARS" "$WORK/vars2.fd"
+  qemu-system-x86_64 -machine q35,accel=$ACCEL -cpu max -smp 2 -m 2048 \
+    -drive if=pflash,format=raw,readonly=on,file="$CODE" -drive if=pflash,format=raw,file="$WORK/vars2.fd" \
+    -drive file="$WORK/disk2.img",format=raw,if=virtio \
+    -netdev user,id=n0,hostfwd=tcp:127.0.0.1:$PORT_WEB-:8770,hostfwd=tcp:127.0.0.1:$PORT_SSH-:22 -device virtio-net-pci,netdev=n0 \
+    -display none -serial file:"$WORK/serial2.log" -monitor none > "$WORK/qemu2.log" 2>&1 &
+  PIDS+=($!)
+  t0=$SECONDS; end=$((SECONDS + 600))
+  until curl -fsS --max-time 3 "http://$BOOT_HOST:$PORT_WEB/api/session" >/dev/null 2>&1; do
+    [ $SECONDS -lt $end ] || { log "the installed drive did not bring up the setup page"; tail -n 80 "$WORK/serial2.log"; exit 1; }
+    sleep 3
+  done
+  log "installed drive: setup page is up after $((SECONDS - t0))s"
+  BOOT_PHASE=installed BOOT_MODE=$MODE BOOT_URL="http://$BOOT_HOST:$PORT_WEB" BOOT_SSH_HOST=$BOOT_HOST BOOT_SSH_PORT=$PORT_SSH node --no-warnings "$HERE/boot_drive.js"
+fi
 log "PASS"

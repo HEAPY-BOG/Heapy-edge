@@ -2,6 +2,13 @@
 
 Release notes start here.
 
+## 0.9.0
+6 December 2026. Speed. Pages and API answers are gzip-compressed with ETags and the page files are served from memory (the box page is 20 KB on the wire, was 73; a 400-device list 6 KB, was 131). Store queries that slowed as history grew are indexed or counted as they go: on a site with 400 devices, 24,000 points and 3 million readings the box status poll takes about 4 ms (was over 100) and every page call on box and cloud is under 15 ms. The network scan sweeps BACnet and SNMP from shared sockets and probes only addresses that answered, so a /24 takes about 2 s on the local network and 6 s routed. Discovery browses several devices at once, never two on the same trunk (`scan.browse_parallel`, default 6). The pages fetch in parallel, redraw only what changed, and the cloud page keeps recent answers so going back to a tab is immediate. `tests/perf_check.js` (`npm run test:perf`, in the selftest) holds the budgets.
+
+Installer. Install to drive copies only what is in use: partition table, boot partitions and files, onto a fresh file system that fills the target; the target may be smaller than the stick; progress shows on the page; settings and pairing are kept and the copy makes its own keys. The boot test installs onto a second, smaller drive and then starts from that drive alone. Images are trimmed before packing (smaller download, quicker flash), the box waits at most 10 s for an address at start-up (was 60 s with no cable) and Node keeps its compiled code between starts. Every arm64 image is now booted as a container on each build, not only the Raspberry Pi one. That found a fault on the Armbian boards: their own first-run job restarted SSH on top of the box's and left it dead; turning SSH on now waits for that job, checks that SSH answers and repairs it once if not.
+
+Docs. The security sheet is brought up to what is built (firewall, signed updates, accounts, SSH, cloud roles, outbound hosts).
+
 ## 0.8.1
 5 December 2026. Found by booting the image: the service unit's hardening stopped sudo, and files copied into the image kept the build user's ownership so sudo refused to run; both fixed and guarded (0.7.0 and the first 0.8.0 images carry the fault: use 0.8.1). Releases are signed: the public key is in the image (`image/release.pub`), boxes install a release only when its minisign signature verifies, and `tools/sign_release.sh` signs a published release from the machine that holds the key. The boot test proves it (an unsigned release refused, a signed one installed) and gates every release; the Raspberry Pi image boots as a container on an arm64 runner; arm64 images build on arm64 runners without emulation.
 

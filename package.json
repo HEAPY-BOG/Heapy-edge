@@ -1,6 +1,6 @@
 {
   "name": "heapy-edge",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "private": true,
   "description": "HEAPY Edge site box: finds BAS devices, reads their points and sends the readings to HEAPY Trend Tracker",
   "main": "core/main.js",
@@ -15,6 +15,7 @@
     "test:image": "node --no-warnings tests/image_check.js",
     "test:netscan": "node --no-warnings tests/netscan_check.js",
     "test:containers": "node --no-warnings tests/containers_check.js",
-    "test:proxy": "node --no-warnings tests/proxy_check.js"
+    "test:proxy": "node --no-warnings tests/proxy_check.js",
+    "test:perf": "node --no-warnings tests/perf_check.js"
   }
 }

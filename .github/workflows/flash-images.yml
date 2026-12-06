@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       boards: ${{ steps.pick.outputs.boards }}
+      arm: ${{ steps.pick.outputs.arm }}
       version: ${{ steps.pick.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +33,7 @@ jobs:
             boards=$(printf '%s' "$want" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length>0))')
           fi
           echo "boards=$boards" >> "$GITHUB_OUTPUT"
+          echo "arm=$(jq -c --argjson b "$boards" '[.boards[] | select(.arch=="arm64") | .id | select(. as $i | $b | index($i))]' image/boards.json)" >> "$GITHUB_OUTPUT"
           echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
   app:
     runs-on: ubuntu-latest
@@ -112,13 +114,17 @@ jobs:
       - name: Console log
         if: always()
         run: sudo sh -c 'for f in /tmp/heapy-edge-boot/*.log; do echo "--- $f"; tail -n 150 "$f"; done 2>/dev/null || true'
-  # The Raspberry Pi image's root file system booted as a container on an arm64 runner: the same
+  # Every arm64 image's root file system booted as a container on an arm64 runner: the same
   # systemd, services, helpers and firewall, minus the board's kernel and boot loader.
-  boot-rpi:
-    if: contains(needs.plan.outputs.boards, 'rpi')
+  boot-arm:
+    if: needs.plan.outputs.arm != '[]'
     runs-on: ubuntu-24.04-arm
     continue-on-error: true
     needs: [plan, image]
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJson(needs.plan.outputs.arm) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -130,10 +136,10 @@ jobs:
           sudo apt-get install -y -qq systemd-container sshpass xz-utils jq minisign iptables >/dev/null
       - uses: actions/download-artifact@v4
         with:
-          name: image-rpi
+          name: image-${{ matrix.board }}
           path: dist
-      - name: Boot the Raspberry Pi image as a container and drive it
-        run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=600 tests/boot_check.sh dist/heapy-edge-${{ needs.plan.outputs.version }}-rpi.img.xz
+      - name: Boot the ${{ matrix.board }} image as a container and drive it
+        run: sudo -E env "PATH=$PATH" BOOT_TIMEOUT_S=600 tests/boot_check.sh dist/heapy-edge-${{ needs.plan.outputs.version }}-${{ matrix.board }}.img.xz
       - name: Console log
         if: always()
         run: sudo sh -c 'for f in /tmp/heapy-edge-boot/*.log; do echo "--- $f"; tail -n 150 "$f"; done 2>/dev/null || true'

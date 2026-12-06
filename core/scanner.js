@@ -102,23 +102,34 @@ class Scanner {
         st.phase = 'browse';
         const stale = (s.scan.browse_every_h || 168) * 3600000;
         const toBrowse = seen.filter(d => browseAll || !d.browsed_at || Date.now() - d.browsed_at > stale);
-        let i = 0;
-        for (const d of toBrowse) {
-          st.progress = { done: i++, of: toBrowse.length, device: d.name };
-          try {
-            await this.browseDevice(host, d, res);
-            this.onChange(); // start reading this device's points without waiting for the whole scan
-            res.browsed++;
-          } catch (e) {
-            res.errors++;
-            this.store.setDeviceStatus(d.id, { last_error: `browse: ${e.message}` });
-            this.log('warn', `scan: could not list points on ${d.name} (${e.code || e.message})`);
+        // Several devices are listed at once, but never two on the same trunk or gateway (its lane):
+        // each device and each trunk sees exactly the traffic it would in a one-by-one scan.
+        const { laneOf } = require('./scheduler');
+        const queue = toBrowse.slice(); const busy = new Set(); let done = 0;
+        const next = () => { const k = queue.findIndex(d => !busy.has(laneOf(d))); return k < 0 ? null : queue.splice(k, 1)[0]; };
+        const worker = async () => {
+          for (;;) {
+            const d = next();
+            if (!d) { if (!queue.length) return; await new Promise(r => setTimeout(r, 50)); continue; }
+            const lane = laneOf(d); busy.add(lane);
+            st.progress = { done, of: toBrowse.length, device: d.name };
+            try {
+              await this.browseDevice(host, d, res);
+              this.onChange(); // start reading this device's points without waiting for the whole scan
+              res.browsed++;
+            } catch (e) {
+              res.errors++;
+              this.store.setDeviceStatus(d.id, { last_error: `browse: ${e.message}` });
+              this.log('warn', `scan: could not list points on ${d.name} (${e.code || e.message})`);
+            } finally { busy.delete(lane); done++; }
           }
-        }
+        };
+        await Promise.all(Array.from({ length: Math.max(1, Math.min(s.scan.browse_parallel || 6, toBrowse.length)) }, worker));
       }
       st.last_result = res;
       this.store.setMeta('scan_last_end', Date.now());
-      this.log('info', `scan done: ${res.devices} devices, ${res.browsed} listed, ${res.points_new} new points, ${res.points_missing} gone`);
+      res.took_s = Math.round((Date.now() - st.last_start) / 100) / 10;
+      this.log('info', `scan done in ${res.took_s} s: ${res.devices} devices, ${res.browsed} listed, ${res.points_new} new points, ${res.points_missing} gone`);
       return res;
     } catch (e) {
       st.last_error = e.message;

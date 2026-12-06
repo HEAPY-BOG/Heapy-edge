@@ -9,12 +9,25 @@
   const num = n => (n ?? '—').toLocaleString ? Number(n).toLocaleString() : '—';
   const val = v => v === null || v === undefined ? '—' : (typeof v === 'number' && !Number.isInteger(v) ? +v.toFixed(3) : v);
   let me = null;
-  async function api(p, body, method) {
+  // GET answers are kept for a few seconds and shared while in flight, so moving between a box's
+  // tabs or going back a page shows at once; any change (a POST) empties the cache.
+  const cache = new Map();
+  const FRESH_MS = 8000;
+  async function call(p, body, method) {
     const r = await fetch('/api/edge/' + p, body === undefined ? {} : { method: method || 'POST', headers: { 'content-type': 'application/json', 'x-heapy-atlas': '1' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || `Server said ${r.status}`);
     return j;
   }
+  function api(p, body, method) {
+    if (body !== undefined) { cache.clear(); return call(p, body, method); }
+    const hit = cache.get(p);
+    if (hit && Date.now() - hit.t < FRESH_MS) return hit.v;
+    const v = call(p); cache.set(p, { t: Date.now(), v });
+    v.catch(() => cache.delete(p));
+    return v;
+  }
+  const warm = p => { api(p).catch(() => {}); };
   const main = $('#main');
   const canEdit = () => me && ['editor', 'admin'].includes(me.role);
   const page = (eyebrow, a, b, ctx, body) => `<div class="hp-pagehead"><div class="hp-eyebrow">${esc(eyebrow)}</div><h2 class="hp-title"><span>${esc(a)}</span><span>${esc(b)}</span></h2><div class="hp-pagehead__rule"><div class="hp-slashes"></div><div class="hp-ctx">${esc(ctx)}</div></div></div>${body}`;
@@ -36,7 +49,7 @@
   async function route() {
     const h = location.hash.replace(/^#\/?/, '');
     const seg = h.split('/');
-    await rail();
+    rail();   // the side list fills in beside the page, it does not hold the page up
     try {
       if (!h) return overview();
       if (seg[0] === 'site') return site(Number(seg[1]));
@@ -96,6 +109,10 @@
 
   // ---- box ----
   async function box(id, tab, arg) {
+    // ask for what the tab needs while the box itself is on its way
+    if (tab === 'devices' || tab === 'points') warm(`boxes/${id}/devices`);
+    if (tab === 'points' && arg) warm(`boxes/${id}/points?device=${encodeURIComponent(decodeURIComponent(arg))}`);
+    if (tab === 'commands') warm(`boxes/${id}/commands`);
     const b = await api(`boxes/${id}`);
     const h = b.health || {};
     const tabs = ['devices', 'points', 'network', 'settings', 'commands', 'log'];
@@ -204,7 +221,7 @@
         <div class="hp-table-wrap"><table class="hp-table"><thead><tr><th>Address</th><th>MAC</th><th>What it looks like</th><th>Answers</th><th>Seen</th></tr></thead><tbody>
         ${n.hosts.map(h => `<tr><td class="mono">${esc(h.ip)}</td><td class="mono">${esc(h.mac || '')}</td><td>${esc(h.text)}</td><td class="mono">${esc(Object.keys(h.services || {}).join(' '))}</td><td>${ago(h.seen)}</td></tr>`).join('') || '<tr><td colspan="5" class="hp-empty">Nothing yet.</td></tr>'}
         </tbody></table></div></section>`;
-      $('#netscan-now')?.addEventListener('click', async () => { await api(`boxes/${id}/commands`, { cmd: 'netscan' }); alert('Requested. The box scans at its next check-in and sends the list a few minutes later.'); });
+      $('#netscan-now')?.addEventListener('click', async () => { await api(`boxes/${id}/commands`, { cmd: 'netscan' }); alert('Requested. The box scans at its next check-in (the scan itself takes seconds) and sends the list with the check-in after that.'); });
     }
     if (tab === 'log') {
       el.innerHTML = `<section class="hp-card"><header class="hp-card__head">Box log <span class="r">${canEdit() ? '<button class="hp-btn hp-btn--sm" id="fetch-log">Fetch the latest</button>' : ''}</span></header>

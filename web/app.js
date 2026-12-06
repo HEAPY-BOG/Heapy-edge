@@ -70,18 +70,21 @@
     timer = setInterval(() => { if (['status', 'devices', 'log', 'network'].includes(tab)) refresh(); }, 5000);
   }
 
+  // The status and the tab's own data are asked for together, and a table is rebuilt only when
+  // what it shows has changed, so the 5-second refresh costs nothing when the site is quiet.
+  const drawn = {};
+  const changed = (k, data) => { const j = JSON.stringify(data); if (drawn[k] === j) return false; drawn[k] = j; return true; };
   async function refresh() {
     try {
-      const st = await api('status');
-      renderMeta(st);
-      if (tab === 'status') renderStatus(st);
-      if (tab === 'devices') await renderDevices();
-      if (tab === 'points') await renderPoints();
-      if (tab === 'connect') renderConnect(st);
-      if (tab === 'network') await renderNetwork(st);
-      if (tab === 'settings' && !settingsShown) { settingsShown = true; await renderSettings(); await renderConn(); await renderAssist(); }
-      if (tab === 'system' && !settingsShown) { settingsShown = true; await renderSystem(); }
-      if (tab === 'log') await renderLog();
+      const stP = api('status');
+      const jobs = [stP.then(st => { renderMeta(st); if (tab === 'status') renderStatus(st); if (tab === 'connect') renderConnect(st); })];
+      if (tab === 'devices') jobs.push(renderDevices());
+      if (tab === 'points') jobs.push(renderPoints());
+      if (tab === 'network') jobs.push(renderNetwork());
+      if (tab === 'settings' && !settingsShown) { settingsShown = true; jobs.push(renderSettings().then(renderConn).then(renderAssist)); }
+      if (tab === 'system' && !settingsShown) { settingsShown = true; jobs.push(renderSystem()); }
+      if (tab === 'log') jobs.push(renderLog());
+      await Promise.all(jobs);
     } catch (e) { if (e.message !== 'signed out') console.error(e); }
   }
 
@@ -143,13 +146,17 @@
   let devices = [];
   async function renderDevices() {
     devices = await api('devices');
+    drawDevices();
+  }
+  function drawDevices() {
     const f = $('#dev-filter').value.toLowerCase();
+    if (!changed('devices', [devices, f])) return;
     $('#dev-rows').innerHTML = devices.filter(d => !f || `${d.name} ${d.key} ${d.vendor} ${d.model} ${d.route}`.toLowerCase().includes(f)).map(d => `<tr>
       <td><span class="dot ${d.points ? esc(d.status) : ''}"></span>${d.points ? esc(d.status) : 'no points'}</td><td>${esc(d.label || d.name)}${d.label ? ` <span class="hp-muted small">(${esc(d.name)})</span>` : ''}</td><td class="mono">${esc(d.key)}</td><td class="mono">${esc(d.route)}</td>
       <td>${esc([d.vendor, d.model].filter(Boolean).join(' · '))}</td><td class="num">${d.points}</td><td class="num">${d.selected || 0}</td><td>${esc(d.last_error || '')}</td></tr>`).join('') ||
       '<tr><td colspan="8" class="hp-empty">No devices yet. Check the BAS port address in Settings, then Scan now.</td></tr>';
   }
-  $('#dev-filter').addEventListener('input', renderDevices);
+  $('#dev-filter').addEventListener('input', drawDevices);   // filtering is local: no request per keystroke
 
   let points = [];
   async function renderPoints() {
@@ -268,6 +275,7 @@
   const ADD = { modbus: 'modbus', snmp: 'snmp', haystack: 'haystack', obix: 'obix' };
   async function renderNetwork(st) {
     const n = await api('netscan');
+    if (!changed('netscan', n)) return;
     const s = n.state;
     $('#ns-state').textContent = s.running ? `Scanning ${s.subnets.join(', ')}: ${s.progress ? `${s.progress.done} of ${s.progress.total} addresses` : 'starting'}…`
       : s.last_end ? `Last scan ${ago(s.last_end)}${s.last_result ? `: ${s.last_result.hosts} hosts in ${s.last_result.subnets.join(', ')}${s.last_result.narrowed ? ' (a large subnet was narrowed to /20 around the box)' : ''}` : ''}${s.last_error ? ` · problem: ${s.last_error}` : ''}`
@@ -374,7 +382,8 @@
     $('#install-card').hidden = !i.boot_removable && !inst.phase;
     if (!$('#install-card').hidden) {
       $('#inst-state').textContent = inst.phase ? `${inst.phase}: ${inst.message || ''}` : '';
-      if (!inst.phase || inst.result) {
+      if (inst.phase && inst.phase !== 'done') setTimeout(() => { settingsShown = false; refresh(); }, 3000);   // follow the copy
+      if (!inst.phase || inst.phase === 'done') {
         try {
           const d = await api('system', { action: 'disks' });
           $('#inst-disk').innerHTML = (d.disks || []).filter(x => !x.boot).map(x => `<option value="${esc(x.dev)}">${esc(x.dev)} · ${gb(x.size)} · ${esc(x.model || x.tran || 'drive')}${x.removable ? ' (removable)' : ''}</option>`).join('') || '<option value="">(no other drive found)</option>';
@@ -418,13 +427,14 @@
     const target = $('#inst-disk').value;
     if (!target) return;
     if (!confirm(`Erase ${target} and install HEAPY Edge on it? This cannot be undone.`)) return;
-    try { await api('system', { action: 'install', target }); $('#inst-state').textContent = 'Copying… this takes a few minutes.'; setTimeout(() => { settingsShown = false; refresh(); }, 15000); } catch (err) { $('#inst-err').textContent = err.message; }
+    try { await api('system', { action: 'install', target }); $('#inst-state').textContent = 'Copying…'; setTimeout(() => { settingsShown = false; refresh(); }, 2500); } catch (err) { $('#inst-err').textContent = err.message; }
   });
   $('#sys-restart').addEventListener('click', async () => { if (confirm('Restart HEAPY Edge? Readings pause for a few seconds.')) { await api('system', { action: 'restart' }); } });
   $('#sys-reboot').addEventListener('click', async () => { if (confirm('Reboot the box? It is back in about a minute.')) { await api('system', { action: 'reboot' }); } });
 
   async function renderLog() {
     const rows = await api('log');
+    if (!changed('log', rows.length ? [rows.length, rows[rows.length - 1].t] : 0)) return;
     $('#log').innerHTML = rows.slice().reverse().map(r => `<span class="${esc(r.level)}">${new Date(r.t).toLocaleString()}  ${esc(r.msg)}</span>`).join('\n');
   }
 

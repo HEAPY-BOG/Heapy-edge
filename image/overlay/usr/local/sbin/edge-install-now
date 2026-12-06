@@ -2,27 +2,104 @@
 # Copies the running HEAPY Edge system from the drive it boots from onto another drive
 # (a USB stick onto a mini-PC's internal SSD). Started by "edge-sys install"; progress in
 # /var/lib/heapy-edge/install.json. Arguments: <boot disk> <target disk>.
+#
+# Only what is in use is copied: the partition table (the root partition is stretched to fill
+# the target), the boot loader gap and the small boot partitions block for block, and the root
+# file system file by file onto a fresh ext4 with the same identifier. A 64 GB stick holding
+# 2 GB installs in the time 2 GB takes. A root that is not ext4 falls back to a whole-drive copy.
 set -u
 BOOT=${1:?boot disk}; TARGET=${2:?target disk}
-STATE=/var/lib/heapy-edge/install.json
-state() { printf '{"phase":"%s","result":"%s","target":"%s","message":"%s","at":"%s"}\n' "$1" "$2" "$TARGET" "$3" "$(date -u +%FT%TZ)" > "$STATE"; chown edge:edge "$STATE" 2>/dev/null || true; }
-state copying working "copying to $TARGET"
+DATA=/var/lib/heapy-edge
+STATE=$DATA/install.json
+T0=$(date +%s)
+# every step goes to the journal (journalctl -t heapy-edge-install), so a failed install can be read afterwards
+exec 2> >(logger -t heapy-edge-install) >&2; set -x
+state() { printf '{"phase":"%s","result":"%s","target":"%s","message":"%s","at":"%s"}\n' "$1" "$2" "$TARGET" "$3" "$(date -u +%FT%TZ)" > "$STATE.tmp" && mv -f "$STATE.tmp" "$STATE"; chown edge:edge "$STATE" 2>/dev/null || true; }
+M=$(mktemp -d); WATCH=
+cleanup() { [ -n "$WATCH" ] && kill "$WATCH" 2>/dev/null; umount "$M" 2>/dev/null; rmdir "$M" 2>/dev/null; }
+trap cleanup EXIT
+fail() { state done fail "$1"; logger -t heapy-edge "install to $TARGET failed: $1"; exit 1; }
+reread() { blockdev --rereadpt "$TARGET" 2>/dev/null || partx -u "$TARGET" 2>/dev/null || true; udevadm settle 2>/dev/null || sleep 2; }
+part() { lsblk -n -r -o PATH,PARTN "$1" 2>/dev/null | awk -v n="$2" '$2==n{print $1}' | head -1; }
+# the copy must come up as its own box: fresh keys and name on its first boot, settings kept
+own_box() { rm -f "$1/var/lib/heapy-edge/.firstboot-done" "$1/etc/ssh/ssh_host_"* "$1/var/lib/heapy-edge/install.json" "$1/var/lib/heapy-edge/install.json.tmp"; }
+
+whole_drive() {
+  state copying working "copying the whole drive to $TARGET"
+  dd if="$BOOT" of="$TARGET" bs=4M conv=fsync status=none || fail "copy to $TARGET failed"
+  reread
+  sgdisk -e "$TARGET" >/dev/null 2>&1 || true
+  growpart "$TARGET" "$ROOTN" >/dev/null 2>&1 || true
+  reread
+  local r; r=$(part "$TARGET" "$ROOTN"); [ -n "$r" ] || fail "no root partition on $TARGET after the copy"
+  e2fsck -fy "$r" >/dev/null 2>&1 || true
+  resize2fs "$r" >/dev/null 2>&1 || true
+  mount "$r" "$M" 2>/dev/null && { own_box "$M"; umount "$M"; }
+}
+
+ROOTSRC=$(findmnt -n -o SOURCE /)
+ROOTN=$(lsblk -n -r -o PARTN "$ROOTSRC" | head -1)
+FSTYPE=$(findmnt -n -o FSTYPE /)
+[ -n "$ROOTN" ] || fail "could not tell which partition the box runs from"
 sync
-if ! dd if="$BOOT" of="$TARGET" bs=4M conv=fsync status=none; then state done fail "copy to $TARGET failed"; exit 1; fi
-partprobe "$TARGET" 2>/dev/null || true; sleep 2
-state growing working "growing the file system on $TARGET"
-sgdisk -e "$TARGET" >/dev/null 2>&1 || true
-growpart "$TARGET" 1 >/dev/null 2>&1 || true
-partprobe "$TARGET" 2>/dev/null || true; sleep 1
-root=$(lsblk -n -o PATH,PARTN "$TARGET" 2>/dev/null | awk '$2==1{print $1}' | head -1)
-[ -n "$root" ] || root=$(lsblk -n -o PATH "$TARGET" | tail -1)
-e2fsck -fy "$root" >/dev/null 2>&1 || true
-resize2fs "$root" >/dev/null 2>&1 || true
-# the copy must come up as its own box: fresh keys and name on its first boot
-m=$(mktemp -d)
-if mount "$root" "$m" 2>/dev/null; then
-  rm -f "$m/var/lib/heapy-edge/.firstboot-done" "$m/etc/ssh/ssh_host_"* "$m/var/lib/heapy-edge/install.json"
-  umount "$m"
+
+DUMP=$(sfdisk -d "$BOOT" 2>/dev/null) || DUMP=
+LASTN=$(printf '%s\n' "$DUMP" | awk -F'[ :=,]+' '/start=/ { for (i=1;i<=NF;i++) if ($i=="start") s=$(i+1)+0; if (s>=max) { max=s; n=$1 } } END { sub(/.*[^0-9]/,"",n); print n }')
+SS_B=$(blockdev --getss "$BOOT"); SS_T=$(blockdev --getss "$TARGET")
+if [ "$FSTYPE" != ext4 ] || [ -z "$DUMP" ] || [ "$LASTN" != "$ROOTN" ] || [ "$SS_B" != "$SS_T" ] || ! command -v mkfs.ext4 >/dev/null; then
+  whole_drive
+else
+  USED_KB=$(df -k --output=used / | tail -1 | tr -d ' ')
+  state copying working "preparing $TARGET"
+  # boot loader gap (MBR boot code, U-Boot on Rockchip boards) up to the first partition, 16 MiB at most
+  FIRST=$(printf '%s\n' "$DUMP" | awk -F'[ :=,]+' '/start=/ { for (i=1;i<=NF;i++) if ($i=="start") { s=$(i+1)+0; if (min==""||s<min) min=s } } END { print min+0 }')
+  GAP=$FIRST; MAXGAP=$((16*1024*1024/SS_B)); [ "$GAP" -gt "$MAXGAP" ] && GAP=$MAXGAP
+  wipefs -a "$TARGET" >/dev/null 2>&1 || true
+  [ "$GAP" -gt 0 ] && dd if="$BOOT" of="$TARGET" bs="$SS_B" count="$GAP" conv=fsync status=none
+  state copying working "partitioning"
+  # same table, same identifiers; the root partition (the last one on the drive) takes the rest
+  printf '%s\n' "$DUMP" | awk -v n="$ROOTN" '
+    /^last-lba:/ || /^device:/ { next }
+    /start=/ { name=$1; num=name; sub(/.*[^0-9]/,"",num); if (num==n) sub(/size= *[0-9]+, */,"") }
+    { print }' | sfdisk --force --wipe always "$TARGET" >/dev/null 2>&1 || fail "could not write the partition table on $TARGET"
+  reread
+  state copying working "copying the boot partitions"
+  # the small partitions (EFI, BIOS boot, Pi firmware) block for block
+  for n in $(lsblk -n -r -o PARTN "$BOOT" | grep -E '^[0-9]+$'); do
+    [ "$n" = "$ROOTN" ] && continue
+    s=$(part "$BOOT" "$n"); t=$(part "$TARGET" "$n")
+    [ -n "$s" ] && [ -n "$t" ] || fail "partition $n is missing on $TARGET"
+    dd if="$s" of="$t" bs=4M conv=fsync status=none || fail "copy of partition $n failed"
+  done
+  state copying working "making the file system"
+  ROOTT=$(part "$TARGET" "$ROOTN"); [ -n "$ROOTT" ] || fail "no root partition on $TARGET"
+  UUID=$(blkid -s UUID -o value "$ROOTSRC"); LABEL=$(blkid -s LABEL -o value "$ROOTSRC")
+  # features the boot loaders on every board read; lazy init off so nothing is left to do after
+  mkfs.ext4 -q -F -O '^orphan_file,^metadata_csum_seed' -E lazy_itable_init=0,lazy_journal_init=0,nodiscard \
+    ${UUID:+-U "$UUID"} ${LABEL:+-L "$LABEL"} "$ROOTT" >/dev/null 2>&1 \
+    || mkfs.ext4 -q -F ${UUID:+-U "$UUID"} ${LABEL:+-L "$LABEL"} "$ROOTT" >/dev/null 2>&1 || fail "could not make a file system on $TARGET"
+  mount -o noatime "$ROOTT" "$M" || fail "could not mount $ROOTT"
+  ( while sleep 3; do
+      done_kb=$(df -k --output=used "$M" 2>/dev/null | tail -1 | tr -d ' ')
+      [ -n "$done_kb" ] && state copying working "copying: $((done_kb/1024)) of $((USED_KB/1024)) MB"
+    done ) & WATCH=$!
+  cp -ax /. "$M"/ 2>/dev/null; rc=$?
+  kill "$WATCH" 2>/dev/null; WATCH=
+  [ -x "$M/usr/local/bin/node" ] && [ -d "$M/opt/heapy-edge/current" ] && [ -f "$M/etc/fstab" ] || fail "copy to $TARGET failed (code $rc)"
+  # the database is in use while it is copied: replace the copy with a consistent snapshot
+  for db in "$DATA"/*.db; do
+    [ -f "$db" ] || continue
+    b=$(basename "$db")
+    if /usr/local/bin/node --no-warnings -e 'const {DatabaseSync,backup}=require("node:sqlite");const d=new DatabaseSync(process.argv[1],{readOnly:true});backup(d,process.argv[2]).then(()=>{d.close()},e=>{console.error(e);process.exit(1)})' "$db" "$M$DATA/$b.new" 2>/dev/null; then
+      mv -f "$M$DATA/$b.new" "$M$DATA/$b"; rm -f "$M$DATA/$b-wal" "$M$DATA/$b-shm"
+      chown --reference="$db" "$M$DATA/$b"; chmod --reference="$db" "$M$DATA/$b"
+    else rm -f "$M$DATA/$b.new"; fi
+  done
+  own_box "$M"
+  state copying working "finishing"
+  sync; umount "$M" || fail "could not finish writing $TARGET"
+  e2fsck -fy "$ROOTT" >/dev/null 2>&1; [ $? -le 1 ] || fail "the file system on $TARGET did not check clean"
 fi
-rmdir "$m" 2>/dev/null || true
-state done ok "installed on $TARGET; remove the USB stick and reboot"
+sync
+logger -t heapy-edge "installed on $TARGET in $(( $(date +%s) - T0 )) s"
+state done ok "installed on $TARGET in $(( $(date +%s) - T0 )) s; shut down, remove the USB stick and start again"

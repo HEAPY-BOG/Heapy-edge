@@ -44,6 +44,7 @@ class CloudStore {
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;');
     for (const s of SCHEMA) this.db.exec(s);
     this.q = {};
+    this.sampleTotal();   // read (or count once, on a store from before the running total) before any intake adds to it
   }
   prep(sql) { return this.q[sql] || (this.q[sql] = this.db.prepare(sql)); }
   tx(fn) { this.db.exec('BEGIN'); try { const r = fn(); this.db.exec('COMMIT'); return r; } catch (e) { try { this.db.exec('ROLLBACK'); } catch { /* */ } throw e; } }
@@ -145,20 +146,27 @@ class CloudStore {
           ON CONFLICT(box_id,key) DO UPDATE SET device_key=excluded.device_key,name=excluded.name,label=coalesce(excluded.label,points.label),description=excluded.description,units=excluded.units,kind=excluded.kind,states=excluded.states,selected=excluded.selected,interval_s=excluded.interval_s,missing=excluded.missing,notes=coalesce(excluded.notes,points.notes),updated=excluded.updated`)
           .run(box.id, p.key, p.device || null, p.name || null, p.label || null, p.description || '', p.units || null, p.kind || null, j(p.states || null), p.selected ? 1 : 0, p.interval_s || 900, p.missing ? 1 : 0, p.notes || null, now);
       }
-      const ids = new Map(this.prep('SELECT id,key FROM points WHERE box_id=?').all(box.id).map(r => [r.key, r.id]));
+      this._ids = this._ids || new Map();
+      if ((batch.points || []).length || !this._ids.has(box.id)) this._ids.set(box.id, new Map(this.prep('SELECT id,key FROM points WHERE box_id=?').all(box.id).map(r => [r.key, r.id])));
+      const ids = this._ids.get(box.id);
       const ins = this.prep('INSERT OR IGNORE INTO samples(p,t,v) VALUES(?,?,?)');
       const last = new Map();
       let stored = 0, unknown = 0;
+      // rows really added: an ignored repeat leaves the statement's own change count at its last value, so ask the connection
+      const tc = this.prep('SELECT total_changes() n');
+      const before = tc.get().n;
       for (const s of batch.samples || []) {
         const id = ids.get(s[0]);
         if (!id) { unknown++; continue; }
-        stored += Number(ins.run(id, s[1], s[2]).changes);
+        ins.run(id, s[1], s[2]);
         const l = last.get(id); if (!l || s[1] > l.t) last.set(id, { t: s[1], v: s[2] });
       }
+      stored = Number(tc.get().n) - Number(before);
       const upd = this.prep('UPDATE points SET last_t=?,last_v=? WHERE id=? AND (last_t IS NULL OR last_t<?)');
       for (const [id, l] of last) upd.run(l.t, l.v, id, l.t);
       this.prep('INSERT INTO batches(batch_id,box_id,seq,stored,received) VALUES(?,?,?,?,?)').run(batch.batch_id, box.id, batch.seq || 0, stored, now);
       this.prep('UPDATE boxes SET last_ingest=? WHERE id=?').run(now, box.id);
+      this.addSampleTotal(stored);
       return { stored, unknown, duplicate: false };
     });
   }
@@ -179,11 +187,17 @@ class CloudStore {
     const args = siteId ? [siteId, like, like, like, like, limit] : [like, like, like, like, limit];
     return this.prep(sql).all(...args).map(p => ({ ...p, states: pj(p.states, null) }));
   }
+  // Readings stored, kept as a running total: counting billions of rows for the fleet page is not an option.
+  sampleTotal() {
+    if (this._samples === undefined) { const m = this.getMeta('samples_total', null); this._samples = m === null ? this.prep('SELECT count(*) n FROM samples').get().n : m; }
+    return this._samples;
+  }
+  addSampleTotal(n) { if (!n) return; this._samples = this.sampleTotal() + n; this.setMeta('samples_total', this._samples); }
   totals() {
     return { sites: this.prep('SELECT count(*) n FROM sites WHERE archived=0').get().n, boxes: this.prep('SELECT count(*) n FROM boxes WHERE retired=0').get().n,
       online: this.prep('SELECT count(*) n FROM boxes WHERE retired=0 AND last_checkin>?').get(Date.now() - 15 * 60000).n,
       points: this.prep('SELECT count(*) n FROM points WHERE missing=0').get().n, trended: this.prep('SELECT count(*) n FROM points WHERE missing=0 AND selected=1').get().n,
-      samples: this.prep('SELECT count(*) n FROM samples').get().n };
+      samples: this.sampleTotal() };
   }
 
   // ---- settings pushed to a box (applied at its next check-in) ----
@@ -270,7 +284,7 @@ class CloudStore {
     return rows.map(r => ({ ...r, detail: pj(r.detail, null) }));
   }
   // readings older than keep_days go; metadata stays
-  prune(keepDays) { return Number(this.prep('DELETE FROM samples WHERE t<?').run(Date.now() - keepDays * 86400000).changes); }
+  prune(keepDays) { const n = Number(this.prep('DELETE FROM samples WHERE t<?').run(Date.now() - keepDays * 86400000).changes); this.addSampleTotal(-n); return n; }
   sizeMb() { let s = 0; for (const f of [this.file, this.file + '-wal']) { try { s += fs.statSync(f).size; } catch { /* */ } } return s / 1048576; }
 }
 

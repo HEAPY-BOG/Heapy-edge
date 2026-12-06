@@ -16,7 +16,7 @@ apt-get update -q
 # the overlay already holds /etc/nftables.conf: keep it when the package wants to write its own
 apt-get install -y -q --no-install-recommends -o Dpkg::Options::=--force-confold \
   ca-certificates curl xz-utils jq sudo iproute2 nftables avahi-daemon network-manager \
-  python3 python3-venv python3-pip minisign build-essential git cloud-guest-utils openssh-server gdisk
+  python3 python3-venv python3-pip minisign build-essential git cloud-guest-utils openssh-server gdisk fdisk e2fsprogs util-linux
 # Not wanted on a box: Wi-Fi supplicant and Bluetooth stay installed but off.
 systemctl disable wpa_supplicant.service bluetooth.service hciuart.service 2>/dev/null || true
 
@@ -64,6 +64,9 @@ visudo -cf /etc/sudoers.d/heapy-edge >/dev/null
 # SSH (off until turned on from the setup page): password sign-in for the one admin account only
 mkdir -p /etc/ssh/sshd_config.d
 printf 'PasswordAuthentication yes\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers edgeadmin\n' > /etc/ssh/sshd_config.d/00-heapy-edge.conf
+# a restart always replaces the listener and never leaves sessions without their runtime directory
+mkdir -p /etc/systemd/system/ssh.service.d
+printf '[Service]\nKillMode=control-group\nRuntimeDirectoryPreserve=yes\n' > /etc/systemd/system/ssh.service.d/10-heapy-edge.conf
 grep -q '^Include /etc/ssh/sshd_config.d' /etc/ssh/sshd_config 2>/dev/null || sed -i '1i Include /etc/ssh/sshd_config.d/*.conf' /etc/ssh/sshd_config
 # The stock first-run wizards are not wanted: the HEAPY setup page does that job.
 case "$FAMILY" in
@@ -115,6 +118,14 @@ systemctl disable systemd-networkd.service systemd-networkd-wait-online.service 
 log "services"
 echo "$VERSION" > /etc/heapy-edge/version
 systemctl enable heapy-edge.service heapy-edge-firstboot.service >/dev/null
+# Quick start: wait at most 10 s for an address (the default is 60 s with no cable in), stop
+# units within 15 s on a reboot, keep Node's compiled code between starts, and leave out
+# timers a box does not need.
+mkdir -p /etc/systemd/system/NetworkManager-wait-online.service.d /etc/systemd/system.conf.d /etc/systemd/system/heapy-edge.service.d
+printf '[Service]\nEnvironment=NM_ONLINE_TIMEOUT=10\n' > /etc/systemd/system/NetworkManager-wait-online.service.d/10-heapy-edge.conf
+printf '[Manager]\nDefaultTimeoutStopSec=15s\n' > /etc/systemd/system.conf.d/10-heapy-edge.conf
+printf '[Service]\nEnvironment=NODE_COMPILE_CACHE=/var/lib/heapy-edge/.node-cache\n' > /etc/systemd/system/heapy-edge.service.d/10-speed.conf
+systemctl disable man-db.timer e2scrub_all.timer ModemManager.service 2>/dev/null || true
 # Journal on disk so the log survives a reboot; keep it small on an SD card.
 mkdir -p /var/log/journal /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=persistent\nSystemMaxUse=64M\n' > /etc/systemd/journald.conf.d/heapy-edge.conf

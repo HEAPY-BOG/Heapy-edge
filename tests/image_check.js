@@ -70,6 +70,14 @@ async function run(check) {
     const build = fs.readFileSync(path.join(IMG, 'build.sh'), 'utf8'), cust = fs.readFileSync(path.join(IMG, 'customise.sh'), 'utf8');
     assert(/cp -a --no-preserve=ownership "\$HERE\/overlay\/\."/.test(build) && /chown 0:0 \/etc\/sudoers\.d/.test(cust) && /visudo -cf/.test(cust));
     assert(/sshd_config\.d\/00-heapy-edge\.conf/.test(cust) && /AllowUsers edgeadmin/.test(cust));
+    // install to drive copies only what is in use (partition table, small partitions, files), with the whole-drive copy as the fallback
+    const inst = fs.readFileSync(path.join(IMG, 'overlay/usr/local/sbin/edge-install-now'), 'utf8');
+    assert(/sfdisk -d "\$BOOT"/.test(inst) && /cp -ax \/\. "\$M"/.test(inst) && /mkfs\.ext4/.test(inst) && /-U "\$UUID"/.test(inst) && /whole_drive\(\)/.test(inst), 'installer copies by file');
+    assert(/own_box/.test(inst) && /\.firstboot-done/.test(inst) && /ssh_host_/.test(inst), 'the installed copy gets fresh keys');
+    assert(/\bfdisk\b/.test(cust) && /NM_ONLINE_TIMEOUT=10/.test(cust) && /fstrim/.test(build), 'quick first boot and a trimmed image');
+    // found by the boot test on Armbian: its first-run job restarted SSH on top of ours and left a listener with no runtime directory
+    const sysh = fs.readFileSync(path.join(IMG, 'overlay/usr/local/sbin/edge-sys'), 'utf8');
+    assert(/armbian-firstrun\.service/.test(sysh) && /ssh_ok/.test(sysh) && /KillMode=control-group/.test(cust) && /RuntimeDirectoryPreserve=yes/.test(cust), 'SSH start is checked and survives a restart');
     // the release public key ships in the image and the updater enforces it when present
     const pub = fs.readFileSync(path.join(IMG, 'release.pub'), 'utf8'); assert(/^untrusted comment: minisign public key [0-9A-F]{16}\nRW[A-Za-z0-9+/]{54}\n$/.test(pub), 'release.pub is a minisign public key');
     const upd = fs.readFileSync(path.join(IMG, 'overlay/usr/local/sbin/edge-update'), 'utf8'); assert(/minisign -Vq -p "\$PUB"/.test(upd) && /release\.pub/.test(build));

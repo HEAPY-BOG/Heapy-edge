@@ -10,6 +10,8 @@ const SSH_HOST = process.env.BOOT_SSH_HOST || '127.0.0.1';
 const MODE = process.env.BOOT_MODE || 'qemu';
 const REL = process.env.BOOT_REL || '';
 const SIG = process.env.BOOT_SIG === '1';
+const PHASE = process.env.BOOT_PHASE || 'first';        // 'installed': the box started from the drive it installed itself on
+const INSTALL = process.env.BOOT_INSTALL || '';         // a second, empty drive to install to (qemu)
 const PW = 'boot-check-password-1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let cookie = '';
@@ -26,7 +28,30 @@ const sudo = cmd => ssh(`echo '${PW}' | sudo -S -p '' ${cmd} 2>&1`);
 let failed = 0;
 async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`); } catch (e) { failed++; console.log(`  FAIL ${name}: ${e.message}`); } }
 
+async function installed() {
+  await check('installed drive: the box starts from it alone, keeps its password and settings, and the file system fills the drive', async () => {
+    const s = await api('session'); assert.strictEqual(s.body.needs_password, false, 'password kept');
+    const l = await api('login', { password: PW }); assert.strictEqual(l.status, 200);
+    const st = await api('status'); assert.strictEqual(st.body.system.image, true);
+    const sys = await api('system'); assert(/^heapy-edge-[0-9a-f]{6}$/.test(sys.body.info.hostname), `name ${sys.body.info.hostname}`);
+    assert.strictEqual(sys.body.info.install && sys.body.info.install.phase, undefined, 'no install record carried over');
+    const r = await api('system', { action: 'ssh', on: true, password: PW }); assert.strictEqual(r.body.ssh, true, JSON.stringify(r.body));
+    await sleep(3000);
+    let w; for (let i = 0; i < 10; i++) { w = ssh('echo hello'); if (w.out === 'hello') break; await sleep(3000); }
+    assert.strictEqual(w.out, 'hello', `ssh: ${w.err}`);
+    const disks = ssh('lsblk -d -n -o NAME,TYPE | grep -c disk').out; assert.strictEqual(disks, '1', 'only the installed drive is attached');
+    const size = Number(ssh('df -BM --output=size / | tail -1').out.replace(/\D/g, '')); assert(size > 5000 && size < 6200, `root is ${size} MB on a 6 GB drive`);
+    assert.strictEqual(sudo('bash -c "test -f /var/lib/heapy-edge/.firstboot-done && echo yes"').out, 'yes', 'first boot ran on the new drive');
+    assert.strictEqual(sudo('systemctl is-active heapy-edge nftables').out.split('\n').filter(x => x === 'active').length, 2, 'service and firewall running');
+    const failedUnits = sudo('systemctl --failed --no-legend --plain').out.trim(); assert.strictEqual(failedUnits, '', `failed units: ${failedUnits}`);
+    console.log(`       ${ssh('systemd-analyze 2>/dev/null | head -1').out}`);
+  });
+  console.log(failed ? `${failed} failed` : 'all passed');
+  process.exit(failed ? 1 : 0);
+}
+
 (async () => {
+  if (PHASE === 'installed') return installed();
   await check('setup page: first visit asks for a password; status says it is an image', async () => {
     const s = await api('session'); assert.strictEqual(s.body.needs_password, true);
     const r = await api('setup-password', { password: PW }); assert.strictEqual(r.status, 200, JSON.stringify(r.body));
@@ -65,6 +90,14 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
     const r = await api('system', { action: 'ssh', on: true, password: PW }); assert.strictEqual(r.body.ssh, true, JSON.stringify(r.body));
     await sleep(3000);
     let w; for (let i = 0; i < 10; i++) { w = ssh('echo hello'); if (w.out === 'hello') break; await sleep(3000); }
+    if (w.out !== 'hello') {
+      const v = spawnSync('sshpass', ['-p', PW, 'ssh', '-v', '-p', SSH_PORT, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', `edgeadmin@${SSH_HOST}`, 'echo hello'], { encoding: 'utf8', timeout: 60000 });
+      console.log(String(v.stderr || '').split('\n').slice(-14).map(l => '       | ' + l.slice(0, 200)).join('\n'));
+      if (MODE === 'nspawn') for (const c of [['systemctl', '-M', 'edge', '--no-pager', 'status', 'ssh', 'ssh.socket'], ['journalctl', '-M', 'edge', '--no-pager', '-n', '30', '-u', 'ssh', '-t', 'sshd', '-t', 'sshd-session'], ['bash', '-c', 'ls -la /tmp/heapy-edge-boot/root/run/nologin /tmp/heapy-edge-boot/root/etc/nologin 2>&1; grep -h . /tmp/heapy-edge-boot/root/etc/ssh/sshd_config.d/*.conf | head -20; systemctl -M edge --no-pager list-jobs | head -20']]) {
+        const r = spawnSync(c[0], c.slice(1), { encoding: 'utf8', timeout: 30000 });
+        console.log((String(r.stdout || '') + String(r.stderr || '')).split('\n').slice(-30).map(l => '       | ' + l.slice(0, 200)).join('\n'));
+      }
+    }
     assert.strictEqual(w.out, 'hello', `ssh: ${w.err}`);
     const nopw = ssh('sudo -n true 2>&1 || echo NEEDS-PASSWORD'); assert(/NEEDS-PASSWORD|password/.test(nopw.out));
   });
@@ -155,6 +188,29 @@ async function check(name, fn) { try { await fn(); console.log(`  ok   ${name}`)
       const l = await api('login', { password: PW }); assert.strictEqual(l.status, 200);
       const sys = await api('system'); assert.strictEqual(sys.body.info.hostname, info.hostname, 'same name after reboot');
       assert(sys.body.info.uptime_s < 600, 'it really rebooted');
+    });
+  }
+  if (MODE === 'qemu' && INSTALL) {
+    await check(`install to drive: ${INSTALL} (smaller than the stick) is written with only what is in use, quickly`, async () => {
+      const bad = await api('system', { action: 'install', target: `${INSTALL}1` }); assert.strictEqual(bad.status, 400);
+      const t0 = Date.now();
+      const r = await api('system', { action: 'install', target: INSTALL }); assert.strictEqual(r.body.started, true, JSON.stringify(r.body));
+      let inst = {}, sawProgress = false;
+      for (let i = 0; i < 300; i++) {
+        await sleep(2000);
+        const sys = await api('system'); inst = (sys.body.info && sys.body.info.install) || {};
+        if (/ of \d+ MB/.test(inst.message || '')) sawProgress = true;
+        if (inst.phase === 'done') break;
+      }
+      if (inst.result !== 'ok') {   // say why: the installer writes every step to the journal
+        await api('system', { action: 'ssh', on: true, password: PW }); await sleep(4000);
+        console.log(sudo('journalctl -t heapy-edge-install --no-pager -n 40').out.split('\n').map(l => '       | ' + l.slice(0, 220)).join('\n'));
+        console.log(sudo('bash -c "ps -eo pid,etimes,args | grep -E \'edge-install|sfdisk|mkfs|udevadm|[ ]dd |cp -ax|wipefs\' | grep -v grep; lsblk"').out.split('\n').map(l => '       | ' + l.slice(0, 220)).join('\n'));
+      }
+      assert.strictEqual(inst.result, 'ok', JSON.stringify(inst));
+      const took = (Date.now() - t0) / 1000;
+      console.log(`       ${inst.message} (seen from the page: ${took.toFixed(0)} s${sawProgress ? ', progress shown' : ''})`);
+      assert(took < 300, `install took ${took.toFixed(0)} s`);
     });
   }
   console.log(failed ? `${failed} failed` : 'all passed');

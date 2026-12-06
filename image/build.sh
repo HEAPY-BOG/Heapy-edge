@@ -126,6 +126,8 @@ rm -f "$MNT/tmp/customise.sh"
 
 # ---- 5. close and pack --------------------------------------------------------------------
 rm -f "$MNT/usr/bin/qemu-aarch64-static"
+# free space reads as zeros: a smaller download and a quicker flash
+fstrim "$MNT" 2>/dev/null || true
 sync
 cleanup; trap - EXIT
 log "compressing"

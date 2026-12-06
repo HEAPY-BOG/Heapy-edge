@@ -464,20 +464,20 @@ body{background:var(--hp-bg);color:var(--hp-text);margin:0}
   <div class="hp-band__title"><h1 class="hp-title"><span>HEAPY Edge</span><span>Security and network sheet</span></h1></div>
   <div class="hp-band__meta">
     <div class="hp-meta"><span class="hp-label">For</span><span class="hp-num">Client IT and facilities</span></div>
-    <div class="hp-meta"><span class="hp-label">Version</span><span class="hp-num">Draft 1 · 2026-12-03</span></div>
+    <div class="hp-meta"><span class="hp-label">Version</span><span class="hp-num">Draft 2 · 2026-12-06</span></div>
   </div>
 </header>
 <main class="wrap">
-  <p class="hp-callout">Draft for HEAPY review before it goes to any client. Remote updates are designed but not built yet (Phase 3).</p>
+  <p class="hp-callout">Draft for HEAPY review before it goes to any client. Describes HEAPY Edge 0.9.0. Every item on this sheet is checked on each release by starting the image in a virtual machine; a pilot on site hardware is still to come.</p>
   <p class="lead">HEAPY Edge is a small data collector that HEAPY places on your building automation (BAS) network. It reads trend data from your BAS controllers and sends it to HEAPY for energy and fault analysis. It only reads. It never changes a setpoint, schedule or any other value.</p>
 
   <div class="sec-h"><span class="hp-eyebrow">At a glance</span><h2>What IT needs to know</h2></div>
   <div class="hp-card"><div class="hp-card__body--flush tbl"><table class="hp-table"><tbody>
-    <tr><td class="k">Hardware</td><td>A HEAPY-supplied box (Raspberry Pi 5 class or industrial mini-PC, DIN-rail mount), or software on a Linux VM you provide.</td></tr>
+    <tr><td class="k">Hardware</td><td>A HEAPY-supplied box (Raspberry Pi 4/5 class board or a small Intel mini-PC), or software on a Linux VM you provide. It runs a HEAPY-built image of Raspberry Pi OS, Armbian or Debian with nothing else installed.</td></tr>
     <tr><td class="k">Network ports</td><td>One port on the BAS network. Optionally a second port on a network with internet access, so the BAS network stays cut off from the internet.</td></tr>
-    <tr><td class="k">Internet</td><td>Outbound HTTPS (TCP 443) to one HEAPY address only. No inbound connections, no port forwarding, no VPN required. Works through your web proxy.</td></tr>
+    <tr><td class="k">Internet</td><td>Outbound only: HTTPS (TCP 443) to the HEAPY Edge Cloud address for data, and to GitHub (api.github.com, github.com and its download hosts) for signed software updates; DNS (53) and time (NTP, UDP 123). No inbound connections from the internet, no port forwarding, no VPN required.</td></tr>
     <tr><td class="k">BAS traffic</td><td>BACnet/IP on UDP 47808 on the BAS network (and, where used, Modbus TCP 502, Niagara/Haystack HTTPS, SNMP UDP 161). Discovery uses standard BACnet Who-Is.</td></tr>
-    <tr><td class="k">Addresses</td><td>A static IP or DHCP reservation on the BAS network, and a BACnet device number that is not in use (HEAPY suggests one; you confirm).</td></tr>
+    <tr><td class="k">Addresses</td><td>A static IP or DHCP reservation on the BAS network, and a BACnet device number that is not in use (HEAPY suggests one; you confirm). The box gives itself a unique name from its serial number and answers to it on the local network (mDNS).</td></tr>
     <tr><td class="k">Data sent</td><td>Point names, descriptions, units and values with timestamps (for example "AHU-1 supply air temperature, 55.2 °F"). No personal data, no user accounts, no video or badge data.</td></tr>
   </tbody></table></div></div>
 
@@ -485,7 +485,7 @@ body{background:var(--hp-bg);color:var(--hp-text);margin:0}
   <div class="hp-card"><div class="hp-card__body--flush tbl"><table class="hp-table"><tbody>
     <tr><td class="k">Read-only</td><td>The software has no write function. It sends only read requests (ReadProperty, ReadPropertyMultiple, Who-Is, and optional change-of-value subscriptions).</td></tr>
     <tr><td class="k">Gentle on controllers</td><td>At most 5 requests per second to any one controller (adjustable), one request at a time per controller, and one at a time per routed trunk such as an MS/TP network. Readings are batched so a 15-minute trend of a whole AHU is usually a single request.</td></tr>
-    <tr><td class="k">Scans</td><td>Device discovery can be limited to hours you choose (for example 22:00 to 06:00) and to device number ranges.</td></tr>
+    <tr><td class="k">Scans</td><td>Device discovery can be limited to hours you choose (for example 22:00 to 06:00) and to device number ranges. A network scan, started by a person from the setup page, looks for BAS services (BACnet, Modbus, SNMP, web) on subnets you name; it sends one probe per address and port, and only to private addresses.</td></tr>
     <tr><td class="k">Routing</td><td>Does not change BACnet routing, BBMD tables or any controller setting.</td></tr>
     <tr><td class="k">Failures</td><td>A controller that stops answering is retried every 5 minutes, not repeatedly. If the internet link is down, data is kept on the box (30 days or more) and sent later.</td></tr>
   </tbody></table></div></div>
@@ -494,18 +494,23 @@ body{background:var(--hp-bg);color:var(--hp-text);margin:0}
   <div class="hp-card"><div class="hp-card__body--flush tbl"><table class="hp-table"><tbody>
     <tr><td class="k">Encryption</td><td>All data to HEAPY is sent over TLS (HTTPS).</td></tr>
     <tr><td class="k">Identity</td><td>Each box is paired once with a one-time code and gets its own key. HEAPY can revoke a box's key at any time. The key is stored on the box readable only by the collector.</td></tr>
-    <tr><td class="k">Setup page</td><td>A local web page on the BAS network side (port 8770), protected by a password set at installation, with limits on failed sign-ins.</td></tr>
-    <tr><td class="k">Updates</td><td>Software updates come from HEAPY over the same outbound connection and are checked before they are installed; a failed update rolls back by itself.</td></tr>
+    <tr><td class="k">Firewall</td><td>On from the first start. Inbound is dropped except, from private addresses only: the setup page (TCP 8770), BACnet/IP (UDP 47808), name discovery (mDNS) and, when turned on, SSH (TCP 22). Outbound to the internet is limited to TCP 443, DNS and NTP. The box never forwards traffic between its network ports, so it cannot be a bridge between the BAS network and any other network.</td></tr>
+    <tr><td class="k">Setup page</td><td>A local web page on the BAS network side (port 8770), protected by a password set at installation (stored salted and hashed), with limits on failed sign-ins and a record of every change made.</td></tr>
+    <tr><td class="k">Accounts</td><td>The collector runs as an unprivileged account with no shell. It may run three small administrative programs and nothing else (network settings, system control, updates). There is no default password anywhere on the box: every stock account is locked.</td></tr>
+    <tr><td class="k">Remote shell</td><td>SSH is off. It can be turned on from the setup page for one named account, with a password set at that moment, reachable from the site's networks only, and turned off again the same way.</td></tr>
+    <tr><td class="k">Updates</td><td>The box fetches a release over outbound HTTPS only when told to from the setup page or by HEAPY. Each release is signed by HEAPY; the box holds the public key and refuses a release that is unsigned or altered. After installing, the box checks that it is working and returns to the previous release by itself if it is not.</td></tr>
+    <tr><td class="k">Remote management</td><td>HEAPY staff reach a box only through HEAPY Edge Cloud, over the connection the box itself opens. HEAPY Edge Cloud sits behind HEAPY's sign-in, with separate viewer, editor and administrator roles; what can be sent to a box is limited to collector settings and a fixed list of commands (scan, status, log, upload, update, restart), and each one is recorded.</td></tr>
+    <tr><td class="k">Each box is its own</td><td>Every box generates its own name, SSH host keys and machine identity on first start. No two boxes share a key or password.</td></tr>
     <tr><td class="k">Removal</td><td>Unplug the box. Nothing is installed on your controllers or servers.</td></tr>
   </tbody></table></div></div>
 
   <div class="sec-h"><span class="hp-eyebrow">Checklist</span><h2>What HEAPY asks you for</h2></div>
   <ol class="open">
     <li>A network drop (or VM) on the BAS network, and a static IP or reservation.</li>
-    <li>Permission for outbound HTTPS to the HEAPY address (given at install), or the proxy address to use.</li>
+    <li>Permission for outbound HTTPS to the HEAPY Edge Cloud address (given at install) and to GitHub for updates, plus DNS and NTP.</li>
     <li>A free BACnet device number for the box.</li>
     <li>Any hours when discovery scans should not run.</li>
     <li>A contact for the BAS network (usually the controls contractor or facilities).</li>
   </ol>
 </main>
-<footer class="hp-footer"><span class="hp-slashes"></span><span>HEAPY Edge · security and network sheet</span><span class="r hp-num">Draft 1 · 2026-12-03</span></footer>
+<footer class="hp-footer"><span class="hp-slashes"></span><span>HEAPY Edge · security and network sheet</span><span class="r hp-num">Draft 2 · 2026-12-06</span></footer>

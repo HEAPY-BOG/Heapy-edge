@@ -22,6 +22,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS points_dev ON points(device_id)`,
   `CREATE TABLE IF NOT EXISTS samples (id INTEGER PRIMARY KEY, p INTEGER NOT NULL, t INTEGER NOT NULL, v REAL)`,
   `CREATE INDEX IF NOT EXISTS samples_t ON samples(t)`,
+  // readings of one point, newest first (the point's recent values, an assistant's trend): without it every such read walks the whole buffer
+  `CREATE INDEX IF NOT EXISTS samples_p ON samples(p, t)`,
   `CREATE TABLE IF NOT EXISTS dest_state (
      name TEXT PRIMARY KEY, last_id INTEGER DEFAULT 0, seq INTEGER DEFAULT 0, meta_t INTEGER DEFAULT 0,
      pending TEXT, last_ok INTEGER, last_error TEXT, fails INTEGER DEFAULT 0, next_try INTEGER DEFAULT 0)`,
@@ -186,19 +188,31 @@ class Store {
     });
   }
   hosts() { return this.prep('SELECT * FROM hosts ORDER BY first_seen, ip').all().map(r => ({ ...r, services: JSON.parse(r.services || '{}') })).sort((a, b) => a.ip.split('.').map(Number).reduce((x, o) => x * 256 + o, 0) - b.ip.split('.').map(Number).reduce((x, o) => x * 256 + o, 0)); }
-  recent(pointId, n = 20) { return this.prep('SELECT t,v FROM samples WHERE p=? ORDER BY id DESC LIMIT ?').all(pointId, n); }
+  recent(pointId, n = 20) { return this.prep('SELECT t,v FROM samples WHERE p=? ORDER BY t DESC LIMIT ?').all(pointId, n); }
+  // (asked as two statements: SQLite answers a lone min() or max() from the index, but not both at once)
+  sampleSpan() {
+    const hi = this.prep('SELECT max(id) n FROM samples').get().n; if (hi == null) return 0;
+    return hi - this.prep('SELECT min(id) n FROM samples').get().n + 1;
+  }
+  // Asked several times per status poll (health, each destination). The device and point
+  // tallies walk their tables, so one answer serves a second; the reading counts come from
+  // the index and are always fresh.
   counts() {
-    return {
-      devices: this.prep('SELECT count(*) n FROM devices').get().n,
-      offline: this.prep("SELECT count(*) n FROM devices WHERE status='offline'").get().n,
-      error: this.prep("SELECT count(*) n FROM devices WHERE status='error'").get().n,
-      duplicates: this.prep("SELECT count(*) n FROM devices WHERE meta LIKE '%duplicate_id%'").get().n,
-      point_errors: this.prep('SELECT count(*) n FROM points WHERE last_error IS NOT NULL AND selected=1 AND missing=0').get().n,
-      points: this.prep('SELECT count(*) n FROM points WHERE missing=0').get().n,
-      selected: this.prep('SELECT count(*) n FROM points WHERE selected=1 AND missing=0').get().n,
-      samples: this.prep('SELECT count(*) n FROM samples').get().n,
-      max_id: this.prep('SELECT coalesce(max(id),0) n FROM samples').get().n,
-    };
+    const now = Date.now();
+    if (!this._counts || now - this._countsAt >= 1000 || now < this._countsAt) {
+      this._countsAt = now;
+      this._counts = {
+        devices: this.prep('SELECT count(*) n FROM devices').get().n,
+        offline: this.prep("SELECT count(*) n FROM devices WHERE status='offline'").get().n,
+        error: this.prep("SELECT count(*) n FROM devices WHERE status='error'").get().n,
+        duplicates: this.prep("SELECT count(*) n FROM devices WHERE meta LIKE '%duplicate_id%'").get().n,
+        point_errors: this.prep('SELECT count(*) n FROM points WHERE last_error IS NOT NULL AND selected=1 AND missing=0').get().n,
+        points: this.prep('SELECT count(*) n FROM points WHERE missing=0').get().n,
+        selected: this.prep('SELECT count(*) n FROM points WHERE selected=1 AND missing=0').get().n,
+      };
+    }
+    // ids only ever leave from the low end (pruning), so the span is the count without walking millions of rows
+    return { ...this._counts, samples: this.sampleSpan(), max_id: this.prep('SELECT coalesce(max(id),0) n FROM samples').get().n };
   }
   latePoints(now = Date.now()) {
     return this.prep(`SELECT count(*) n FROM points p JOIN devices d ON d.id=p.device_id
@@ -226,7 +240,8 @@ class Store {
   }
   changedDevices(since) { return this.prep('SELECT * FROM devices WHERE updated_at>?').all(since).map(decodeDev); }
   changedPoints(since) { return this.prep('SELECT * FROM points WHERE updated_at>?').all(since).map(decodePoint); }
-  oldestAfter(id) { const r = this.prep('SELECT min(t) t FROM samples WHERE id>?').get(id); return r ? r.t : null; }
+  // readings are stored in the order they were taken, so the first unsent row is the oldest: one index step, not a walk of the backlog
+  oldestAfter(id) { const r = this.prep('SELECT t FROM samples WHERE id>? ORDER BY id LIMIT 1').get(id); return r ? r.t : null; }
   prune(uptoId, keepDays) {
     const cutoff = Date.now() - keepDays * 86400000;
     return Number(this.prep('DELETE FROM samples WHERE id<=? AND t<?').run(uptoId, cutoff).changes);

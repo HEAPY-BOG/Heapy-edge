@@ -80,7 +80,7 @@
     <section data-page="network" hidden>
       <div class="hp-card"><div class="hp-card__head">What is on the BAS network <span class="r"><button class="hp-btn hp-btn--sm hp-btn--primary" id="netscan-now">Scan the network</button></span></div>
         <div class="hp-card__body">
-          <p class="hp-muted small">Asks every address on the box's subnets for BACnet (Who-Is), SNMP, Modbus and web services (Niagara, oBIX, Haystack). It reads only and takes a few minutes on a /24. BACnet devices found here are also found by the BACnet driver's own scan; the rest need a connection under Settings → Other connections, which the Add buttons start for you.</p>
+          <p class="hp-muted small">Asks every address on the box's subnets for BACnet (Who-Is), SNMP, Modbus and web services (Niagara, oBIX, Haystack). It reads only and takes a few seconds on a /24. BACnet devices found here are also found by the BACnet driver's own scan; the rest need a connection under Settings → Other connections, which the Add buttons start for you.</p>
           <form id="netscan-form" class="form"><label class="hp-label" for="ns-subnets">Subnets (blank = the box's own)</label><input class="hp-input wide" id="ns-subnets" placeholder="10.1.20.0/24, 10.1.21.0/24"></form>
           <p id="ns-state" class="small"></p>
         </div>
@@ -196,7 +196,7 @@
               <label class="hp-label" for="inst-disk">Drive</label><select class="hp-select" id="inst-disk"></select>
               <span></span><div><p class="err" id="inst-err"></p><button class="hp-btn hp-btn--primary hp-btn--sm" type="submit">Install</button> <span class="small" id="inst-state"></span></div>
             </form>
-            <p class="hp-muted small">After "installed" shows, shut down, remove the stick and start the computer again; it comes up as a new box with fresh keys. Wipe the stick before reusing it: it holds a copy of this box's settings.</p>
+            <p class="hp-muted small">Only what is in use is copied, so it takes about a minute. After "installed" shows, shut down, remove the stick and start the computer again: it keeps this box's settings and pairing, with fresh keys. Wipe the stick before reusing it: it holds a copy of this box's settings.</p>
           </div></div>
           <div class="hp-card"><div class="hp-card__head">Power</div><div class="hp-card__body">
             <button class="hp-btn hp-btn--sm" id="sys-restart">Restart HEAPY Edge</button> <button class="hp-btn hp-btn--sm" id="sys-reboot">Reboot the box</button>
