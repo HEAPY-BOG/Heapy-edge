@@ -3,7 +3,7 @@
 Release notes start here.
 
 ## 0.9.1
-7 December 2026. Build only: the speed budgets get slack on the shared build machines, where the 0.9.0 container build stopped on a noisy intake timing (the 0.9.0 images and update are sound; its containers were not published). Use 0.9.1.
+7 December 2026. Build only: the speed budgets get slack on the shared build machines, where the 0.9.0 container build stopped on a noisy intake timing (the 0.9.0 images and update are sound; its containers were not published). The image build tries the stock-image download again when a mirror refuses. Use 0.9.1.
 
 ## 0.9.0
 6 December 2026. Speed. Pages and API answers are gzip-compressed with ETags and the page files are served from memory (the box page is 20 KB on the wire, was 73; a 400-device list 6 KB, was 131). Store queries that slowed as history grew are indexed or counted as they go: on a site with 400 devices, 24,000 points and 3 million readings the box status poll takes about 4 ms (was over 100) and every page call on box and cloud is under 15 ms. The network scan sweeps BACnet and SNMP from shared sockets and probes only addresses that answered, so a /24 takes about 2 s on the local network and 6 s routed. Discovery browses several devices at once, never two on the same trunk (`scan.browse_parallel`, default 6). The pages fetch in parallel, redraw only what changed, and the cloud page keeps recent answers so going back to a tab is immediate. `tests/perf_check.js` (`npm run test:perf`, in the selftest) holds the budgets.

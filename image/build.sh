@@ -55,7 +55,13 @@ log "stock image: $URL"
 BASE="$WORK/base.img"
 if [ ! -f "$BASE" ]; then
   log "downloading"
-  FINAL=$(curl -fL --retry 3 -o "$WORK/base.dl" -w '%{url_effective}' "$URL")
+  # the Armbian redirector hands out a different mirror each time and one of them may refuse: try again
+  FINAL=""
+  for try in 1 2 3 4 5 6; do
+    FINAL=$(curl -fL --retry 3 -o "$WORK/base.dl" -w '%{url_effective}' "$URL") && break
+    FINAL=""; log "download failed (try $try), waiting"; sleep $((try * 10))
+  done
+  [ -n "$FINAL" ] || die "could not download $URL"
   log "got $FINAL"
   MAGIC=$(head -c 6 "$WORK/base.dl" | od -An -tx1 | tr -d ' \n')
   case "$FINAL:$MAGIC" in
