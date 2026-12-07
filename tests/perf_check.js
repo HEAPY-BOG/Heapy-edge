@@ -127,7 +127,7 @@ async function run(check) {
   // shared build machines are slower and noisier than a box: three times the budget there
   const slack = Number(process.env.PERF_SLACK) || (process.env.CI ? 3 : 1);
   const slow = rows.filter(r => r.ms > r.budget * slack);
-  if (slow.length) await check('speed: budgets', async () => { throw new Error(slow.map(r => `${r.name.trim()} took ${r.ms.toFixed(0)} ms (budget ${r.budget})`).join('; ')); });
+  if (slow.length) await check('speed: budgets', async () => { throw new Error(slow.map(r => `${r.name.trim()} took ${r.ms.toFixed(0)} ms (budget ${r.budget * slack})`).join('; ')); });
 }
 
 if (require.main === module) {

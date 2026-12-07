@@ -15,7 +15,7 @@ Plan: `docs/HEAPY Edge - Project Plan.html` (HEAPY Data Collection project).
 
 | Piece | State |
 |---|---|
-| The site box program | Version 0.9.0 |
+| The site box program | Version 0.9.1 |
 | Network scan: every host on the BAS subnets by protocol, with Add-as shortcuts | Done (`tests/netscan_check.js`) |
 | HEAPY Edge Cloud (`cloud/`): pairing, intake, fleet pages, remote settings and commands, API keys, AI assistants | Built and tested against a real box (`tests/cloud_check.js`); host not chosen yet |
 | Drivers: BACnet/IP, BACnet MS/TP, Modbus, SNMP, Haystack, oBIX | Each passed its fault suite and 24-hour soak (3 December 2026; see Test) |
